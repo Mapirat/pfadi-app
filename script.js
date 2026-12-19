@@ -354,11 +354,16 @@ function renderKnotStep() {
   knotViewerCount.textContent = `${currentKnotStep + 1} / ${knotSteps.length}`;
 }
 
-knotGuideTrigger.addEventListener("click", () => {
-  currentKnotStep = 0;
+function openKnotViewer(stepIndex) {
+  currentKnotStep = stepIndex;
   renderKnotStep();
   knotViewer.showModal();
   knotViewerClose.focus();
+}
+
+knotGuideTrigger.addEventListener("click", () => openKnotViewer(0));
+document.querySelectorAll(".knot-step-trigger").forEach((trigger, index) => {
+  trigger.addEventListener("click", () => openKnotViewer(index));
 });
 
 knotViewerClose.addEventListener("click", () => knotViewer.close());
