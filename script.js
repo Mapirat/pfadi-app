@@ -11,16 +11,6 @@ const feedbackMessage = document.querySelector("#feedback-message");
 const feedbackSubject = document.querySelector("#feedback-subject");
 const feedbackSubmit = document.querySelector(".feedback-submit");
 const feedbackStatus = document.querySelector(".feedback-status");
-const supportToggle = document.querySelector(".support-toggle");
-const supportPanel = document.querySelector("#support-panel");
-const supportClose = document.querySelector(".support-close");
-const supportForm = document.querySelector("#support-form");
-const supportInput = document.querySelector("#support-input");
-const supportSend = document.querySelector(".support-send");
-const supportMessages = document.querySelector("#support-messages");
-const supportStatus = document.querySelector(".support-status");
-const supportHistory = [];
-let supportBusy = false;
 let currentLanguage = "de";
 
 const translations = {
@@ -39,18 +29,6 @@ const translations = {
     feedback_sending: "Feedback wird gesendet …",
     feedback_success: "Danke! Dein Feedback wurde gesendet.",
     feedback_error: "Das Feedback konnte nicht gesendet werden. Bitte versuche es erneut.",
-    support_button: "Support-Bot",
-    support_title: "Support-Chat",
-    support_intro: "Frag den Bot. Bitte keine persönlichen Daten eingeben; KI-Antworten können sich irren.",
-    support_retry_note: "Dieser Bot funktioniert nicht immer. Bitte versuche es 3–5-mal. Wenn es dann noch nicht klappt, schreib uns bitte über das Feedback-Formular.",
-    support_close: "Support-Chat schließen",
-    support_message_label: "Deine Nachricht",
-    support_placeholder: "Schreib deine Frage …",
-    support_send: "Senden",
-    support_welcome: "Hallo! Wobei kann ich dir helfen?",
-    support_thinking: "Der Bot denkt nach …",
-    support_not_ready: "Der Support-Bot ist noch nicht verbunden. Er funktioniert nach der Einrichtung und Veröffentlichung auf Vercel.",
-    support_error: "Der Bot kann gerade nicht antworten. Bitte versuche es erneut.",
     logoAlt: "Pfadfinderlilie",
     adventure: "Raus ins Abenteuer",
     world_waits: "Die Welt wartet",
@@ -84,18 +62,6 @@ const translations = {
     feedback_sending: "Sending feedback…",
     feedback_success: "Thanks! Your feedback has been sent.",
     feedback_error: "Feedback could not be sent. Please try again.",
-    support_button: "Support bot",
-    support_title: "Support chat",
-    support_intro: "Ask the bot. Don’t share personal details; AI answers can be wrong.",
-    support_retry_note: "This bot may not always work. Please try 3–5 times. If it still doesn’t work, contact us through the feedback form.",
-    support_close: "Close support chat",
-    support_message_label: "Your message",
-    support_placeholder: "Type your question…",
-    support_send: "Send",
-    support_welcome: "Hello! How can I help you?",
-    support_thinking: "The bot is thinking…",
-    support_not_ready: "The support bot is not connected yet. It will work after setup and deployment on Vercel.",
-    support_error: "The bot can’t answer right now. Please try again.",
     logoAlt: "Scouting lily",
     adventure: "Off on an adventure",
     world_waits: "The world is waiting",
@@ -129,18 +95,6 @@ const translations = {
     feedback_sending: "Enviando comentario…",
     feedback_success: "¡Gracias! Tu comentario se ha enviado.",
     feedback_error: "No se pudo enviar el comentario. Inténtalo de nuevo.",
-    support_button: "Bot de ayuda",
-    support_title: "Chat de ayuda",
-    support_intro: "Pregunta al bot. No compartas datos personales; la IA puede equivocarse.",
-    support_retry_note: "Este bot no siempre funciona. Inténtalo de 3 a 5 veces. Si sigue sin funcionar, escríbenos mediante el formulario de comentarios.",
-    support_close: "Cerrar el chat de ayuda",
-    support_message_label: "Tu mensaje",
-    support_placeholder: "Escribe tu pregunta…",
-    support_send: "Enviar",
-    support_welcome: "¡Hola! ¿En qué puedo ayudarte?",
-    support_thinking: "El bot está pensando…",
-    support_not_ready: "El bot aún no está conectado. Funcionará cuando esté configurado y publicado en Vercel.",
-    support_error: "El bot no puede responder ahora. Inténtalo de nuevo.",
     logoAlt: "Flor de lis scout",
     adventure: "Sal a la aventura",
     world_waits: "El mundo te espera",
@@ -174,18 +128,6 @@ const translations = {
     feedback_sending: "Envoi de votre avis…",
     feedback_success: "Merci ! Votre avis a été envoyé.",
     feedback_error: "L’envoi a échoué. Veuillez réessayer.",
-    support_button: "Bot d’aide",
-    support_title: "Chat d’assistance",
-    support_intro: "Posez une question. Ne partagez pas de données personnelles ; l’IA peut se tromper.",
-    support_retry_note: "Ce bot ne fonctionne pas toujours. Réessayez 3 à 5 fois. Si cela ne fonctionne toujours pas, contactez-nous via le formulaire de commentaires.",
-    support_close: "Fermer le chat d’assistance",
-    support_message_label: "Votre message",
-    support_placeholder: "Écrivez votre question…",
-    support_send: "Envoyer",
-    support_welcome: "Bonjour ! Comment puis-je vous aider ?",
-    support_thinking: "Le bot réfléchit…",
-    support_not_ready: "Le bot n’est pas encore connecté. Il fonctionnera après sa configuration et sa publication sur Vercel.",
-    support_error: "Le bot ne peut pas répondre pour le moment. Veuillez réessayer.",
     logoAlt: "Fleur de lys scoute",
     adventure: "En route pour l’aventure",
     world_waits: "Le monde vous attend",
@@ -219,18 +161,6 @@ const translations = {
     feedback_sending: "A enviar feedback…",
     feedback_success: "Obrigado! O teu feedback foi enviado.",
     feedback_error: "Não foi possível enviar o feedback. Tenta novamente.",
-    support_button: "Bot de apoio",
-    support_title: "Chat de apoio",
-    support_intro: "Pergunta ao bot. Não partilhes dados pessoais; a IA pode enganar-se.",
-    support_retry_note: "Este bot pode nem sempre funcionar. Tenta 3 a 5 vezes. Se continuar sem funcionar, fala connosco através do formulário de feedback.",
-    support_close: "Fechar o chat de apoio",
-    support_message_label: "A tua mensagem",
-    support_placeholder: "Escreve a tua pergunta…",
-    support_send: "Enviar",
-    support_welcome: "Olá! Em que posso ajudar?",
-    support_thinking: "O bot está a pensar…",
-    support_not_ready: "O bot ainda não está ligado. Funcionará depois de ser configurado e publicado na Vercel.",
-    support_error: "O bot não pode responder agora. Tenta novamente.",
     logoAlt: "Flor de lis dos escuteiros",
     adventure: "Parte à aventura",
     world_waits: "O mundo espera por ti",
@@ -264,18 +194,6 @@ const translations = {
     feedback_sending: "Отправка отзыва…",
     feedback_success: "Спасибо! Ваш отзыв отправлен.",
     feedback_error: "Не удалось отправить отзыв. Попробуйте ещё раз.",
-    support_button: "Бот поддержки",
-    support_title: "Чат поддержки",
-    support_intro: "Задайте вопрос. Не сообщайте личные данные: ИИ может ошибаться.",
-    support_retry_note: "Этот бот работает не всегда. Попробуйте 3–5 раз. Если он всё ещё не работает, напишите нам через форму обратной связи.",
-    support_close: "Закрыть чат поддержки",
-    support_message_label: "Ваше сообщение",
-    support_placeholder: "Введите вопрос…",
-    support_send: "Отправить",
-    support_welcome: "Здравствуйте! Чем я могу помочь?",
-    support_thinking: "Бот обдумывает ответ…",
-    support_not_ready: "Бот поддержки еще не подключен. Он заработает после настройки и публикации на Vercel.",
-    support_error: "Бот сейчас не может ответить. Попробуйте еще раз.",
     logoAlt: "Скаутская лилия",
     adventure: "Навстречу приключениям",
     world_waits: "Мир ждет тебя",
@@ -308,8 +226,6 @@ function setMenuOpen(isOpen, restoreFocus = false) {
   if (!isOpen) {
     feedbackForm.hidden = true;
     feedbackToggle.setAttribute("aria-expanded", "false");
-    supportPanel.hidden = true;
-    supportToggle.setAttribute("aria-expanded", "false");
   }
 
   if (isOpen) {
@@ -329,7 +245,6 @@ function setLanguage(language) {
   menu.setAttribute("aria-label", copy.navLabel);
   menuToggle.setAttribute("aria-label", menuToggle.getAttribute("aria-expanded") === "true" ? copy.menuClose : copy.menuOpen);
   languageToggle.setAttribute("aria-label", copy.chooseLanguage);
-  supportClose.setAttribute("aria-label", copy.support_close);
   document.querySelector(".logo").alt = copy.logoAlt;
 
   document.querySelectorAll("[data-i18n]").forEach((element) => {
@@ -379,8 +294,6 @@ feedbackToggle.addEventListener("click", () => {
   feedbackForm.hidden = !feedbackForm.hidden;
   feedbackToggle.setAttribute("aria-expanded", String(!feedbackForm.hidden));
   if (!feedbackForm.hidden) {
-    supportPanel.hidden = true;
-    supportToggle.setAttribute("aria-expanded", "false");
     feedbackStatus.hidden = true;
     feedbackStatus.textContent = "";
     feedbackStatus.removeAttribute("data-state");
@@ -427,102 +340,12 @@ feedbackForm.addEventListener("submit", async (event) => {
   feedbackSubmit.disabled = false;
 });
 
-supportToggle.addEventListener("click", () => {
-  supportPanel.hidden = !supportPanel.hidden;
-  supportToggle.setAttribute("aria-expanded", String(!supportPanel.hidden));
-  if (!supportPanel.hidden) {
-    feedbackForm.hidden = true;
-    feedbackToggle.setAttribute("aria-expanded", "false");
-    supportInput.focus();
-  }
-});
-
-supportClose.addEventListener("click", () => {
-  supportPanel.hidden = true;
-  supportToggle.setAttribute("aria-expanded", "false");
-  supportToggle.focus();
-});
-
-supportForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  if (supportBusy) return;
-  supportInput.value = supportInput.value.trim();
-  if (!supportInput.reportValidity()) return;
-  if (location.protocol === "file:") {
-    supportStatus.hidden = false;
-    supportStatus.textContent = translations[currentLanguage].support_not_ready;
-    return;
-  }
-
-  const message = supportInput.value;
-  supportHistory.push({ role: "user", text: message });
-  const requestMessages = supportHistory.slice(-8);
-  if (requestMessages.length && requestMessages[0].role === "model") requestMessages.shift();
-
-  const userBubble = document.createElement("p");
-  userBubble.className = "support-message support-message--user";
-  userBubble.textContent = message;
-  supportMessages.append(userBubble);
-  supportInput.value = "";
-  supportStatus.hidden = false;
-  supportStatus.textContent = translations[currentLanguage].support_thinking;
-  supportBusy = true;
-  supportSend.disabled = true;
-  supportInput.disabled = true;
-
-  try {
-    const response = await fetch("/api/support", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ language: currentLanguage, messages: requestMessages })
-    });
-    let data;
-    try {
-      data = await response.json();
-    } catch (error) {
-      data = {};
-    }
-
-    if (!response.ok || !data || typeof data.reply !== "string" || !data.reply.trim()) {
-      supportHistory.pop();
-      supportInput.value = message;
-      const errorKey = response.status === 404 || (data && data.error === "not_configured")
-        ? "support_not_ready"
-        : "support_error";
-      supportStatus.textContent = translations[currentLanguage][errorKey];
-      return;
-    }
-
-    supportHistory.push({ role: "model", text: data.reply });
-    const botBubble = document.createElement("p");
-    botBubble.className = "support-message support-message--model";
-    botBubble.textContent = data.reply;
-    supportMessages.append(botBubble);
-    supportMessages.scrollTop = supportMessages.scrollHeight;
-    supportStatus.hidden = true;
-    supportStatus.textContent = "";
-  } catch (error) {
-    supportHistory.pop();
-    supportInput.value = message;
-    supportStatus.textContent = translations[currentLanguage].support_error;
-  } finally {
-    supportBusy = false;
-    supportSend.disabled = false;
-    supportInput.disabled = false;
-    if (!supportPanel.hidden) supportInput.focus();
-  }
-});
-
 document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") return;
   if (!languageOptions.hidden) {
     languageOptions.hidden = true;
     languageToggle.setAttribute("aria-expanded", "false");
     languageToggle.focus();
-  } else if (!supportPanel.hidden) {
-    supportPanel.hidden = true;
-    supportToggle.setAttribute("aria-expanded", "false");
-    supportToggle.focus();
   } else if (!feedbackForm.hidden) {
     feedbackForm.hidden = true;
     feedbackToggle.setAttribute("aria-expanded", "false");
