@@ -105,6 +105,7 @@ module.exports = async function handler(req, res) {
   }
 
   if (!response.ok) {
+    console.error("Gemini API returned HTTP status:", response.status);
     return res.status(502).json({ error: "upstream_error" });
   }
 
