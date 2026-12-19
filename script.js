@@ -11,7 +11,18 @@ const feedbackMessage = document.querySelector("#feedback-message");
 const feedbackSubject = document.querySelector("#feedback-subject");
 const feedbackSubmit = document.querySelector(".feedback-submit");
 const feedbackStatus = document.querySelector(".feedback-status");
+const knotViewer = document.querySelector("#knot-viewer");
+const knotGuideTrigger = document.querySelector(".knot-guide-trigger");
+const knotViewerClose = document.querySelector(".knot-viewer-close");
+const knotViewerPrevious = document.querySelector(".knot-viewer-prev");
+const knotViewerNext = document.querySelector(".knot-viewer-next");
+const knotViewerImage = document.querySelector(".knot-viewer-image");
+const knotViewerStep = document.querySelector(".knot-viewer-step");
+const knotViewerDescription = document.querySelector(".knot-viewer-description");
+const knotViewerCount = document.querySelector(".knot-viewer-count");
+const knotSteps = [...document.querySelectorAll(".knot-step")];
 let currentLanguage = "de";
+let currentKnotStep = 0;
 
 const translations = {
   de: {
@@ -39,6 +50,9 @@ const translations = {
     step_by_step: "Step by step.",
     knots_description: "Entdecke Schritt für Schritt, wie verschiedene Knoten geknüpft werden. Lerne viele weitere Knoten kennen, finde heraus, wofür sie sich eignen, und übe die Handgriffe, bis sie sitzen. So bist du fürs Zeltlager, Wanderungen und kleine Herausforderungen unterwegs gut vorbereitet.",
     knot_guide_title: "Weberknoten",
+    knot_viewer_close: "Anleitung schließen",
+    knot_viewer_previous: "Vorheriger Schritt",
+    knot_viewer_next: "Nächster Schritt",
     knot_step_one: "Schritt 1",
     knot_step_one_text: "Lege die beiden Seilenden über Kreuz und forme die gezeigte Schlaufe.",
     knot_step_one_alt: "Gekreuzte Seilenden als erster Schritt",
@@ -79,6 +93,9 @@ const translations = {
     step_by_step: "Step by step.",
     knots_description: "Discover how to tie different knots, one step at a time. Learn many more knots, find out what each one is useful for, and practice the hand movements until they become second nature. These skills will get you ready for camp, hikes, and little challenges along the way.",
     knot_guide_title: "Reef knot",
+    knot_viewer_close: "Close instructions",
+    knot_viewer_previous: "Previous step",
+    knot_viewer_next: "Next step",
     knot_step_one: "Step 1",
     knot_step_one_text: "Cross the two rope ends and form the loop shown.",
     knot_step_one_alt: "Crossed rope ends, first step",
@@ -119,6 +136,9 @@ const translations = {
     step_by_step: "Paso a paso.",
     knots_description: "Descubre paso a paso cómo hacer distintos nudos. Aprende muchos más, averigua para qué sirve cada uno y practica hasta que los movimientos te salgan con soltura. Así estarás preparado para campamentos, excursiones y pequeños retos al aire libre.",
     knot_guide_title: "Nudo llano",
+    knot_viewer_close: "Cerrar instrucciones",
+    knot_viewer_previous: "Paso anterior",
+    knot_viewer_next: "Paso siguiente",
     knot_step_one: "Paso 1",
     knot_step_one_text: "Cruza los dos extremos de la cuerda y forma el lazo que se muestra.",
     knot_step_one_alt: "Extremos de cuerda cruzados, primer paso",
@@ -159,6 +179,9 @@ const translations = {
     step_by_step: "Pas à pas.",
     knots_description: "Découvre pas à pas comment réaliser différents nœuds. Apprends-en beaucoup d’autres, découvre à quoi chacun sert et entraîne-toi jusqu’à maîtriser les gestes. Tu seras ainsi prêt pour les camps, les randonnées et les petits défis en plein air.",
     knot_guide_title: "Nœud plat",
+    knot_viewer_close: "Fermer le guide",
+    knot_viewer_previous: "Étape précédente",
+    knot_viewer_next: "Étape suivante",
     knot_step_one: "Étape 1",
     knot_step_one_text: "Croise les deux extrémités de la corde et forme la boucle montrée.",
     knot_step_one_alt: "Extrémités de corde croisées, première étape",
@@ -199,6 +222,9 @@ const translations = {
     step_by_step: "Passo a passo.",
     knots_description: "Descobre passo a passo como fazer diferentes nós. Aprende muitos outros, percebe para que serve cada um e pratica os movimentos até os fazeres com confiança. Assim estarás preparado para acampamentos, caminhadas e pequenos desafios ao ar livre.",
     knot_guide_title: "Nó direito",
+    knot_viewer_close: "Fechar instruções",
+    knot_viewer_previous: "Passo anterior",
+    knot_viewer_next: "Passo seguinte",
     knot_step_one: "Passo 1",
     knot_step_one_text: "Cruza as duas pontas da corda e forma a laçada mostrada.",
     knot_step_one_alt: "Pontas da corda cruzadas, primeiro passo",
@@ -239,6 +265,9 @@ const translations = {
     step_by_step: "Шаг за шагом.",
     knots_description: "Шаг за шагом узнавай, как завязывать разные узлы. Осваивай новые узлы, выясняй, для чего нужен каждый из них, и тренируй движения, пока они не станут привычными. Эти навыки пригодятся в лагере, походе и других небольших приключениях на природе.",
     knot_guide_title: "Прямой узел",
+    knot_viewer_close: "Закрыть инструкцию",
+    knot_viewer_previous: "Предыдущий шаг",
+    knot_viewer_next: "Следующий шаг",
     knot_step_one: "Шаг 1",
     knot_step_one_text: "Перекрестите два конца веревки и сформируйте петлю, как показано на рисунке.",
     knot_step_one_alt: "Перекрещенные концы веревки, первый шаг",
@@ -298,6 +327,9 @@ function setLanguage(language) {
   document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
     element.alt = copy[element.dataset.i18nAlt];
   });
+  document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
+    element.setAttribute("aria-label", copy[element.dataset.i18nAria]);
+  });
   feedbackSubject.value = copy.feedback_subject;
   if (!feedbackStatus.hidden && feedbackStatus.dataset.state) {
     feedbackStatus.textContent = copy[`feedback_${feedbackStatus.dataset.state}`];
@@ -309,7 +341,38 @@ function setLanguage(language) {
   document.querySelectorAll(".language-option").forEach((option) => {
     option.setAttribute("aria-pressed", String(option === selectedOption));
   });
+  if (knotViewer.open) renderKnotStep();
 }
+
+function renderKnotStep() {
+  const step = knotSteps[currentKnotStep];
+  const image = step.querySelector("img");
+  knotViewerImage.src = image.src;
+  knotViewerImage.alt = image.alt;
+  knotViewerStep.textContent = step.querySelector("strong").textContent;
+  knotViewerDescription.textContent = step.querySelector("figcaption p").textContent;
+  knotViewerCount.textContent = `${currentKnotStep + 1} / ${knotSteps.length}`;
+}
+
+knotGuideTrigger.addEventListener("click", () => {
+  currentKnotStep = 0;
+  renderKnotStep();
+  knotViewer.showModal();
+  knotViewerClose.focus();
+});
+
+knotViewerClose.addEventListener("click", () => knotViewer.close());
+knotViewer.addEventListener("close", () => knotGuideTrigger.focus());
+
+knotViewerPrevious.addEventListener("click", () => {
+  currentKnotStep = (currentKnotStep - 1 + knotSteps.length) % knotSteps.length;
+  renderKnotStep();
+});
+
+knotViewerNext.addEventListener("click", () => {
+  currentKnotStep = (currentKnotStep + 1) % knotSteps.length;
+  renderKnotStep();
+});
 
 menuToggle.addEventListener("click", () => {
   setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
@@ -386,6 +449,18 @@ feedbackForm.addEventListener("submit", async (event) => {
 });
 
 document.addEventListener("keydown", (event) => {
+  if (knotViewer.open) {
+    if (event.key === "Escape") {
+      knotViewer.close();
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      knotViewerPrevious.click();
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      knotViewerNext.click();
+    }
+    return;
+  }
   if (event.key !== "Escape") return;
   if (!languageOptions.hidden) {
     languageOptions.hidden = true;

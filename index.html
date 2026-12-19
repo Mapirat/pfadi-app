@@ -86,7 +86,7 @@
         <h2 id="knots-heading"><span class="heading-line" data-i18n="knots_title">Lerne Knoten.</span><br><span data-i18n="step_by_step">Step by step.</span></h2>
         <p class="knots-description" data-i18n="knots_description">Entdecke Schritt für Schritt, wie verschiedene Knoten geknüpft werden. Lerne viele weitere Knoten kennen, finde heraus, wofür sie sich eignen, und übe die Handgriffe, bis sie sitzen. So bist du fürs Zeltlager, Wanderungen und kleine Herausforderungen unterwegs gut vorbereitet.</p>
         <div class="knot-guide">
-          <h3 data-i18n="knot_guide_title">Weberknoten</h3>
+          <h3><button class="knot-guide-trigger" type="button" aria-haspopup="dialog" aria-controls="knot-viewer"><span data-i18n="knot_guide_title">Weberknoten</span></button></h3>
           <ol class="knot-steps">
             <li class="knot-step">
               <figure>
@@ -111,6 +111,20 @@
       </div>
       <div class="knot-graphic" aria-hidden="true"><span></span><span></span><span></span></div>
     </section>
+    <dialog class="knot-viewer" id="knot-viewer" aria-labelledby="knot-viewer-title">
+      <button class="knot-viewer-close" type="button" data-i18n-aria="knot_viewer_close" aria-label="Anleitung schließen"><span aria-hidden="true">×</span></button>
+      <button class="knot-viewer-nav knot-viewer-prev" type="button" data-i18n-aria="knot_viewer_previous" aria-label="Vorheriger Schritt"><span aria-hidden="true">‹</span></button>
+      <div class="knot-viewer-content">
+        <h2 id="knot-viewer-title" data-i18n="knot_guide_title">Weberknoten</h2>
+        <img class="knot-viewer-image" alt="">
+        <div class="knot-viewer-caption" aria-live="polite" aria-atomic="true">
+          <strong class="knot-viewer-step"></strong>
+          <p class="knot-viewer-description"></p>
+        </div>
+        <p class="knot-viewer-count" aria-live="polite" aria-atomic="true"></p>
+      </div>
+      <button class="knot-viewer-nav knot-viewer-next" type="button" data-i18n-aria="knot_viewer_next" aria-label="Nächster Schritt"><span aria-hidden="true">›</span></button>
+    </dialog>
     <section class="fire-section" aria-labelledby="fire-heading">
       <div class="fire-graphic" aria-hidden="true">
         <svg viewBox="0 0 240 300">

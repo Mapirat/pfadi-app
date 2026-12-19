@@ -345,6 +345,15 @@ h1 span { color: var(--red-light); }
 }
 .knot-guide { margin-top: 30px; }
 .knot-guide h3 { margin: 0 0 14px; font-size: 20px; font-weight: 900; }
+.knot-guide-trigger {
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+.knot-guide-trigger:hover { text-decoration: underline; text-underline-offset: 4px; }
 .knot-steps {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -371,6 +380,80 @@ h1 span { color: var(--red-light); }
   font-size: 13px;
   line-height: 1.5;
 }
+.knot-viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 64px 32px 32px;
+  border: 0;
+  color: var(--white);
+  background: radial-gradient(ellipse at center, #261013 0%, #171112 58%, var(--black) 100%);
+  overflow: hidden;
+}
+.knot-viewer[open] { display: grid; place-items: center; }
+.knot-viewer::backdrop { background: rgba(0, 0, 0, .92); }
+.knot-viewer-content {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  width: min(100%, 980px);
+  text-align: center;
+}
+.knot-viewer-content h2 {
+  margin: 0;
+  color: var(--red-light);
+  font-size: clamp(24px, 4vw, 42px);
+  font-weight: 900;
+}
+.knot-viewer-image {
+  display: block;
+  width: min(80vw, 1000px);
+  height: min(64vh, 700px);
+  padding: clamp(6px, 1vw, 14px);
+  border-radius: 8px;
+  background: #fff;
+  object-fit: contain;
+}
+.knot-viewer-caption strong { color: var(--red-light); font-size: 19px; }
+.knot-viewer-caption p { margin: 6px 0 0; color: #c4bfbb; line-height: 1.6; }
+.knot-viewer-count { margin: 0; color: var(--muted); font-size: 14px; }
+.knot-viewer-close,
+.knot-viewer-nav {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(245, 242, 238, .45);
+  color: var(--white);
+  background: rgba(17, 17, 17, .7);
+  cursor: pointer;
+}
+.knot-viewer-close {
+  top: 24px;
+  right: 28px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 34px;
+  line-height: 1;
+}
+.knot-viewer-nav {
+  top: 50%;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  font-size: 46px;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+.knot-viewer-nav:hover,
+.knot-viewer-close:hover { border-color: var(--red-light); color: var(--red-light); }
+.knot-viewer-prev { left: clamp(20px, 4vw, 64px); }
+.knot-viewer-next { right: clamp(20px, 4vw, 64px); }
 .knot-graphic {
   position: relative;
   z-index: 0;
@@ -525,6 +608,13 @@ h1 span { color: var(--red-light); }
   .knots-copy h2 { font-size: clamp(46px, 12vw, 68px); }
   .knots-description { margin-inline: auto; font-size: 15px; text-align: center; }
   .knot-graphic { grid-row: 1; width: min(58vw, 260px); }
+  .knot-viewer { padding: 72px 10px 24px; }
+  .knot-viewer-content { width: calc(100% - 88px); gap: 14px; }
+  .knot-viewer-image { width: min(78vw, 1000px); height: 58vh; }
+  .knot-viewer-close { top: 14px; right: 14px; width: 42px; height: 42px; }
+  .knot-viewer-nav { width: 42px; height: 42px; font-size: 34px; }
+  .knot-viewer-prev { left: 8px; }
+  .knot-viewer-next { right: 8px; }
   .fire-section {
     min-height: 100vh;
     min-height: 100svh;
@@ -549,6 +639,14 @@ h1 span { color: var(--red-light); }
   .cook-copy h2 { font-size: clamp(46px, 12vw, 68px); }
   .cook-description { margin-inline: auto; font-size: 15px; text-align: center; }
   .cook-graphic { grid-row: 1; width: min(68vw, 300px); }
+}
+
+@media (max-height: 600px) {
+  .knot-viewer { padding: 52px 12px 8px; }
+  .knot-viewer-content { gap: 8px; }
+  .knot-viewer-image { width: min(78vw, 1000px); height: 38vh; }
+  .knot-viewer-close { top: 8px; right: 12px; }
+  .knot-viewer-nav { width: 44px; height: 44px; font-size: 34px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
