@@ -184,6 +184,14 @@ main { min-height: 100vh; }
   cursor: pointer;
 }
 .support-intro { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.support-retry-note {
+  margin: -4px 0 0;
+  border-left: 2px solid var(--red-light);
+  padding-left: 9px;
+  color: #d0c9c6;
+  font-size: 12px;
+  line-height: 1.5;
+}
 .support-messages {
   display: grid;
   align-content: start;
