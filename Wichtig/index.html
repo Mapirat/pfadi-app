@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Raus ins Abenteuer. Die Welt wartet draußen." id="page-description">
+  <title>Die Welt wartet draußen</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menü öffnen">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="language-switch">
+      <button class="language-toggle" type="button" aria-expanded="false" aria-controls="language-options" aria-label="Sprache auswählen">
+        <span class="language-current-flag" aria-hidden="true">
+          <svg class="flag" viewBox="0 0 30 20"><rect width="30" height="6.67" fill="#111"/><rect y="6.67" width="30" height="6.66" fill="#d00"/><rect y="13.33" width="30" height="6.67" fill="#ffce00"/></svg>
+        </span>
+        <span class="language-current-name">DE</span>
+      </button>
+      <div class="language-options" id="language-options" hidden>
+        <button class="language-option" type="button" data-language="de" data-short="DE" aria-pressed="true">
+          <svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="6.67" fill="#111"/><rect y="6.67" width="30" height="6.66" fill="#d00"/><rect y="13.33" width="30" height="6.67" fill="#ffce00"/></svg>
+          <span>DE</span>
+        </button>
+        <button class="language-option" type="button" data-language="en" data-short="EN" aria-pressed="false">
+          <svg class="flag" viewBox="0 0 38 20" aria-hidden="true">
+            <rect width="38" height="20" fill="#b22234"/>
+            <path d="M0 1.54h38v1.54H0zm0 3.08h38v1.54H0zm0 3.08h38v1.54H0zm0 3.08h38v1.54H0zm0 3.08h38v1.54H0zm0 3.08h38v1.54H0z" fill="#fff"/>
+            <rect width="16" height="10.77" fill="#3c3b6e"/>
+            <g fill="#fff"><circle cx="2.5" cy="2" r=".55"/><circle cx="6" cy="2" r=".55"/><circle cx="9.5" cy="2" r=".55"/><circle cx="13" cy="2" r=".55"/><circle cx="4.25" cy="4.3" r=".55"/><circle cx="7.75" cy="4.3" r=".55"/><circle cx="11.25" cy="4.3" r=".55"/><circle cx="2.5" cy="6.6" r=".55"/><circle cx="6" cy="6.6" r=".55"/><circle cx="9.5" cy="6.6" r=".55"/><circle cx="13" cy="6.6" r=".55"/><circle cx="4.25" cy="8.9" r=".55"/><circle cx="7.75" cy="8.9" r=".55"/><circle cx="11.25" cy="8.9" r=".55"/></g>
+          </svg>
+          <span>EN</span>
+        </button>
+        <button class="language-option" type="button" data-language="es" data-short="ES" aria-pressed="false">
+          <svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/></svg>
+          <span>ES</span>
+        </button>
+        <button class="language-option" type="button" data-language="fr" data-short="FR" aria-pressed="false">
+          <svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="10" height="20" fill="#002395"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ed2939"/></svg>
+          <span>FR</span>
+        </button>
+        <button class="language-option" type="button" data-language="pt" data-short="PT" aria-pressed="false">
+          <svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="12" height="20" fill="#046a38"/><rect x="12" width="18" height="20" fill="#da291c"/></svg>
+          <span>PT</span>
+        </button>
+        <button class="language-option" type="button" data-language="ru" data-short="RU" aria-pressed="false">
+          <svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="6.67" fill="#fff"/><rect y="6.67" width="30" height="6.66" fill="#0039a6"/><rect y="13.33" width="30" height="6.67" fill="#d52b1e"/></svg>
+          <span>RU</span>
+        </button>
+      </div>
+    </div>
+    <a class="logo-link" href="#start"><img class="logo" src="pfadililie-transparent.png" alt="Pfadfinderlilie"></a>
+  </header>
+  <button class="menu-backdrop" type="button" aria-label="Menü schließen" tabindex="-1"></button>
+  <nav class="side-menu" id="site-menu" aria-label="Hauptnavigation" aria-hidden="true" inert>
+    <button class="account-toggle" type="button" aria-expanded="false" aria-controls="account-preview">
+      <img class="account-icon" src="account-icon.png" alt="" aria-hidden="true">
+      <span data-i18n="account_button">Konto</span>
+    </button>
+    <div class="account-preview" id="account-preview" hidden>
+      <div class="account-auth" id="account-auth">
+        <p data-i18n="account_preview_message">Melde dich an oder registriere dich mit deiner E-Mail-Adresse und einem achtstelligen Bestätigungscode.</p>
+        <div class="account-mode-switch" role="group" aria-label="Anmeldeart" data-i18n-aria="account_mode_aria">
+          <button class="account-mode-button is-selected" type="button" data-account-mode="login" aria-pressed="true" data-i18n="account_mode_login">Anmelden</button>
+          <button class="account-mode-button" type="button" data-account-mode="register" aria-pressed="false" data-i18n="account_mode_register">Registrieren</button>
+        </div>
+        <form class="account-auth-form" id="account-request-form">
+          <label for="account-email" data-i18n="account_email_label">E-Mail-Adresse</label>
+          <input id="account-email" type="email" autocomplete="email" placeholder="name@beispiel.de" data-i18n-placeholder="account_email_placeholder" required>
+          <button class="account-submit" type="submit" data-i18n="account_send_code">Code senden</button>
+        </form>
+        <form class="account-auth-form" id="account-verify-form" hidden>
+          <label for="account-code" data-i18n="account_code_label">8-stelliger Bestätigungscode</label>
+          <input id="account-code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" minlength="8" maxlength="8" placeholder="12345678" data-i18n-placeholder="account_code_placeholder" required>
+          <button class="account-submit" type="submit" data-i18n="account_verify_code">Code bestätigen</button>
+          <button class="account-change-email" type="button" data-i18n="account_change_email">E-Mail-Adresse ändern</button>
+        </form>
+        <p class="account-status" id="account-status" role="status" aria-live="polite" hidden></p>
+      </div>
+      <div class="account-signed-in" id="account-signed-in" hidden>
+        <p class="account-user-label" data-i18n="account_logged_in">Angemeldet als</p>
+        <p class="account-user-email" id="account-user-email"></p>
+        <button class="account-submit" id="account-sign-out" type="button" data-i18n="account_sign_out">Abmelden</button>
+      </div>
+    </div>
+    <button class="adventure-toggle" type="button" aria-expanded="false" aria-controls="adventure-submenu">
+      <span data-i18n="adventure">Raus ins Abenteuer</span><span class="adventure-chevron" aria-hidden="true">⌄</span>
+    </button>
+    <div class="adventure-submenu" id="adventure-submenu" hidden>
+      <a href="#start" data-i18n="nav_start">Die Welt wartet draußen.</a>
+      <a href="#knots" data-i18n="nav_knots">Lerne Knoten. Step by step.</a>
+      <a href="#fire" data-i18n="nav_fire">Finde neue Feuerarten.</a>
+      <a href="#recipes" data-i18n="nav_recipes">Lerne zu kochen.</a>
+    </div>
+    <button class="feedback-toggle" type="button" aria-expanded="false" aria-controls="feedback-form" data-i18n="feedback_button">Feedback schreiben</button>
+    <form class="feedback-form" id="feedback-form" action="https://formspree.io/f/xaejdggl" method="POST" hidden>
+      <input id="feedback-subject" type="hidden" name="_subject" value="Feedback zur Pfadfinder-Website">
+      <label for="feedback-message" data-i18n="feedback_label">Dein Feedback</label>
+      <textarea id="feedback-message" name="feedback" rows="5" maxlength="3000" required data-i18n-placeholder="feedback_placeholder" placeholder="Was möchtest du uns mitteilen?"></textarea>
+      <button class="feedback-submit" type="submit" data-i18n="feedback_submit">Feedback senden</button>
+      <p class="feedback-status" role="status" aria-live="polite" hidden></p>
+    </form>
+  </nav>
+  <main>
+    <section class="hero" id="start" aria-labelledby="headline">
+      <div class="landscape" aria-hidden="true">
+        <span class="moon"></span>
+        <span class="hill hill-back"></span>
+        <span class="hill hill-front"></span>
+        <span class="path"></span>
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span><span data-i18n="adventure">Raus ins Abenteuer</span></p>
+        <h1 id="headline"><span class="headline-line" data-i18n="world_waits">Die Welt wartet</span><br><span data-i18n="outside">draußen.</span></h1>
+        <p class="release-note"><span data-i18n="release">Geplante Veröffentlichung der App</span><span class="release-year">2028/2029</span></p>
+      </div>
+    </section>
+    <section class="knots-section" id="knots" aria-labelledby="knots-heading">
+      <div class="knots-copy scroll-reveal">
+        <p class="eyebrow"><span aria-hidden="true"></span><span data-i18n="knots_eyebrow">Knoten lernen</span></p>
+        <h2 id="knots-heading"><span class="heading-line" data-i18n="knots_title">Lerne Knoten.</span><br><span data-i18n="step_by_step">Step by step.</span></h2>
+        <p class="knots-description" data-i18n="knots_description">Entdecke Schritt für Schritt, wie verschiedene Knoten geknüpft werden. Lerne viele weitere Knoten kennen, finde heraus, wofür sie sich eignen, und übe die Handgriffe, bis sie sitzen. So bist du fürs Zeltlager, Wanderungen und kleine Herausforderungen unterwegs gut vorbereitet.</p>
+        <div class="knot-guide">
+          <h3><button class="knot-guide-trigger" type="button" aria-haspopup="dialog" aria-controls="knot-viewer"><span data-i18n="knot_guide_title">Weberknoten</span></button></h3>
+          <ol class="knot-steps">
+            <li class="knot-step">
+              <figure>
+                <button class="knot-step-trigger" type="button" aria-haspopup="dialog" aria-controls="knot-viewer">
+                  <img src="weberknoten-schritt-1.png" alt="Gekreuzte Seilenden als erster Schritt" data-i18n-alt="knot_step_one_alt">
+                </button>
+                <figcaption>
+                  <strong data-i18n="knot_step_one">Schritt 1</strong>
+                  <p data-i18n="knot_step_one_text">Lege die beiden Seilenden über Kreuz und forme die gezeigte Schlaufe.</p>
+                </figcaption>
+              </figure>
+            </li>
+            <li class="knot-step">
+              <figure>
+                <button class="knot-step-trigger" type="button" aria-haspopup="dialog" aria-controls="knot-viewer">
+                  <img src="weberknoten-schritt-2.png" alt="Fertig geknüpfter Weberknoten" data-i18n-alt="knot_step_two_alt">
+                </button>
+                <figcaption>
+                  <strong data-i18n="knot_step_two">Schritt 2</strong>
+                  <p data-i18n="knot_step_two_text">Führe die Enden wie abgebildet durch und ziehe beide Seiten gleichmäßig fest.</p>
+                </figcaption>
+              </figure>
+            </li>
+          </ol>
+        </div>
+      </div>
+      <div class="knot-graphic" aria-hidden="true"><span></span><span></span><span></span></div>
+    </section>
+    <dialog class="knot-viewer" id="knot-viewer" aria-labelledby="knot-viewer-title">
+      <button class="knot-viewer-close" type="button" data-i18n-aria="knot_viewer_close" aria-label="Anleitung schließen"><span aria-hidden="true">×</span></button>
+      <button class="knot-viewer-nav knot-viewer-prev" type="button" data-i18n-aria="knot_viewer_previous" aria-label="Vorheriger Schritt"><span aria-hidden="true">‹</span></button>
+      <div class="knot-viewer-content">
+        <h2 id="knot-viewer-title" data-i18n="knot_guide_title">Weberknoten</h2>
+        <img class="knot-viewer-image" alt="">
+        <div class="knot-viewer-caption" aria-live="polite" aria-atomic="true">
+          <strong class="knot-viewer-step"></strong>
+          <p class="knot-viewer-description"></p>
+        </div>
+        <p class="knot-viewer-count" aria-live="polite" aria-atomic="true"></p>
+      </div>
+      <button class="knot-viewer-nav knot-viewer-next" type="button" data-i18n-aria="knot_viewer_next" aria-label="Nächster Schritt"><span aria-hidden="true">›</span></button>
+      <nav class="knot-viewer-steps" data-i18n-aria="knot_viewer_steps" aria-label="Anleitungsschritte">
+        <button class="knot-viewer-step-tab" type="button" data-step-index="0" aria-current="step"><span data-i18n="knot_step_one">Schritt 1</span></button>
+        <button class="knot-viewer-step-tab" type="button" data-step-index="1"><span data-i18n="knot_step_two">Schritt 2</span></button>
+      </nav>
+    </dialog>
+    <section class="fire-section" id="fire" aria-labelledby="fire-heading">
+      <div class="fire-graphic" aria-hidden="true">
+        <svg viewBox="0 0 240 300">
+          <path d="M121 15c10 48-31 58-19 107 7-14 17-28 32-40 3 35 45 52 45 105a60 60 0 1 1-120 0c0-36 19-59 31-82 14-27 4-55 31-90Z"/>
+          <path d="M122 143c4 25-18 36-12 60 5-9 12-15 19-20 1 20 21 29 21 52a30 30 0 1 1-60 0c0-20 12-35 22-48 8-11 5-26 10-44Z"/>
+        </svg>
+      </div>
+      <div class="fire-copy scroll-reveal">
+        <p class="eyebrow"><span aria-hidden="true"></span><span data-i18n="fire_eyebrow">Feuer entdecken</span></p>
+        <h2 id="fire-heading"><span class="heading-line" data-i18n="fire_title">Finde neue</span><br><span data-i18n="fire_types">Feuerarten.</span></h2>
+        <p class="fire-description" data-i18n="fire_description">Entdecke, wie vielseitig Feuerstellen sein können: Einige spenden Wärme, andere eignen sich zum Kochen oder werden zum gemütlichen Treffpunkt am Abend. Lerne ihre Unterschiede kennen und erfahre, worauf es beim sicheren Umgang ankommt. Feuer machen wir nur dort, wo es erlaubt ist, und immer gemeinsam mit erfahrenen Pfadfinderinnen und Pfadfindern.</p>
+      </div>
+    </section>
+    <section class="cook-section" id="recipes" aria-labelledby="cook-heading">
+      <div class="cook-copy scroll-reveal">
+        <p class="eyebrow"><span aria-hidden="true"></span><span data-i18n="cook_eyebrow">Gemeinsam kochen</span></p>
+        <h2 id="cook-heading"><span class="heading-line" data-i18n="cook_title">Lerne zu</span><br><span data-i18n="cook_action">kochen.</span></h2>
+        <p class="cook-description" data-i18n="cook_description">Entdecke, wie aus einfachen Zutaten draußen leckere Mahlzeiten werden. Plane, was du brauchst, bereite alles gemeinsam vor und lerne, mit einfacher Ausrüstung zu kochen. Vom warmen Frühstück bis zum Abendessen am Lagerplatz: Mit ein bisschen Übung schmeckt Selbstgemachtes gleich doppelt gut.</p>
+      </div>
+      <div class="cook-graphic" aria-hidden="true">
+        <svg viewBox="0 0 320 260">
+          <path d="M92 101h136l-13 107H105L92 101Z"/>
+          <path d="M78 101h164M92 121H64v35h34M228 121h28v35h-34"/>
+          <path d="M132 78c-12-15 12-18 0-34M160 78c-12-15 12-18 0-34M188 78c-12-15 12-18 0-34"/>
+          <path d="M121 153h78"/>
+        </svg>
+      </div>
+    </section>
+  </main>
+  <script src="supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
+  <script src="script.js"></script>
+</body>
+</html>
