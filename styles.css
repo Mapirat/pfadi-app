@@ -211,21 +211,26 @@ main { min-height: 100vh; }
 }
 .feedback-form[hidden] { display: none; }
 .feedback-form label, .account-preview label { color: var(--muted); font-size: 13px; font-weight: 700; }
-.feedback-form textarea {
+.feedback-form input[type="email"], .feedback-form textarea {
   width: 100%;
-  min-height: 120px;
-  resize: vertical;
   border: 1px solid rgba(245, 242, 238, .24);
   border-radius: 5px;
-  padding: 12px;
+  padding: 10px 12px;
   color: var(--white);
   background: rgba(245, 242, 238, .06);
   font: inherit;
   font-size: 14px;
+}
+.feedback-form input[type="email"] { min-height: 44px; }
+.feedback-form textarea {
+  min-height: 120px;
+  resize: vertical;
+  padding: 12px;
   line-height: 1.5;
 }
-.feedback-form textarea:focus { border-color: var(--red-light); outline: none; }
-.feedback-form textarea::placeholder { color: #88817e; }
+.feedback-form input[type="email"]:focus, .feedback-form textarea:focus { border-color: var(--red-light); outline: none; }
+.feedback-form input[type="email"]:read-only { opacity: .8; }
+.feedback-form input[type="email"]::placeholder, .feedback-form textarea::placeholder { color: #88817e; }
 .account-preview input {
   width: 100%;
   min-height: 44px;

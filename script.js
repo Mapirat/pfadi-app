@@ -73,8 +73,9 @@ const translations = {
     account_service_error: "Der Anmeldedienst ist gerade nicht erreichbar.",
     account_logged_in: "Angemeldet als",
     account_sign_out: "Abmelden",
-    feedback_email_label: "E-Mail-Adresse (optional, für eine Antwort)",
+    feedback_email_label: "Angemeldete E-Mail-Adresse (Antwortadresse)",
     feedback_email_placeholder: "name@beispiel.de",
+    feedback_login_required: "Bitte melde dich zuerst über „Konto“ an. Feedback wird mit deiner bestätigten E-Mail-Adresse gesendet.",
     feedback_label: "Dein Feedback",
     feedback_placeholder: "Was möchtest du uns mitteilen?",
     feedback_submit: "Feedback senden",
@@ -140,8 +141,9 @@ const translations = {
     account_service_error: "The sign-in service is currently unavailable.",
     account_logged_in: "Signed in as",
     account_sign_out: "Sign out",
-    feedback_email_label: "Email address (optional, for a reply)",
+    feedback_email_label: "Signed-in email address (reply address)",
     feedback_email_placeholder: "name@example.com",
+    feedback_login_required: "Please sign in through Account first. Feedback is sent with your verified email address.",
     feedback_label: "Your feedback",
     feedback_placeholder: "What would you like to tell us?",
     feedback_submit: "Send feedback",
@@ -207,8 +209,9 @@ const translations = {
     account_service_error: "El servicio de inicio de sesión no está disponible en este momento.",
     account_logged_in: "Sesión iniciada como",
     account_sign_out: "Cerrar sesión",
-    feedback_email_label: "Correo electrónico (opcional, para responder)",
+    feedback_email_label: "Correo electrónico de la cuenta (para responder)",
     feedback_email_placeholder: "nombre@ejemplo.com",
+    feedback_login_required: "Inicia sesión primero desde Cuenta. El comentario se enviará con tu correo verificado.",
     feedback_label: "Tu comentario",
     feedback_placeholder: "¿Qué te gustaría contarnos?",
     feedback_submit: "Enviar comentario",
@@ -274,8 +277,9 @@ const translations = {
     account_service_error: "Le service de connexion est momentanément indisponible.",
     account_logged_in: "Connecté en tant que",
     account_sign_out: "Se déconnecter",
-    feedback_email_label: "Adresse e-mail (facultative, pour une réponse)",
+    feedback_email_label: "Adresse e-mail du compte connecté (pour répondre)",
     feedback_email_placeholder: "nom@exemple.fr",
+    feedback_login_required: "Connectez-vous d’abord via Compte. Votre avis sera envoyé avec votre adresse e-mail vérifiée.",
     feedback_label: "Votre avis",
     feedback_placeholder: "Que souhaitez-vous nous dire ?",
     feedback_submit: "Envoyer",
@@ -341,8 +345,9 @@ const translations = {
     account_service_error: "O serviço de início de sessão está indisponível neste momento.",
     account_logged_in: "Sessão iniciada como",
     account_sign_out: "Terminar sessão",
-    feedback_email_label: "Endereço de e-mail (opcional, para resposta)",
+    feedback_email_label: "Endereço de e-mail da conta (para resposta)",
     feedback_email_placeholder: "nome@exemplo.pt",
+    feedback_login_required: "Inicia sessão primeiro em Conta. O feedback será enviado com o teu endereço de e-mail verificado.",
     feedback_label: "O teu feedback",
     feedback_placeholder: "O que gostarias de nos dizer?",
     feedback_submit: "Enviar feedback",
@@ -408,8 +413,9 @@ const translations = {
     account_service_error: "Сервис входа сейчас недоступен.",
     account_logged_in: "Вы вошли как",
     account_sign_out: "Выйти",
-    feedback_email_label: "Электронная почта (необязательно, для ответа)",
+    feedback_email_label: "Электронная почта вошедшего аккаунта (для ответа)",
     feedback_email_placeholder: "name@example.com",
+    feedback_login_required: "Сначала войдите через раздел «Аккаунт». Отзыв будет отправлен с подтвержденного адреса.",
     feedback_label: "Ваш отзыв",
     feedback_placeholder: "Что вы хотели бы нам сообщить?",
     feedback_submit: "Отправить отзыв",
@@ -579,6 +585,7 @@ function renderAccountSession(session) {
   accountSession = session && session.user ? session : null;
   accountAuth.hidden = Boolean(accountSession);
   accountSignedIn.hidden = !accountSession;
+  feedbackEmail.value = getAccountEmail();
 
   if (accountSession) {
     accountUserEmail.textContent = accountSession.user.email || "";
@@ -586,6 +593,11 @@ function renderAccountSession(session) {
   } else if (wasSignedIn) {
     resetAccountFlow();
   }
+}
+
+function getAccountEmail() {
+  const email = accountSession && accountSession.user && accountSession.user.email;
+  return typeof email === "string" ? email : "";
 }
 
 function setAdventureSubmenuOpen(isOpen) {
@@ -780,9 +792,16 @@ feedbackToggle.addEventListener("click", () => {
     accountPreview.hidden = true;
     accountToggle.setAttribute("aria-expanded", "false");
     setAdventureSubmenuOpen(false);
-    feedbackStatus.hidden = true;
-    feedbackStatus.textContent = "";
-    feedbackStatus.removeAttribute("data-state");
+    if (getAccountEmail()) {
+      feedbackStatus.hidden = true;
+      feedbackStatus.textContent = "";
+      feedbackStatus.removeAttribute("data-state");
+    } else {
+      feedbackStatus.hidden = false;
+      feedbackStatus.dataset.state = "error";
+      feedbackStatus.className = "feedback-status is-error";
+      feedbackStatus.textContent = translations[currentLanguage].feedback_login_required;
+    }
     feedbackMessage.focus();
   }
 });
@@ -908,6 +927,16 @@ accountSignOut.addEventListener("click", async () => {
 
 feedbackForm.addEventListener("submit", async (event) => {
   event.preventDefault();
+  const accountEmailAddress = getAccountEmail();
+  if (!accountEmailAddress) {
+    feedbackStatus.hidden = false;
+    feedbackStatus.dataset.state = "error";
+    feedbackStatus.className = "feedback-status is-error";
+    feedbackStatus.textContent = translations[currentLanguage].feedback_login_required;
+    return;
+  }
+
+  feedbackEmail.value = accountEmailAddress;
   feedbackMessage.value = feedbackMessage.value.trim();
   if (!feedbackForm.reportValidity()) return;
 
@@ -933,7 +962,6 @@ feedbackForm.addEventListener("submit", async (event) => {
   }
 
   if (response.ok) {
-    feedbackEmail.value = "";
     feedbackMessage.value = "";
     feedbackStatus.dataset.state = "success";
     feedbackStatus.className = "feedback-status is-success";
