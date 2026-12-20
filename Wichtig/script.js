@@ -1,6 +1,11 @@
 const menuToggle = document.querySelector(".menu-toggle");
+const logoMenuToggle = document.querySelector(".logo-menu-toggle");
 const menu = document.querySelector(".side-menu");
 const menuBackdrop = document.querySelector(".menu-backdrop");
+const logoMenu = document.querySelector(".logo-menu");
+const logoMenuBackdrop = document.querySelector(".logo-menu-backdrop");
+const logoMenuClose = document.querySelector(".logo-menu-close");
+const designOptions = [...document.querySelectorAll(".design-option")];
 const adventureToggle = document.querySelector(".adventure-toggle");
 const adventureSubmenu = document.querySelector("#adventure-submenu");
 const accountToggle = document.querySelector(".account-toggle");
@@ -22,8 +27,10 @@ const languageCurrentName = document.querySelector(".language-current-name");
 const languageCurrentFlag = document.querySelector(".language-current-flag");
 const feedbackToggle = document.querySelector(".feedback-toggle");
 const feedbackPanel = document.querySelector(".feedback-panel");
+const fireTypeCard = document.querySelector(".fire-type-card");
+const fireTypeViewer = document.querySelector("#fire-type-viewer");
+const fireTypeViewerClose = document.querySelector(".fire-type-viewer-close");
 const knotViewer = document.querySelector("#knot-viewer");
-const knotGuideTrigger = document.querySelector(".knot-guide-trigger");
 const knotViewerClose = document.querySelector(".knot-viewer-close");
 const knotViewerPrevious = document.querySelector(".knot-viewer-prev");
 const knotViewerNext = document.querySelector(".knot-viewer-next");
@@ -32,10 +39,11 @@ const knotViewerStep = document.querySelector(".knot-viewer-step");
 const knotViewerDescription = document.querySelector(".knot-viewer-description");
 const knotViewerCount = document.querySelector(".knot-viewer-count");
 const knotViewerSteps = document.querySelector(".knot-viewer-steps");
-const knotViewerStepTabs = [...document.querySelectorAll(".knot-viewer-step-tab")];
-const knotSteps = [...document.querySelectorAll(".knot-step")];
 let currentLanguage = "de";
 let currentKnotStep = 0;
+let currentKnotSteps = [];
+let currentKnotTitle = "";
+let knotViewerReturnTarget = null;
 let accountMode = "login";
 let pendingAccountEmail = "";
 let accountSession = null;
@@ -47,10 +55,22 @@ const translations = {
     pageTitle: "Die Welt wartet draußen",
     pageDescription: "Raus ins Abenteuer. Die Welt wartet draußen.",
     navLabel: "Hauptnavigation",
+    logo_menu_title: "Design",
+    design_austria: "Österreich",
+    design_standard: "Standard (Tirol)",
+    design_wien: "Wien",
+    design_kaernten: "Kärnten",
+    design_vorarlberg: "Vorarlberg",
+    design_niederoesterreich: "Niederösterreich",
+    design_oberoesterreich: "Oberösterreich",
+    design_salzburg: "Salzburg",
+    design_burgenland: "Burgenland",
+    design_steiermark: "Steiermark",
     menuOpen: "Menü öffnen",
     menuClose: "Menü schließen",
     chooseLanguage: "Sprache auswählen",
     feedback_button: "Feedback oder Fragen",
+    feedback_contact_text: "Für Fragen und Feedback melden Sie sich bitte bei:",
     account_button: "Konto",
     account_preview_message: "Melde dich an oder registriere dich mit deiner E-Mail-Adresse und einem achtstelligen Bestätigungscode.",
     account_mode_aria: "Anmeldeart",
@@ -92,10 +112,21 @@ const translations = {
     knot_step_two: "Schritt 2",
     knot_step_two_text: "Führe die Enden wie abgebildet durch und ziehe beide Seiten gleichmäßig fest.",
     knot_step_two_alt: "Fertig geknüpfter Weberknoten",
+    crossed_knot_title: "Gekreuzter Weberknoten",
+    crossed_knot_step_one: "Schritt 1",
+    crossed_knot_step_one_text: "Führe die beiden Seilenden wie auf dem Bild gezeigt über Kreuz durch die Schlaufe.",
+    crossed_knot_step_one_alt: "Seilenden werden durch die Schlaufe des gekreuzten Weberknotens geführt",
+    crossed_knot_step_two: "Schritt 2",
+    crossed_knot_step_two_text: "Ziehe die freien Seilenden in entgegengesetzte Richtungen, bis der Knoten fest sitzt.",
+    crossed_knot_step_two_alt: "Gekreuzter Weberknoten mit beiden freien Seilenden",
     fire_eyebrow: "Feuer entdecken",
     fire_title: "Finde neue",
     fire_types: "Feuerarten.",
     fire_description: "Entdecke, wie vielseitig Feuerstellen sein können: Einige spenden Wärme, andere eignen sich zum Kochen oder werden zum gemütlichen Treffpunkt am Abend. Lerne ihre Unterschiede kennen und erfahre, worauf es beim sicheren Umgang ankommt. Feuer machen wir nur dort, wo es erlaubt ist, und immer gemeinsam mit erfahrenen Pfadfinderinnen und Pfadfindern.",
+    block_fire_title: "Blockfeuer",
+    block_fire_description: "Ein Blockfeuer besteht aus Holzstücken, die quadratisch übereinandergeschichtet werden. In die Mitte kommen Zünder und kleinere Holzstücke. Darum werden größere Holzstücke abwechselnd quer übereinandergelegt, sodass eine Art Turm entsteht. Dadurch kann das Feuer gleichmäßig brennen.",
+    block_fire_alt: "Blockfeuer aus quadratisch übereinandergeschichteten Holzstücken",
+    fire_type_viewer_close: "Vollbildansicht schließen",
     cook_eyebrow: "Gemeinsam kochen",
     cook_title: "Lerne zu",
     cook_action: "kochen.",
@@ -105,10 +136,22 @@ const translations = {
     pageTitle: "The World Is Waiting Outdoors",
     pageDescription: "Off on an adventure. The world is waiting outdoors.",
     navLabel: "Main navigation",
+    logo_menu_title: "Design",
+    design_austria: "Austria",
+    design_standard: "Standard (Tirol)",
+    design_wien: "Vienna",
+    design_kaernten: "Carinthia",
+    design_vorarlberg: "Vorarlberg",
+    design_niederoesterreich: "Lower Austria",
+    design_oberoesterreich: "Upper Austria",
+    design_salzburg: "Salzburg",
+    design_burgenland: "Burgenland",
+    design_steiermark: "Styria",
     menuOpen: "Open menu",
     menuClose: "Close menu",
     chooseLanguage: "Choose a language",
     feedback_button: "Write feedback",
+    feedback_contact_text: "For questions or feedback, please contact:",
     account_button: "Account",
     account_preview_message: "Sign in or register with your email address and an eight-digit verification code.",
     account_mode_aria: "Sign-in method",
@@ -150,10 +193,21 @@ const translations = {
     knot_step_two: "Step 2",
     knot_step_two_text: "Pass the ends through as shown and pull both sides evenly to tighten.",
     knot_step_two_alt: "Finished reef knot",
+    crossed_knot_title: "Crossed reef knot",
+    crossed_knot_step_one: "Step 1",
+    crossed_knot_step_one_text: "Pass the two rope ends over each other through the loop, as shown.",
+    crossed_knot_step_one_alt: "Rope ends crossing through the loop of a crossed reef knot",
+    crossed_knot_step_two: "Step 2",
+    crossed_knot_step_two_text: "Pull the loose rope ends in opposite directions until the knot is tight.",
+    crossed_knot_step_two_alt: "Crossed reef knot with both loose ends",
     fire_eyebrow: "Discover fire",
     fire_title: "Explore new",
     fire_types: "fire lays.",
     fire_description: "Explore how different campfire setups are used: some provide warmth, others are better for cooking or create a cozy place to gather in the evening. Learn what makes them different and how to stay safe around fire. Only build fires where permitted, and always with experienced scouts.",
+    block_fire_title: "Log cabin fire",
+    block_fire_description: "A log cabin fire is built by stacking pieces of wood in alternating square layers. Place tinder and smaller kindling in the center. Add larger logs crosswise, alternating each layer to form a tower. This helps the fire burn evenly.",
+    block_fire_alt: "Log cabin fire made from square layers of stacked wood",
+    fire_type_viewer_close: "Close full-screen view",
     cook_eyebrow: "Cooking together",
     cook_title: "Learn to",
     cook_action: "cook.",
@@ -163,10 +217,22 @@ const translations = {
     pageTitle: "El mundo te espera ahí fuera",
     pageDescription: "Sal a la aventura. El mundo te espera ahí fuera.",
     navLabel: "Navegación principal",
+    logo_menu_title: "Diseño",
+    design_austria: "Austria",
+    design_standard: "Estándar (Tirol)",
+    design_wien: "Viena",
+    design_kaernten: "Carintia",
+    design_vorarlberg: "Vorarlberg",
+    design_niederoesterreich: "Baja Austria",
+    design_oberoesterreich: "Alta Austria",
+    design_salzburg: "Salzburgo",
+    design_burgenland: "Burgenland",
+    design_steiermark: "Estiria",
     menuOpen: "Abrir menú",
     menuClose: "Cerrar menú",
     chooseLanguage: "Elegir idioma",
     feedback_button: "Enviar comentarios",
+    feedback_contact_text: "Si tienes preguntas o comentarios, ponte en contacto con:",
     account_button: "Cuenta",
     account_preview_message: "Inicia sesión o regístrate con tu correo electrónico y un código de verificación de ocho dígitos.",
     account_mode_aria: "Método de acceso",
@@ -208,10 +274,21 @@ const translations = {
     knot_step_two: "Paso 2",
     knot_step_two_text: "Pasa los extremos como se muestra y tira de ambos lados por igual para apretar.",
     knot_step_two_alt: "Nudo llano terminado",
+    crossed_knot_title: "Nudo llano cruzado",
+    crossed_knot_step_one: "Paso 1",
+    crossed_knot_step_one_text: "Pasa los dos extremos de la cuerda cruzados por el lazo, como se muestra.",
+    crossed_knot_step_one_alt: "Extremos de cuerda cruzados pasando por el lazo del nudo llano",
+    crossed_knot_step_two: "Paso 2",
+    crossed_knot_step_two_text: "Tira de los extremos libres en direcciones opuestas hasta que el nudo quede apretado.",
+    crossed_knot_step_two_alt: "Nudo llano cruzado con los dos extremos libres",
     fire_eyebrow: "Descubre el fuego",
     fire_title: "Descubre nuevas",
     fire_types: "formas de hacer fuego.",
     fire_description: "Descubre los distintos usos de las fogatas: algunas dan calor, otras sirven para cocinar o se convierten en un lugar acogedor para reunirse al anochecer. Aprende qué las diferencia y cómo actuar con seguridad. Solo encendemos fuego donde está permitido y siempre con scouts con experiencia.",
+    block_fire_title: "Fuego en pagoda",
+    block_fire_description: "Una fogata en pagoda se construye apilando leños en capas cuadradas. En el centro se colocan la yesca y ramas pequeñas. Alrededor, se ponen leños más grandes en capas alternas y cruzadas, formando una especie de torre. Así, el fuego puede arder de manera uniforme.",
+    block_fire_alt: "Fuego en pagoda hecho con capas cuadradas de leña",
+    fire_type_viewer_close: "Cerrar vista a pantalla completa",
     cook_eyebrow: "Cocinar en equipo",
     cook_title: "Aprende a",
     cook_action: "cocinar.",
@@ -221,10 +298,22 @@ const translations = {
     pageTitle: "Le monde vous attend dehors",
     pageDescription: "En route pour l’aventure. Le monde vous attend dehors.",
     navLabel: "Navigation principale",
+    logo_menu_title: "Design",
+    design_austria: "Autriche",
+    design_standard: "Standard (Tyrol)",
+    design_wien: "Vienne",
+    design_kaernten: "Carinthie",
+    design_vorarlberg: "Vorarlberg",
+    design_niederoesterreich: "Basse-Autriche",
+    design_oberoesterreich: "Haute-Autriche",
+    design_salzburg: "Salzbourg",
+    design_burgenland: "Burgenland",
+    design_steiermark: "Styrie",
     menuOpen: "Ouvrir le menu",
     menuClose: "Fermer le menu",
     chooseLanguage: "Choisir la langue",
     feedback_button: "Donner votre avis",
+    feedback_contact_text: "Pour toute question ou remarque, contacte-nous à l’adresse :",
     account_button: "Compte",
     account_preview_message: "Connectez-vous ou inscrivez-vous avec votre adresse e-mail et un code de vérification à huit chiffres.",
     account_mode_aria: "Méthode de connexion",
@@ -266,10 +355,21 @@ const translations = {
     knot_step_two: "Étape 2",
     knot_step_two_text: "Fais passer les extrémités comme sur l’image et tire uniformément des deux côtés pour serrer.",
     knot_step_two_alt: "Nœud plat terminé",
+    crossed_knot_title: "Nœud plat croisé",
+    crossed_knot_step_one: "Étape 1",
+    crossed_knot_step_one_text: "Fais passer les deux extrémités de la corde en les croisant dans la boucle, comme sur l’image.",
+    crossed_knot_step_one_alt: "Extrémités de corde croisées passant dans la boucle du nœud plat",
+    crossed_knot_step_two: "Étape 2",
+    crossed_knot_step_two_text: "Tire sur les extrémités libres dans des directions opposées jusqu’à ce que le nœud soit serré.",
+    crossed_knot_step_two_alt: "Nœud plat croisé avec ses deux extrémités libres",
     fire_eyebrow: "Découvrir le feu",
     fire_title: "Découvre de nouveaux",
     fire_types: "types de feu.",
     fire_description: "Découvre les différents usages des feux de camp : certains réchauffent, d’autres permettent de cuisiner ou deviennent un lieu convivial pour se retrouver le soir. Apprends ce qui les distingue et comment rester prudent. Nous faisons du feu uniquement là où c’est autorisé et toujours avec des scouts expérimentés.",
+    block_fire_title: "Feu en pagode",
+    block_fire_description: "Un feu en pagode se construit en empilant des morceaux de bois en carré. Place de l’amadou et du petit bois au centre. Dispose ensuite de plus grosses bûches en alternant leur orientation pour former une sorte de tour. Le feu peut ainsi brûler régulièrement.",
+    block_fire_alt: "Feu en pagode constitué de bûches empilées en carré",
+    fire_type_viewer_close: "Fermer la vue plein écran",
     cook_eyebrow: "Cuisiner ensemble",
     cook_title: "Apprends à",
     cook_action: "cuisiner.",
@@ -279,10 +379,22 @@ const translations = {
     pageTitle: "O mundo espera por ti lá fora",
     pageDescription: "Parte à aventura. O mundo espera por ti lá fora.",
     navLabel: "Navegação principal",
+    logo_menu_title: "Design",
+    design_austria: "Áustria",
+    design_standard: "Padrão (Tirol)",
+    design_wien: "Viena",
+    design_kaernten: "Caríntia",
+    design_vorarlberg: "Vorarlberg",
+    design_niederoesterreich: "Baixa Áustria",
+    design_oberoesterreich: "Alta Áustria",
+    design_salzburg: "Salzburgo",
+    design_burgenland: "Burgenland",
+    design_steiermark: "Estíria",
     menuOpen: "Abrir menu",
     menuClose: "Fechar menu",
     chooseLanguage: "Escolher idioma",
     feedback_button: "Enviar feedback",
+    feedback_contact_text: "Para dúvidas ou comentários, contacta-nos através de:",
     account_button: "Conta",
     account_preview_message: "Inicia sessão ou regista-te com o teu endereço de e-mail e um código de confirmação de oito dígitos.",
     account_mode_aria: "Método de início de sessão",
@@ -324,10 +436,21 @@ const translations = {
     knot_step_two: "Passo 2",
     knot_step_two_text: "Passa as pontas como indicado e puxa os dois lados por igual para apertar.",
     knot_step_two_alt: "Nó direito concluído",
+    crossed_knot_title: "Nó direito cruzado",
+    crossed_knot_step_one: "Passo 1",
+    crossed_knot_step_one_text: "Passa as duas pontas da corda cruzadas pela laçada, como indicado.",
+    crossed_knot_step_one_alt: "Pontas da corda cruzadas a passar pela laçada do nó direito",
+    crossed_knot_step_two: "Passo 2",
+    crossed_knot_step_two_text: "Puxa as pontas soltas em direções opostas até o nó ficar bem apertado.",
+    crossed_knot_step_two_alt: "Nó direito cruzado com as duas pontas soltas",
     fire_eyebrow: "Descobrir o fogo",
     fire_title: "Descobre novos",
     fire_types: "tipos de fogo.",
     fire_description: "Descobre as várias utilizações das fogueiras: algumas dão calor, outras servem para cozinhar ou tornam-se um ponto de encontro acolhedor ao fim do dia. Aprende as diferenças e como agir em segurança. Fazemos fogueiras apenas onde é permitido e sempre com escuteiros experientes.",
+    block_fire_title: "Fogueira em pagode",
+    block_fire_description: "Uma fogueira em pagode é feita empilhando pedaços de madeira em camadas quadradas. Coloca acendalhas e pedaços menores no centro. À volta, dispõe toras maiores alternadamente em cruz, formando uma espécie de torre. Assim, o fogo pode arder de forma uniforme.",
+    block_fire_alt: "Fogueira em pagode feita com camadas quadradas de madeira",
+    fire_type_viewer_close: "Fechar vista em ecrã inteiro",
     cook_eyebrow: "Cozinhar em conjunto",
     cook_title: "Aprende a",
     cook_action: "cozinhar.",
@@ -337,10 +460,22 @@ const translations = {
     pageTitle: "Мир ждет тебя на природе",
     pageDescription: "Навстречу приключениям. Мир ждет тебя на природе.",
     navLabel: "Главная навигация",
+    logo_menu_title: "Дизайн",
+    design_austria: "Австрия",
+    design_standard: "Стандартный (Тироль)",
+    design_wien: "Вена",
+    design_kaernten: "Каринтия",
+    design_vorarlberg: "Форарльберг",
+    design_niederoesterreich: "Нижняя Австрия",
+    design_oberoesterreich: "Верхняя Австрия",
+    design_salzburg: "Зальцбург",
+    design_burgenland: "Бургенланд",
+    design_steiermark: "Штирия",
     menuOpen: "Открыть меню",
     menuClose: "Закрыть меню",
     chooseLanguage: "Выбрать язык",
     feedback_button: "Оставить отзыв",
+    feedback_contact_text: "По вопросам и отзывам обращайтесь по адресу:",
     account_button: "Аккаунт",
     account_preview_message: "Войдите или зарегистрируйтесь с помощью электронной почты и восьмизначного кода подтверждения.",
     account_mode_aria: "Способ входа",
@@ -382,10 +517,21 @@ const translations = {
     knot_step_two: "Шаг 2",
     knot_step_two_text: "Проденьте концы, как показано, и равномерно потяните за обе стороны, чтобы затянуть узел.",
     knot_step_two_alt: "Готовый прямой узел",
+    crossed_knot_title: "Перекрёстный прямой узел",
+    crossed_knot_step_one: "Шаг 1",
+    crossed_knot_step_one_text: "Перекрестите концы верёвки и проденьте их через петлю, как показано на рисунке.",
+    crossed_knot_step_one_alt: "Концы верёвки перекрещены и продеты через петлю узла",
+    crossed_knot_step_two: "Шаг 2",
+    crossed_knot_step_two_text: "Потяните свободные концы в противоположные стороны, пока узел не затянется.",
+    crossed_knot_step_two_alt: "Перекрёстный прямой узел с двумя свободными концами",
     fire_eyebrow: "Знакомство с огнем",
     fire_title: "Открой новые",
     fire_types: "виды костров.",
     fire_description: "Узнай, какими бывают костры: одни согревают, другие подходят для приготовления еды или становятся уютным местом для вечерних встреч. Изучи их особенности и правила безопасности. Разводи огонь только там, где это разрешено, и всегда вместе с опытными скаутами.",
+    block_fire_title: "Костёр-колодец",
+    block_fire_description: "Костёр-колодец складывают из поленьев, укладывая их квадратными слоями. В центр помещают растопку и мелкие щепки. Вокруг укладывают более крупные поленья, чередуя их направление, чтобы получилась башенка. Так костёр может гореть равномерно.",
+    block_fire_alt: "Костёр-колодец из поленьев, сложенных квадратными слоями",
+    fire_type_viewer_close: "Закрыть полноэкранный просмотр",
     cook_eyebrow: "Готовим вместе",
     cook_title: "Учись",
     cook_action: "готовить.",
@@ -531,10 +677,34 @@ function renderAccountSession(session) {
 
 function setAdventureSubmenuOpen(isOpen) {
   adventureToggle.setAttribute("aria-expanded", String(isOpen));
-  adventureSubmenu.hidden = !isOpen;
+  setCollapsibleOpen(adventureSubmenu, isOpen);
+}
+
+function setCollapsibleOpen(panel, isOpen) {
+  if (!panel) return;
+  window.clearTimeout(panel.collapsibleTimeout);
+
+  if (isOpen) {
+    panel.hidden = false;
+    requestAnimationFrame(() => {
+      panel.classList.add("is-open");
+      panel.collapsibleTimeout = window.setTimeout(() => {
+        panel.dataset.open = "true";
+      }, 350);
+    });
+  } else {
+    panel.classList.remove("is-open");
+    panel.collapsibleTimeout = window.setTimeout(() => {
+      panel.hidden = true;
+      delete panel.dataset.open;
+    }, 350);
+  }
 }
 
 function setMenuOpen(isOpen, restoreFocus = false) {
+  if (isOpen && logoMenuToggle.getAttribute("aria-expanded") === "true") {
+    setLogoMenuOpen(false);
+  }
   document.body.classList.toggle("menu-open", isOpen);
   menuToggle.setAttribute("aria-expanded", String(isOpen));
   menuToggle.setAttribute("aria-label", isOpen ? translations[currentLanguage].menuClose : translations[currentLanguage].menuOpen);
@@ -545,8 +715,10 @@ function setMenuOpen(isOpen, restoreFocus = false) {
 
   if (!isOpen) {
     setAdventureSubmenuOpen(false);
-    accountPreview.hidden = true;
+    setCollapsibleOpen(accountPreview, false);
+    setCollapsibleOpen(feedbackPanel, false);
     accountToggle.setAttribute("aria-expanded", "false");
+    feedbackToggle.setAttribute("aria-expanded", "false");
   }
 
   if (isOpen) {
@@ -554,6 +726,32 @@ function setMenuOpen(isOpen, restoreFocus = false) {
   } else if (restoreFocus) {
     menuToggle.focus();
   }
+}
+
+function setLogoMenuOpen(isOpen, restoreFocus = false) {
+  if (isOpen && menuToggle.getAttribute("aria-expanded") === "true") {
+    setMenuOpen(false);
+  }
+  document.body.classList.toggle("logo-menu-open", isOpen);
+  logoMenuToggle.setAttribute("aria-expanded", String(isOpen));
+  logoMenuToggle.setAttribute("aria-label", isOpen ? translations[currentLanguage].menuClose : translations[currentLanguage].menuOpen);
+  logoMenu.setAttribute("aria-hidden", String(!isOpen));
+  logoMenu.inert = !isOpen;
+
+  if (isOpen) {
+    languageOptions.hidden = true;
+    languageToggle.setAttribute("aria-expanded", "false");
+    logoMenuClose.focus();
+  } else if (restoreFocus) {
+    logoMenuToggle.focus();
+  }
+}
+
+function setDesign(design) {
+  document.documentElement.dataset.design = design;
+  designOptions.forEach((option) => {
+    option.setAttribute("aria-pressed", String(option.dataset.designOption === design));
+  });
 }
 
 function setLanguage(language) {
@@ -565,8 +763,8 @@ function setLanguage(language) {
   document.querySelector("#page-description").content = copy.pageDescription;
   menu.setAttribute("aria-label", copy.navLabel);
   menuToggle.setAttribute("aria-label", menuToggle.getAttribute("aria-expanded") === "true" ? copy.menuClose : copy.menuOpen);
+  logoMenuToggle.setAttribute("aria-label", logoMenuToggle.getAttribute("aria-expanded") === "true" ? copy.menuClose : copy.menuOpen);
   languageToggle.setAttribute("aria-label", copy.chooseLanguage);
-  document.querySelector(".logo").alt = copy.logoAlt;
 
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     element.textContent = copy[element.dataset.i18n];
@@ -595,19 +793,32 @@ function setLanguage(language) {
 }
 
 function renderKnotStep() {
-  const step = knotSteps[currentKnotStep];
+  const step = currentKnotSteps[currentKnotStep];
+  if (!step) return;
   const image = step.querySelector("img");
+  const title = knotViewer.querySelector("#knot-viewer-title");
+  title.textContent = currentKnotTitle;
   knotViewerImage.src = image.src;
   knotViewerImage.alt = image.alt;
   knotViewerStep.textContent = step.querySelector("strong").textContent;
   knotViewerDescription.textContent = step.querySelector("figcaption p").textContent;
-  knotViewerCount.textContent = `${currentKnotStep + 1} / ${knotSteps.length}`;
+  knotViewerCount.textContent = `${currentKnotStep + 1} / ${currentKnotSteps.length}`;
   knotViewerPrevious.hidden = currentKnotStep === 0;
-  knotViewerNext.hidden = currentKnotStep === knotSteps.length - 1;
+  knotViewerNext.hidden = currentKnotStep === currentKnotSteps.length - 1;
+  knotViewerSteps.hidden = currentKnotSteps.length < 2;
   knotViewerSteps.dataset.activeStep = String(currentKnotStep);
-  knotViewerStepTabs.forEach((tab, index) => {
+  knotViewerSteps.replaceChildren();
+
+  currentKnotSteps.forEach((guideStep, index) => {
+    const tab = document.createElement("button");
+    tab.className = "knot-viewer-step-tab";
+    tab.type = "button";
+    tab.dataset.stepIndex = String(index);
+    tab.setAttribute("aria-label", guideStep.querySelector("strong").textContent);
     if (index === currentKnotStep) tab.setAttribute("aria-current", "step");
-    else tab.removeAttribute("aria-current");
+    tab.textContent = guideStep.querySelector("strong").textContent;
+    tab.addEventListener("click", () => changeKnotStep(index));
+    knotViewerSteps.append(tab);
   });
 }
 
@@ -619,8 +830,11 @@ function animateKnotStep(direction) {
   content.classList.add("is-changing");
 }
 
-function openKnotViewer(stepIndex) {
+function openKnotViewer(stepIndex, guide, returnTarget) {
+  currentKnotSteps = [...guide.querySelectorAll(".knot-step")];
+  currentKnotTitle = guide.querySelector(".knot-guide-trigger span").textContent;
   currentKnotStep = stepIndex;
+  knotViewerReturnTarget = returnTarget || guide.querySelector(".knot-guide-trigger");
   renderKnotStep();
   knotViewer.classList.remove("is-closing");
   knotViewer.showModal();
@@ -644,9 +858,12 @@ function changeKnotStep(stepIndex) {
   animateKnotStep(direction);
 }
 
-knotGuideTrigger.addEventListener("click", () => openKnotViewer(0));
-document.querySelectorAll(".knot-step-trigger").forEach((trigger, index) => {
-  trigger.addEventListener("click", () => openKnotViewer(index));
+document.querySelectorAll(".knot-guide").forEach((guide) => {
+  const guideTrigger = guide.querySelector(".knot-guide-trigger");
+  guideTrigger.addEventListener("click", () => openKnotViewer(0, guide, guideTrigger));
+  guide.querySelectorAll(".knot-step-trigger").forEach((trigger, index) => {
+    trigger.addEventListener("click", () => openKnotViewer(index, guide, trigger));
+  });
 });
 
 knotViewerClose.addEventListener("click", closeKnotViewer);
@@ -659,32 +876,84 @@ knotViewer.addEventListener("animationend", (event) => {
   knotViewer.classList.remove("is-closing");
   knotViewer.close();
 });
-knotViewer.addEventListener("close", () => knotGuideTrigger.focus());
+knotViewer.addEventListener("close", () => {
+  if (knotViewerReturnTarget) knotViewerReturnTarget.focus();
+});
 
 knotViewerPrevious.addEventListener("click", () => {
   changeKnotStep(Math.max(0, currentKnotStep - 1));
 });
 
 knotViewerNext.addEventListener("click", () => {
-  changeKnotStep(Math.min(knotSteps.length - 1, currentKnotStep + 1));
+  changeKnotStep(Math.min(currentKnotSteps.length - 1, currentKnotStep + 1));
 });
 
-knotViewerStepTabs.forEach((tab) => {
-  tab.addEventListener("click", () => changeKnotStep(Number(tab.dataset.stepIndex)));
+function closeFireTypeViewer() {
+  if (!fireTypeViewer.open || fireTypeViewer.classList.contains("is-closing")) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    fireTypeViewer.close();
+    return;
+  }
+  fireTypeViewer.classList.add("is-closing");
+}
+
+fireTypeCard.addEventListener("click", () => {
+  fireTypeViewer.classList.remove("is-closing");
+  fireTypeViewer.showModal();
+  fireTypeViewerClose.focus();
 });
+
+fireTypeViewerClose.addEventListener("click", closeFireTypeViewer);
+fireTypeViewer.addEventListener("cancel", (event) => {
+  event.preventDefault();
+  closeFireTypeViewer();
+});
+fireTypeViewer.addEventListener("click", (event) => {
+  if (event.target === fireTypeViewer) closeFireTypeViewer();
+});
+fireTypeViewer.addEventListener("animationend", (event) => {
+  if (event.target !== fireTypeViewer || event.animationName !== "fire-type-viewer-exit") return;
+  fireTypeViewer.classList.remove("is-closing");
+  fireTypeViewer.close();
+});
+fireTypeViewer.addEventListener("close", () => fireTypeCard.focus());
 
 menuToggle.addEventListener("click", () => {
-  setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
+  const isOpening = menuToggle.getAttribute("aria-expanded") !== "true";
+  setMenuOpen(isOpening);
+});
+
+logoMenuToggle.addEventListener("click", () => {
+  const isOpening = logoMenuToggle.getAttribute("aria-expanded") !== "true";
+  setLogoMenuOpen(isOpening);
+});
+
+designOptions.forEach((option) => {
+  option.addEventListener("click", () => setDesign(option.dataset.designOption));
 });
 
 menuBackdrop.addEventListener("click", () => setMenuOpen(false, true));
+logoMenuClose.addEventListener("click", () => setLogoMenuOpen(false, true));
+logoMenuBackdrop.addEventListener("click", () => setLogoMenuOpen(false, true));
+
+const designSectionToggle = document.querySelector(".design-section-toggle");
+const austriaDesignOptions = document.querySelector("#austria-design-options");
+
+designSectionToggle.addEventListener("click", () => {
+  const isOpening = designSectionToggle.getAttribute("aria-expanded") !== "true";
+  designSectionToggle.setAttribute("aria-expanded", String(isOpening));
+  austriaDesignOptions.setAttribute("aria-hidden", String(!isOpening));
+  austriaDesignOptions.inert = !isOpening;
+});
 
 adventureToggle.addEventListener("click", () => {
   const isOpening = adventureToggle.getAttribute("aria-expanded") !== "true";
   setAdventureSubmenuOpen(isOpening);
   if (isOpening) {
-    accountPreview.hidden = true;
+    setCollapsibleOpen(accountPreview, false);
     accountToggle.setAttribute("aria-expanded", "false");
+    setCollapsibleOpen(feedbackPanel, false);
+    feedbackToggle.setAttribute("aria-expanded", "false");
   }
 });
 
@@ -707,19 +976,23 @@ languageOptions.querySelectorAll(".language-option").forEach((option) => {
 });
 
 feedbackToggle.addEventListener("click", () => {
-  feedbackPanel.hidden = !feedbackPanel.hidden;
-  feedbackToggle.setAttribute("aria-expanded", String(!feedbackPanel.hidden));
-  if (!feedbackPanel.hidden) {
-    accountPreview.hidden = true;
+  const isOpening = feedbackToggle.getAttribute("aria-expanded") !== "true";
+  setCollapsibleOpen(feedbackPanel, isOpening);
+  feedbackToggle.setAttribute("aria-expanded", String(isOpening));
+  if (isOpening) {
+    setCollapsibleOpen(accountPreview, false);
     accountToggle.setAttribute("aria-expanded", "false");
     setAdventureSubmenuOpen(false);
   }
 });
 
 accountToggle.addEventListener("click", () => {
-  accountPreview.hidden = !accountPreview.hidden;
-  accountToggle.setAttribute("aria-expanded", String(!accountPreview.hidden));
-  if (!accountPreview.hidden) {
+  const isOpening = accountToggle.getAttribute("aria-expanded") !== "true";
+  setCollapsibleOpen(accountPreview, isOpening);
+  accountToggle.setAttribute("aria-expanded", String(isOpening));
+  if (isOpening) {
+    setCollapsibleOpen(feedbackPanel, false);
+    feedbackToggle.setAttribute("aria-expanded", "false");
     setAdventureSubmenuOpen(false);
     if (!supabaseClient) {
       setAccountStatus(accountInitMessageKey, "error");
@@ -853,12 +1126,18 @@ document.addEventListener("keydown", (event) => {
     languageToggle.setAttribute("aria-expanded", "false");
     languageToggle.focus();
   } else if (!accountPreview.hidden) {
-    accountPreview.hidden = true;
+    setCollapsibleOpen(accountPreview, false);
     accountToggle.setAttribute("aria-expanded", "false");
     accountToggle.focus();
+  } else if (!feedbackPanel.hidden) {
+    setCollapsibleOpen(feedbackPanel, false);
+    feedbackToggle.setAttribute("aria-expanded", "false");
+    feedbackToggle.focus();
   } else if (adventureToggle.getAttribute("aria-expanded") === "true") {
     setAdventureSubmenuOpen(false);
     adventureToggle.focus();
+  } else if (logoMenuToggle.getAttribute("aria-expanded") === "true") {
+    setLogoMenuOpen(false, true);
   } else if (menuToggle.getAttribute("aria-expanded") === "true") {
     setMenuOpen(false, true);
   }
