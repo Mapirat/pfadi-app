@@ -99,6 +99,8 @@ const translations = {
     knots_title: "Lerne Knoten.",
     step_by_step: "Step by step.",
     knots_description: "Entdecke Schritt für Schritt, wie verschiedene Knoten geknüpft werden. Lerne viele weitere Knoten kennen, finde heraus, wofür sie sich eignen, und übe die Handgriffe, bis sie sitzen. So bist du fürs Zeltlager, Wanderungen und kleine Herausforderungen unterwegs gut vorbereitet.",
+    knot_show_more: "Mehr anzeigen",
+    knot_show_less: "Weniger anzeigen",
     knot_guide_title: "Weberknoten",
     knot_viewer_close: "Anleitung schließen",
     knot_viewer_previous: "Vorheriger Schritt",
@@ -185,6 +187,8 @@ const translations = {
     knots_title: "Learn knots.",
     step_by_step: "Step by step.",
     knots_description: "Discover how to tie different knots, one step at a time. Learn many more knots, find out what each one is useful for, and practice the hand movements until they become second nature. These skills will get you ready for camp, hikes, and little challenges along the way.",
+    knot_show_more: "Show more",
+    knot_show_less: "Show less",
     knot_guide_title: "Reef knot",
     knot_viewer_close: "Close instructions",
     knot_viewer_previous: "Previous step",
@@ -271,6 +275,8 @@ const translations = {
     knots_title: "Aprende nudos.",
     step_by_step: "Paso a paso.",
     knots_description: "Descubre paso a paso cómo hacer distintos nudos. Aprende muchos más, averigua para qué sirve cada uno y practica hasta que los movimientos te salgan con soltura. Así estarás preparado para campamentos, excursiones y pequeños retos al aire libre.",
+    knot_show_more: "Mostrar más",
+    knot_show_less: "Mostrar menos",
     knot_guide_title: "Nudo llano",
     knot_viewer_close: "Cerrar instrucciones",
     knot_viewer_previous: "Paso anterior",
@@ -357,6 +363,8 @@ const translations = {
     knots_title: "Apprends les nœuds.",
     step_by_step: "Pas à pas.",
     knots_description: "Découvre pas à pas comment réaliser différents nœuds. Apprends-en beaucoup d’autres, découvre à quoi chacun sert et entraîne-toi jusqu’à maîtriser les gestes. Tu seras ainsi prêt pour les camps, les randonnées et les petits défis en plein air.",
+    knot_show_more: "Afficher plus",
+    knot_show_less: "Afficher moins",
     knot_guide_title: "Nœud plat",
     knot_viewer_close: "Fermer le guide",
     knot_viewer_previous: "Étape précédente",
@@ -443,6 +451,8 @@ const translations = {
     knots_title: "Aprende nós.",
     step_by_step: "Passo a passo.",
     knots_description: "Descobre passo a passo como fazer diferentes nós. Aprende muitos outros, percebe para que serve cada um e pratica os movimentos até os fazeres com confiança. Assim estarás preparado para acampamentos, caminhadas e pequenos desafios ao ar livre.",
+    knot_show_more: "Mostrar mais",
+    knot_show_less: "Mostrar menos",
     knot_guide_title: "Nó direito",
     knot_viewer_close: "Fechar instruções",
     knot_viewer_previous: "Passo anterior",
@@ -529,6 +539,8 @@ const translations = {
     knots_title: "Учи узлы.",
     step_by_step: "Шаг за шагом.",
     knots_description: "Шаг за шагом узнавай, как завязывать разные узлы. Осваивай новые узлы, выясняй, для чего нужен каждый из них, и тренируй движения, пока они не станут привычными. Эти навыки пригодятся в лагере, походе и других небольших приключениях на природе.",
+    knot_show_more: "Показать больше",
+    knot_show_less: "Показать меньше",
     knot_guide_title: "Прямой узел",
     knot_viewer_close: "Закрыть инструкцию",
     knot_viewer_previous: "Предыдущий шаг",
@@ -799,6 +811,11 @@ function setLanguage(language) {
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     element.textContent = copy[element.dataset.i18n];
   });
+  const knotMoreToggle = document.querySelector(".knot-more-toggle");
+  if (knotMoreToggle) {
+    knotMoreToggle.querySelector("[data-i18n]").textContent =
+      copy[knotMoreToggle.getAttribute("aria-expanded") === "true" ? "knot_show_less" : "knot_show_more"];
+  }
   document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
     element.placeholder = copy[element.dataset.i18nPlaceholder];
   });
@@ -921,6 +938,18 @@ knotViewer.addEventListener("click", (event) => {
   if (nextButton) {
     changeKnotStep(Math.min(currentKnotSteps.length - 1, currentKnotStep + 1));
   }
+});
+
+const knotMoreToggle = document.querySelector(".knot-more-toggle");
+const additionalKnotGuides = document.querySelector(".additional-knot-guides");
+
+knotMoreToggle.addEventListener("click", () => {
+  const isOpening = knotMoreToggle.getAttribute("aria-expanded") !== "true";
+  knotMoreToggle.setAttribute("aria-expanded", String(isOpening));
+  additionalKnotGuides.classList.toggle("is-open", isOpening);
+  additionalKnotGuides.setAttribute("aria-hidden", String(!isOpening));
+  knotMoreToggle.querySelector("[data-i18n]").textContent =
+    translations[currentLanguage][isOpening ? "knot_show_less" : "knot_show_more"];
 });
 
 function closeFireTypeViewer() {

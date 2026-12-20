@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#111111">
   <meta name="description" content="Raus ins Abenteuer. Die Welt wartet draußen." id="page-description">
   <title>Die Welt wartet draußen</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=more-knots">
 </head>
 <body>
   <header class="masthead">
@@ -254,6 +254,8 @@
             </li>
           </ol>
         </div>
+        <div class="additional-knot-guides" id="additional-knot-guides" aria-hidden="true">
+          <div class="additional-knot-guides-inner">
         <div class="knot-guide crossed-knot-guide">
           <h3><button class="knot-guide-trigger" type="button" aria-haspopup="dialog" aria-controls="knot-viewer"><span data-i18n="crossed_knot_title">Gekreuzter Weberknoten</span></button></h3>
           <ol class="knot-steps">
@@ -308,6 +310,12 @@
             </li>
           </ol>
         </div>
+          </div>
+        </div>
+      <button class="knot-more-toggle" type="button" aria-expanded="false" aria-controls="additional-knot-guides">
+        <span data-i18n="knot_show_more">Mehr anzeigen</span>
+        <span class="knot-more-chevron" aria-hidden="true">⌄</span>
+      </button>
       </div>
       <div class="knot-graphic" aria-hidden="true"><span></span><span></span><span></span></div>
     </section>
@@ -377,6 +385,6 @@
   </main>
   <script src="supabase-config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
-  <script src="script.js"></script>
+  <script src="script.js?v=more-knots"></script>
 </body>
 </html>

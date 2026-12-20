@@ -829,6 +829,42 @@ h1 span { color: var(--red-light); }
   cursor: pointer;
 }
 .knot-guide-trigger:hover { text-decoration: underline; text-underline-offset: 4px; }
+.additional-knot-guides {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows .35s ease, opacity .25s ease;
+}
+.additional-knot-guides-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+.knot-more-toggle {
+  margin-top: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border: 0;
+  color: var(--white);
+  background: transparent;
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
+}
+.knot-more-toggle:hover { color: var(--red-light); }
+.knot-more-chevron {
+  display: inline-block;
+  font-size: 20px;
+  transition: transform .25s ease;
+}
+.additional-knot-guides.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.knot-more-toggle[aria-expanded="true"] .knot-more-chevron {
+  transform: rotate(180deg);
+}
 .knot-steps {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -957,6 +993,8 @@ h1 span { color: var(--red-light); }
   font-size: 46px;
   line-height: 1;
   transform: translateY(-50%);
+  z-index: 3;
+  pointer-events: auto;
 }
 .knot-viewer-nav:hover,
 .knot-viewer-close:hover { border-color: var(--red-light); color: var(--red-light); }
@@ -1436,7 +1474,8 @@ h1 span { color: var(--red-light); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .logo-menu, .design-option, .design-options, .design-section-chevron { transition: none; }
+  .logo-menu, .design-option, .design-options, .design-section-chevron,
+  .additional-knot-guides, .knot-more-chevron { transition: none; }
   .js-ready .scroll-reveal { opacity: 1; transform: none; transition: none; }
   .knot-viewer[open],
   .knot-viewer.is-closing,
