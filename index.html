@@ -98,9 +98,8 @@
     <button class="feedback-toggle" type="button" aria-expanded="false" aria-controls="feedback-panel" data-i18n="feedback_button">Feedback schreiben</button>
     <div class="feedback-panel" id="feedback-panel" hidden>
       <p class="feedback-contact">
-        <span data-i18n="feedback_contact_before">Feedback bitte an</span>
-        <a href="mailto:pfadi.feedback.support@gmail.com">pfadi.feedback.support@gmail.com</a>
-        <span data-i18n="feedback_contact_after">schreiben.</span>
+        Für Fragen und Feedback melden Sie sich bitte bei:
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=pfadi.feedback.support@gmail.com" target="_blank" rel="noopener noreferrer">pfadi.feedback.support@gmail.com</a>
       </p>
     </div>
   </nav>
@@ -150,6 +149,33 @@
             </li>
           </ol>
         </div>
+        <div class="knot-guide crossed-knot-guide">
+          <h3><button class="knot-guide-trigger" type="button" aria-haspopup="dialog" aria-controls="knot-viewer"><span>Gekreuzter Weberknoten</span></button></h3>
+          <ol class="knot-steps">
+            <li class="knot-step">
+              <figure>
+                <button class="knot-step-trigger" type="button" aria-haspopup="dialog" aria-controls="knot-viewer">
+                  <img src="gekreuzter-weberknoten-schritt-1.jpg" alt="Seilenden werden durch die Schlaufe des gekreuzten Weberknotens geführt">
+                </button>
+                <figcaption>
+                  <strong>Schritt 1</strong>
+                  <p>Führe die beiden Seilenden wie auf dem Bild gezeigt über Kreuz durch die Schlaufe.</p>
+                </figcaption>
+              </figure>
+            </li>
+            <li class="knot-step">
+              <figure>
+                <button class="knot-step-trigger" type="button" aria-haspopup="dialog" aria-controls="knot-viewer">
+                  <img src="gekreuzter-weberknoten-schritt-2.jpg" alt="Gekreuzter Weberknoten mit beiden freien Seilenden">
+                </button>
+                <figcaption>
+                  <strong>Schritt 2</strong>
+                  <p>Ziehe die freien Seilenden in entgegengesetzte Richtungen, bis der Knoten fest sitzt.</p>
+                </figcaption>
+              </figure>
+            </li>
+          </ol>
+        </div>
       </div>
       <div class="knot-graphic" aria-hidden="true"><span></span><span></span><span></span></div>
     </section>
@@ -175,15 +201,30 @@
       <div class="fire-graphic" aria-hidden="true">
         <svg viewBox="0 0 240 300">
           <path d="M121 15c10 48-31 58-19 107 7-14 17-28 32-40 3 35 45 52 45 105a60 60 0 1 1-120 0c0-36 19-59 31-82 14-27 4-55 31-90Z"/>
-          <path d="M122 143c4 25-18 36-12 60 5-9 12-15 19-20 1 20 21 29 21 52a30 30 0 1 1-60 0c0-20 12-35 22-48 8-11 5-26 10-44Z"/>
+          <path d="M122 164c7 20 29 37 30 61a30 30 0 1 1-60 0c1-24 23-41 30-61Z"/>
         </svg>
       </div>
       <div class="fire-copy scroll-reveal">
         <p class="eyebrow"><span aria-hidden="true"></span><span data-i18n="fire_eyebrow">Feuer entdecken</span></p>
         <h2 id="fire-heading"><span class="heading-line" data-i18n="fire_title">Finde neue</span><br><span data-i18n="fire_types">Feuerarten.</span></h2>
         <p class="fire-description" data-i18n="fire_description">Entdecke, wie vielseitig Feuerstellen sein können: Einige spenden Wärme, andere eignen sich zum Kochen oder werden zum gemütlichen Treffpunkt am Abend. Lerne ihre Unterschiede kennen und erfahre, worauf es beim sicheren Umgang ankommt. Feuer machen wir nur dort, wo es erlaubt ist, und immer gemeinsam mit erfahrenen Pfadfinderinnen und Pfadfindern.</p>
+        <button class="fire-type-card" type="button" aria-haspopup="dialog" aria-controls="fire-type-viewer">
+          <img src="blockfeuer.jpg" alt="Blockfeuer aus quadratisch übereinandergeschichteten Holzstücken">
+          <span class="fire-type-copy">
+            <span class="fire-type-title">Blockfeuer</span>
+            <span class="fire-type-description">Ein Blockfeuer besteht aus Holzstücken, die quadratisch übereinandergeschichtet werden. In die Mitte kommen Zünder und kleinere Holzstücke. Darum werden größere Holzstücke abwechselnd quer übereinandergelegt, sodass eine Art Turm entsteht. Dadurch kann das Feuer gleichmäßig brennen.</span>
+          </span>
+        </button>
       </div>
     </section>
+    <dialog class="fire-type-viewer" id="fire-type-viewer" aria-labelledby="fire-type-viewer-title">
+      <button class="fire-type-viewer-close" type="button" aria-label="Ansicht schließen"><span aria-hidden="true">×</span></button>
+      <div class="fire-type-viewer-content">
+        <h2 id="fire-type-viewer-title">Blockfeuer</h2>
+        <img class="fire-type-viewer-image" src="blockfeuer.jpg" alt="Blockfeuer aus quadratisch übereinandergeschichteten Holzstücken">
+        <p>Ein Blockfeuer besteht aus Holzstücken, die quadratisch übereinandergeschichtet werden. In die Mitte kommen Zünder und kleinere Holzstücke. Darum werden größere Holzstücke abwechselnd quer übereinandergelegt, sodass eine Art Turm entsteht. Dadurch kann das Feuer gleichmäßig brennen.</p>
+      </div>
+    </dialog>
     <section class="cook-section" id="recipes" aria-labelledby="cook-heading">
       <div class="cook-copy scroll-reveal">
         <p class="eyebrow"><span aria-hidden="true"></span><span data-i18n="cook_eyebrow">Gemeinsam kochen</span></p>
@@ -194,7 +235,9 @@
         <svg viewBox="0 0 320 260">
           <path d="M92 101h136l-13 107H105L92 101Z"/>
           <path d="M78 101h164M92 121H64v35h34M228 121h28v35h-34"/>
-          <path d="M132 78c-12-15 12-18 0-34M160 78c-12-15 12-18 0-34M188 78c-12-15 12-18 0-34"/>
+          <path d="M132 78c-12-15 12-18 0-34"/>
+          <path d="M160 78c-12-15 12-18 0-34"/>
+          <path d="M188 78c-12-15 12-18 0-34"/>
           <path d="M121 153h78"/>
         </svg>
       </div>

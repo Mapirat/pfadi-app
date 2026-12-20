@@ -22,9 +22,10 @@ const languageCurrentName = document.querySelector(".language-current-name");
 const languageCurrentFlag = document.querySelector(".language-current-flag");
 const feedbackToggle = document.querySelector(".feedback-toggle");
 const feedbackPanel = document.querySelector(".feedback-panel");
-const feedbackLink = document.querySelector(".feedback-contact a");
+const fireTypeCard = document.querySelector(".fire-type-card");
+const fireTypeViewer = document.querySelector("#fire-type-viewer");
+const fireTypeViewerClose = document.querySelector(".fire-type-viewer-close");
 const knotViewer = document.querySelector("#knot-viewer");
-const knotGuideTrigger = document.querySelector(".knot-guide-trigger");
 const knotViewerClose = document.querySelector(".knot-viewer-close");
 const knotViewerPrevious = document.querySelector(".knot-viewer-prev");
 const knotViewerNext = document.querySelector(".knot-viewer-next");
@@ -33,10 +34,11 @@ const knotViewerStep = document.querySelector(".knot-viewer-step");
 const knotViewerDescription = document.querySelector(".knot-viewer-description");
 const knotViewerCount = document.querySelector(".knot-viewer-count");
 const knotViewerSteps = document.querySelector(".knot-viewer-steps");
-const knotViewerStepTabs = [...document.querySelectorAll(".knot-viewer-step-tab")];
-const knotSteps = [...document.querySelectorAll(".knot-step")];
 let currentLanguage = "de";
 let currentKnotStep = 0;
+let currentKnotSteps = [];
+let currentKnotTitle = "";
+let knotViewerReturnTarget = null;
 let accountMode = "login";
 let pendingAccountEmail = "";
 let accountSession = null;
@@ -51,7 +53,7 @@ const translations = {
     menuOpen: "Menü öffnen",
     menuClose: "Menü schließen",
     chooseLanguage: "Sprache auswählen",
-    feedback_button: "Feedback schreiben",
+    feedback_button: "Feedback oder Fragen",
     account_button: "Konto",
     account_preview_message: "Melde dich an oder registriere dich mit deiner E-Mail-Adresse und einem achtstelligen Bestätigungscode.",
     account_mode_aria: "Anmeldeart",
@@ -69,8 +71,6 @@ const translations = {
     account_service_error: "Der Anmeldedienst ist gerade nicht erreichbar.",
     account_logged_in: "Angemeldet als",
     account_sign_out: "Abmelden",
-    feedback_contact_before: "Feedback bitte an",
-    feedback_contact_after: "schreiben.",
     logoAlt: "Pfadfinderlilie",
     adventure: "Raus ins Abenteuer",
     nav_start: "Die Welt wartet draußen.",
@@ -129,8 +129,6 @@ const translations = {
     account_service_error: "The sign-in service is currently unavailable.",
     account_logged_in: "Signed in as",
     account_sign_out: "Sign out",
-    feedback_contact_before: "Please send feedback to",
-    feedback_contact_after: ".",
     logoAlt: "Scouting lily",
     adventure: "Off on an adventure",
     nav_start: "The world is waiting outdoors.",
@@ -189,8 +187,6 @@ const translations = {
     account_service_error: "El servicio de inicio de sesión no está disponible en este momento.",
     account_logged_in: "Sesión iniciada como",
     account_sign_out: "Cerrar sesión",
-    feedback_contact_before: "Envía tus comentarios a",
-    feedback_contact_after: ".",
     logoAlt: "Flor de lis scout",
     adventure: "Sal a la aventura",
     nav_start: "El mundo te espera ahí fuera.",
@@ -249,8 +245,6 @@ const translations = {
     account_service_error: "Le service de connexion est momentanément indisponible.",
     account_logged_in: "Connecté en tant que",
     account_sign_out: "Se déconnecter",
-    feedback_contact_before: "Envoyez vos commentaires à",
-    feedback_contact_after: ".",
     logoAlt: "Fleur de lys scoute",
     adventure: "En route pour l’aventure",
     nav_start: "Le monde vous attend dehors.",
@@ -309,8 +303,6 @@ const translations = {
     account_service_error: "O serviço de início de sessão está indisponível neste momento.",
     account_logged_in: "Sessão iniciada como",
     account_sign_out: "Terminar sessão",
-    feedback_contact_before: "Envia o teu feedback para",
-    feedback_contact_after: ".",
     logoAlt: "Flor de lis dos escuteiros",
     adventure: "Parte à aventura",
     nav_start: "O mundo espera por ti lá fora.",
@@ -369,8 +361,6 @@ const translations = {
     account_service_error: "Сервис входа сейчас недоступен.",
     account_logged_in: "Вы вошли как",
     account_sign_out: "Выйти",
-    feedback_contact_before: "Отправляйте отзывы на адрес",
-    feedback_contact_after: ".",
     logoAlt: "Скаутская лилия",
     adventure: "Навстречу приключениям",
     nav_start: "Мир ждет тебя на природе.",
@@ -544,7 +534,28 @@ function renderAccountSession(session) {
 
 function setAdventureSubmenuOpen(isOpen) {
   adventureToggle.setAttribute("aria-expanded", String(isOpen));
-  adventureSubmenu.hidden = !isOpen;
+  setCollapsibleOpen(adventureSubmenu, isOpen);
+}
+
+function setCollapsibleOpen(panel, isOpen) {
+  if (!panel) return;
+  window.clearTimeout(panel.collapsibleTimeout);
+
+  if (isOpen) {
+    panel.hidden = false;
+    requestAnimationFrame(() => {
+      panel.classList.add("is-open");
+      panel.collapsibleTimeout = window.setTimeout(() => {
+        panel.dataset.open = "true";
+      }, 350);
+    });
+  } else {
+    panel.classList.remove("is-open");
+    panel.collapsibleTimeout = window.setTimeout(() => {
+      panel.hidden = true;
+      delete panel.dataset.open;
+    }, 350);
+  }
 }
 
 function setMenuOpen(isOpen, restoreFocus = false) {
@@ -558,9 +569,9 @@ function setMenuOpen(isOpen, restoreFocus = false) {
 
   if (!isOpen) {
     setAdventureSubmenuOpen(false);
-    accountPreview.hidden = true;
+    setCollapsibleOpen(accountPreview, false);
+    setCollapsibleOpen(feedbackPanel, false);
     accountToggle.setAttribute("aria-expanded", "false");
-    feedbackPanel.hidden = true;
     feedbackToggle.setAttribute("aria-expanded", "false");
   }
 
@@ -610,19 +621,32 @@ function setLanguage(language) {
 }
 
 function renderKnotStep() {
-  const step = knotSteps[currentKnotStep];
+  const step = currentKnotSteps[currentKnotStep];
+  if (!step) return;
   const image = step.querySelector("img");
+  const title = knotViewer.querySelector("#knot-viewer-title");
+  title.textContent = currentKnotTitle;
   knotViewerImage.src = image.src;
   knotViewerImage.alt = image.alt;
   knotViewerStep.textContent = step.querySelector("strong").textContent;
   knotViewerDescription.textContent = step.querySelector("figcaption p").textContent;
-  knotViewerCount.textContent = `${currentKnotStep + 1} / ${knotSteps.length}`;
+  knotViewerCount.textContent = `${currentKnotStep + 1} / ${currentKnotSteps.length}`;
   knotViewerPrevious.hidden = currentKnotStep === 0;
-  knotViewerNext.hidden = currentKnotStep === knotSteps.length - 1;
+  knotViewerNext.hidden = currentKnotStep === currentKnotSteps.length - 1;
+  knotViewerSteps.hidden = currentKnotSteps.length < 2;
   knotViewerSteps.dataset.activeStep = String(currentKnotStep);
-  knotViewerStepTabs.forEach((tab, index) => {
+  knotViewerSteps.replaceChildren();
+
+  currentKnotSteps.forEach((guideStep, index) => {
+    const tab = document.createElement("button");
+    tab.className = "knot-viewer-step-tab";
+    tab.type = "button";
+    tab.dataset.stepIndex = String(index);
+    tab.setAttribute("aria-label", guideStep.querySelector("strong").textContent);
     if (index === currentKnotStep) tab.setAttribute("aria-current", "step");
-    else tab.removeAttribute("aria-current");
+    tab.textContent = guideStep.querySelector("strong").textContent;
+    tab.addEventListener("click", () => changeKnotStep(index));
+    knotViewerSteps.append(tab);
   });
 }
 
@@ -634,8 +658,11 @@ function animateKnotStep(direction) {
   content.classList.add("is-changing");
 }
 
-function openKnotViewer(stepIndex) {
+function openKnotViewer(stepIndex, guide, returnTarget) {
+  currentKnotSteps = [...guide.querySelectorAll(".knot-step")];
+  currentKnotTitle = guide.querySelector(".knot-guide-trigger span").textContent;
   currentKnotStep = stepIndex;
+  knotViewerReturnTarget = returnTarget || guide.querySelector(".knot-guide-trigger");
   renderKnotStep();
   knotViewer.classList.remove("is-closing");
   knotViewer.showModal();
@@ -659,9 +686,12 @@ function changeKnotStep(stepIndex) {
   animateKnotStep(direction);
 }
 
-knotGuideTrigger.addEventListener("click", () => openKnotViewer(0));
-document.querySelectorAll(".knot-step-trigger").forEach((trigger, index) => {
-  trigger.addEventListener("click", () => openKnotViewer(index));
+document.querySelectorAll(".knot-guide").forEach((guide) => {
+  const guideTrigger = guide.querySelector(".knot-guide-trigger");
+  guideTrigger.addEventListener("click", () => openKnotViewer(0, guide, guideTrigger));
+  guide.querySelectorAll(".knot-step-trigger").forEach((trigger, index) => {
+    trigger.addEventListener("click", () => openKnotViewer(index, guide, trigger));
+  });
 });
 
 knotViewerClose.addEventListener("click", closeKnotViewer);
@@ -674,19 +704,47 @@ knotViewer.addEventListener("animationend", (event) => {
   knotViewer.classList.remove("is-closing");
   knotViewer.close();
 });
-knotViewer.addEventListener("close", () => knotGuideTrigger.focus());
+knotViewer.addEventListener("close", () => {
+  if (knotViewerReturnTarget) knotViewerReturnTarget.focus();
+});
 
 knotViewerPrevious.addEventListener("click", () => {
   changeKnotStep(Math.max(0, currentKnotStep - 1));
 });
 
 knotViewerNext.addEventListener("click", () => {
-  changeKnotStep(Math.min(knotSteps.length - 1, currentKnotStep + 1));
+  changeKnotStep(Math.min(currentKnotSteps.length - 1, currentKnotStep + 1));
 });
 
-knotViewerStepTabs.forEach((tab) => {
-  tab.addEventListener("click", () => changeKnotStep(Number(tab.dataset.stepIndex)));
+function closeFireTypeViewer() {
+  if (!fireTypeViewer.open || fireTypeViewer.classList.contains("is-closing")) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    fireTypeViewer.close();
+    return;
+  }
+  fireTypeViewer.classList.add("is-closing");
+}
+
+fireTypeCard.addEventListener("click", () => {
+  fireTypeViewer.classList.remove("is-closing");
+  fireTypeViewer.showModal();
+  fireTypeViewerClose.focus();
 });
+
+fireTypeViewerClose.addEventListener("click", closeFireTypeViewer);
+fireTypeViewer.addEventListener("cancel", (event) => {
+  event.preventDefault();
+  closeFireTypeViewer();
+});
+fireTypeViewer.addEventListener("click", (event) => {
+  if (event.target === fireTypeViewer) closeFireTypeViewer();
+});
+fireTypeViewer.addEventListener("animationend", (event) => {
+  if (event.target !== fireTypeViewer || event.animationName !== "fire-type-viewer-exit") return;
+  fireTypeViewer.classList.remove("is-closing");
+  fireTypeViewer.close();
+});
+fireTypeViewer.addEventListener("close", () => fireTypeCard.focus());
 
 menuToggle.addEventListener("click", () => {
   setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
@@ -698,9 +756,9 @@ adventureToggle.addEventListener("click", () => {
   const isOpening = adventureToggle.getAttribute("aria-expanded") !== "true";
   setAdventureSubmenuOpen(isOpening);
   if (isOpening) {
-    accountPreview.hidden = true;
+    setCollapsibleOpen(accountPreview, false);
     accountToggle.setAttribute("aria-expanded", "false");
-    feedbackPanel.hidden = true;
+    setCollapsibleOpen(feedbackPanel, false);
     feedbackToggle.setAttribute("aria-expanded", "false");
   }
 });
@@ -724,21 +782,22 @@ languageOptions.querySelectorAll(".language-option").forEach((option) => {
 });
 
 feedbackToggle.addEventListener("click", () => {
-  feedbackPanel.hidden = !feedbackPanel.hidden;
-  feedbackToggle.setAttribute("aria-expanded", String(!feedbackPanel.hidden));
-  if (!feedbackPanel.hidden) {
-    accountPreview.hidden = true;
+  const isOpening = feedbackToggle.getAttribute("aria-expanded") !== "true";
+  setCollapsibleOpen(feedbackPanel, isOpening);
+  feedbackToggle.setAttribute("aria-expanded", String(isOpening));
+  if (isOpening) {
+    setCollapsibleOpen(accountPreview, false);
     accountToggle.setAttribute("aria-expanded", "false");
     setAdventureSubmenuOpen(false);
-    feedbackLink.focus();
   }
 });
 
 accountToggle.addEventListener("click", () => {
-  accountPreview.hidden = !accountPreview.hidden;
-  accountToggle.setAttribute("aria-expanded", String(!accountPreview.hidden));
-  if (!accountPreview.hidden) {
-    feedbackPanel.hidden = true;
+  const isOpening = accountToggle.getAttribute("aria-expanded") !== "true";
+  setCollapsibleOpen(accountPreview, isOpening);
+  accountToggle.setAttribute("aria-expanded", String(isOpening));
+  if (isOpening) {
+    setCollapsibleOpen(feedbackPanel, false);
     feedbackToggle.setAttribute("aria-expanded", "false");
     setAdventureSubmenuOpen(false);
     if (!supabaseClient) {
@@ -872,14 +931,14 @@ document.addEventListener("keydown", (event) => {
     languageOptions.hidden = true;
     languageToggle.setAttribute("aria-expanded", "false");
     languageToggle.focus();
-  } else if (!feedbackPanel.hidden) {
-    feedbackPanel.hidden = true;
-    feedbackToggle.setAttribute("aria-expanded", "false");
-    feedbackToggle.focus();
   } else if (!accountPreview.hidden) {
-    accountPreview.hidden = true;
+    setCollapsibleOpen(accountPreview, false);
     accountToggle.setAttribute("aria-expanded", "false");
     accountToggle.focus();
+  } else if (!feedbackPanel.hidden) {
+    setCollapsibleOpen(feedbackPanel, false);
+    feedbackToggle.setAttribute("aria-expanded", "false");
+    feedbackToggle.focus();
   } else if (adventureToggle.getAttribute("aria-expanded") === "true") {
     setAdventureSubmenuOpen(false);
     adventureToggle.focus();
