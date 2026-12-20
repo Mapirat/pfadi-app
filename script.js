@@ -1,6 +1,8 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const menu = document.querySelector(".side-menu");
 const menuBackdrop = document.querySelector(".menu-backdrop");
+const adventureToggle = document.querySelector(".adventure-toggle");
+const adventureSubmenu = document.querySelector("#adventure-submenu");
 const languageToggle = document.querySelector(".language-toggle");
 const languageOptions = document.querySelector(".language-options");
 const languageCurrentName = document.querySelector(".language-current-name");
@@ -20,6 +22,8 @@ const knotViewerImage = document.querySelector(".knot-viewer-image");
 const knotViewerStep = document.querySelector(".knot-viewer-step");
 const knotViewerDescription = document.querySelector(".knot-viewer-description");
 const knotViewerCount = document.querySelector(".knot-viewer-count");
+const knotViewerSteps = document.querySelector(".knot-viewer-steps");
+const knotViewerStepTabs = [...document.querySelectorAll(".knot-viewer-step-tab")];
 const knotSteps = [...document.querySelectorAll(".knot-step")];
 let currentLanguage = "de";
 let currentKnotStep = 0;
@@ -42,6 +46,10 @@ const translations = {
     feedback_error: "Das Feedback konnte nicht gesendet werden. Bitte versuche es erneut.",
     logoAlt: "Pfadfinderlilie",
     adventure: "Raus ins Abenteuer",
+    nav_start: "Die Welt wartet draußen.",
+    nav_knots: "Lerne Knoten. Step by step.",
+    nav_fire: "Finde neue Feuerarten.",
+    nav_recipes: "Lerne zu kochen.",
     world_waits: "Die Welt wartet",
     outside: "draußen.",
     release: "Geplante Veröffentlichung der App",
@@ -53,6 +61,7 @@ const translations = {
     knot_viewer_close: "Anleitung schließen",
     knot_viewer_previous: "Vorheriger Schritt",
     knot_viewer_next: "Nächster Schritt",
+    knot_viewer_steps: "Anleitungsschritte",
     knot_step_one: "Schritt 1",
     knot_step_one_text: "Lege die beiden Seilenden über Kreuz und forme die gezeigte Schlaufe.",
     knot_step_one_alt: "Gekreuzte Seilenden als erster Schritt",
@@ -85,6 +94,10 @@ const translations = {
     feedback_error: "Feedback could not be sent. Please try again.",
     logoAlt: "Scouting lily",
     adventure: "Off on an adventure",
+    nav_start: "The world is waiting outdoors.",
+    nav_knots: "Learn knots. Step by step.",
+    nav_fire: "Explore new fire lays.",
+    nav_recipes: "Learn to cook.",
     world_waits: "The world is waiting",
     outside: "outdoors.",
     release: "Planned app release",
@@ -96,6 +109,7 @@ const translations = {
     knot_viewer_close: "Close instructions",
     knot_viewer_previous: "Previous step",
     knot_viewer_next: "Next step",
+    knot_viewer_steps: "Instruction steps",
     knot_step_one: "Step 1",
     knot_step_one_text: "Cross the two rope ends and form the loop shown.",
     knot_step_one_alt: "Crossed rope ends, first step",
@@ -128,6 +142,10 @@ const translations = {
     feedback_error: "No se pudo enviar el comentario. Inténtalo de nuevo.",
     logoAlt: "Flor de lis scout",
     adventure: "Sal a la aventura",
+    nav_start: "El mundo te espera ahí fuera.",
+    nav_knots: "Aprende nudos. Paso a paso.",
+    nav_fire: "Descubre nuevas formas de hacer fuego.",
+    nav_recipes: "Aprende a cocinar.",
     world_waits: "El mundo te espera",
     outside: "ahí fuera.",
     release: "Lanzamiento previsto de la app",
@@ -139,6 +157,7 @@ const translations = {
     knot_viewer_close: "Cerrar instrucciones",
     knot_viewer_previous: "Paso anterior",
     knot_viewer_next: "Paso siguiente",
+    knot_viewer_steps: "Pasos de la guía",
     knot_step_one: "Paso 1",
     knot_step_one_text: "Cruza los dos extremos de la cuerda y forma el lazo que se muestra.",
     knot_step_one_alt: "Extremos de cuerda cruzados, primer paso",
@@ -171,6 +190,10 @@ const translations = {
     feedback_error: "L’envoi a échoué. Veuillez réessayer.",
     logoAlt: "Fleur de lys scoute",
     adventure: "En route pour l’aventure",
+    nav_start: "Le monde vous attend dehors.",
+    nav_knots: "Apprends les nœuds. Pas à pas.",
+    nav_fire: "Découvre de nouveaux types de feu.",
+    nav_recipes: "Apprends à cuisiner.",
     world_waits: "Le monde vous attend",
     outside: "dehors.",
     release: "Lancement de l’application prévu",
@@ -182,6 +205,7 @@ const translations = {
     knot_viewer_close: "Fermer le guide",
     knot_viewer_previous: "Étape précédente",
     knot_viewer_next: "Étape suivante",
+    knot_viewer_steps: "Étapes du guide",
     knot_step_one: "Étape 1",
     knot_step_one_text: "Croise les deux extrémités de la corde et forme la boucle montrée.",
     knot_step_one_alt: "Extrémités de corde croisées, première étape",
@@ -214,6 +238,10 @@ const translations = {
     feedback_error: "Não foi possível enviar o feedback. Tenta novamente.",
     logoAlt: "Flor de lis dos escuteiros",
     adventure: "Parte à aventura",
+    nav_start: "O mundo espera por ti lá fora.",
+    nav_knots: "Aprende nós. Passo a passo.",
+    nav_fire: "Descobre novos tipos de fogo.",
+    nav_recipes: "Aprende a cozinhar.",
     world_waits: "O mundo espera por ti",
     outside: "lá fora.",
     release: "Lançamento da aplicação previsto",
@@ -225,6 +253,7 @@ const translations = {
     knot_viewer_close: "Fechar instruções",
     knot_viewer_previous: "Passo anterior",
     knot_viewer_next: "Passo seguinte",
+    knot_viewer_steps: "Etapas do guia",
     knot_step_one: "Passo 1",
     knot_step_one_text: "Cruza as duas pontas da corda e forma a laçada mostrada.",
     knot_step_one_alt: "Pontas da corda cruzadas, primeiro passo",
@@ -257,6 +286,10 @@ const translations = {
     feedback_error: "Не удалось отправить отзыв. Попробуйте ещё раз.",
     logoAlt: "Скаутская лилия",
     adventure: "Навстречу приключениям",
+    nav_start: "Мир ждет тебя на природе.",
+    nav_knots: "Учи узлы. Шаг за шагом.",
+    nav_fire: "Открой новые виды костров.",
+    nav_recipes: "Учись готовить.",
     world_waits: "Мир ждет тебя",
     outside: "на природе.",
     release: "Планируемый выпуск приложения",
@@ -268,6 +301,7 @@ const translations = {
     knot_viewer_close: "Закрыть инструкцию",
     knot_viewer_previous: "Предыдущий шаг",
     knot_viewer_next: "Следующий шаг",
+    knot_viewer_steps: "Шаги инструкции",
     knot_step_one: "Шаг 1",
     knot_step_one_text: "Перекрестите два конца веревки и сформируйте петлю, как показано на рисунке.",
     knot_step_one_alt: "Перекрещенные концы веревки, первый шаг",
@@ -285,6 +319,11 @@ const translations = {
   }
 };
 
+function setAdventureSubmenuOpen(isOpen) {
+  adventureToggle.setAttribute("aria-expanded", String(isOpen));
+  adventureSubmenu.hidden = !isOpen;
+}
+
 function setMenuOpen(isOpen, restoreFocus = false) {
   document.body.classList.toggle("menu-open", isOpen);
   menuToggle.setAttribute("aria-expanded", String(isOpen));
@@ -295,12 +334,13 @@ function setMenuOpen(isOpen, restoreFocus = false) {
   languageToggle.setAttribute("aria-expanded", "false");
 
   if (!isOpen) {
+    setAdventureSubmenuOpen(false);
     feedbackForm.hidden = true;
     feedbackToggle.setAttribute("aria-expanded", "false");
   }
 
   if (isOpen) {
-    menu.querySelector("a").focus();
+    adventureToggle.focus();
   } else if (restoreFocus) {
     menuToggle.focus();
   }
@@ -352,13 +392,46 @@ function renderKnotStep() {
   knotViewerStep.textContent = step.querySelector("strong").textContent;
   knotViewerDescription.textContent = step.querySelector("figcaption p").textContent;
   knotViewerCount.textContent = `${currentKnotStep + 1} / ${knotSteps.length}`;
+  knotViewerPrevious.hidden = currentKnotStep === 0;
+  knotViewerNext.hidden = currentKnotStep === knotSteps.length - 1;
+  knotViewerSteps.dataset.activeStep = String(currentKnotStep);
+  knotViewerStepTabs.forEach((tab, index) => {
+    if (index === currentKnotStep) tab.setAttribute("aria-current", "step");
+    else tab.removeAttribute("aria-current");
+  });
+}
+
+function animateKnotStep(direction) {
+  const content = knotViewer.querySelector(".knot-viewer-content");
+  content.classList.remove("is-changing");
+  content.dataset.direction = direction > 0 ? "next" : "previous";
+  void content.offsetWidth;
+  content.classList.add("is-changing");
 }
 
 function openKnotViewer(stepIndex) {
   currentKnotStep = stepIndex;
   renderKnotStep();
+  knotViewer.classList.remove("is-closing");
   knotViewer.showModal();
   knotViewerClose.focus();
+}
+
+function closeKnotViewer() {
+  if (!knotViewer.open || knotViewer.classList.contains("is-closing")) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    knotViewer.close();
+    return;
+  }
+  knotViewer.classList.add("is-closing");
+}
+
+function changeKnotStep(stepIndex) {
+  if (stepIndex === currentKnotStep) return;
+  const direction = stepIndex - currentKnotStep;
+  currentKnotStep = stepIndex;
+  renderKnotStep();
+  animateKnotStep(direction);
 }
 
 knotGuideTrigger.addEventListener("click", () => openKnotViewer(0));
@@ -366,17 +439,28 @@ document.querySelectorAll(".knot-step-trigger").forEach((trigger, index) => {
   trigger.addEventListener("click", () => openKnotViewer(index));
 });
 
-knotViewerClose.addEventListener("click", () => knotViewer.close());
+knotViewerClose.addEventListener("click", closeKnotViewer);
+knotViewer.addEventListener("cancel", (event) => {
+  event.preventDefault();
+  closeKnotViewer();
+});
+knotViewer.addEventListener("animationend", (event) => {
+  if (event.target !== knotViewer || event.animationName !== "knot-viewer-exit") return;
+  knotViewer.classList.remove("is-closing");
+  knotViewer.close();
+});
 knotViewer.addEventListener("close", () => knotGuideTrigger.focus());
 
 knotViewerPrevious.addEventListener("click", () => {
-  currentKnotStep = (currentKnotStep - 1 + knotSteps.length) % knotSteps.length;
-  renderKnotStep();
+  changeKnotStep(Math.max(0, currentKnotStep - 1));
 });
 
 knotViewerNext.addEventListener("click", () => {
-  currentKnotStep = (currentKnotStep + 1) % knotSteps.length;
-  renderKnotStep();
+  changeKnotStep(Math.min(knotSteps.length - 1, currentKnotStep + 1));
+});
+
+knotViewerStepTabs.forEach((tab) => {
+  tab.addEventListener("click", () => changeKnotStep(Number(tab.dataset.stepIndex)));
 });
 
 menuToggle.addEventListener("click", () => {
@@ -385,8 +469,12 @@ menuToggle.addEventListener("click", () => {
 
 menuBackdrop.addEventListener("click", () => setMenuOpen(false, true));
 
-menu.querySelectorAll('a[href="#start"]').forEach((link) => {
-  link.addEventListener("click", () => setMenuOpen(false));
+adventureToggle.addEventListener("click", () => {
+  setAdventureSubmenuOpen(adventureToggle.getAttribute("aria-expanded") !== "true");
+});
+
+menu.querySelectorAll('a[href^="#"]').forEach((link) => {
+  link.addEventListener("click", () => setMenuOpen(false, true));
 });
 
 languageToggle.addEventListener("click", () => {
@@ -456,7 +544,8 @@ feedbackForm.addEventListener("submit", async (event) => {
 document.addEventListener("keydown", (event) => {
   if (knotViewer.open) {
     if (event.key === "Escape") {
-      knotViewer.close();
+      event.preventDefault();
+      closeKnotViewer();
     } else if (event.key === "ArrowLeft") {
       event.preventDefault();
       knotViewerPrevious.click();
@@ -475,6 +564,9 @@ document.addEventListener("keydown", (event) => {
     feedbackForm.hidden = true;
     feedbackToggle.setAttribute("aria-expanded", "false");
     feedbackToggle.focus();
+  } else if (adventureToggle.getAttribute("aria-expanded") === "true") {
+    setAdventureSubmenuOpen(false);
+    adventureToggle.focus();
   } else if (menuToggle.getAttribute("aria-expanded") === "true") {
     setMenuOpen(false, true);
   }
@@ -498,3 +590,43 @@ if ("IntersectionObserver" in window && !reduceMotion) {
 } else {
   revealElements.forEach((element) => element.classList.add("is-visible"));
 }
+
+function launchShootingStar() {
+  const star = document.createElement("span");
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  const fromLeft = Math.random() < 0.5;
+  const horizontalDistance = width + 180;
+  const startY = height * Math.random() * 0.25;
+  const maxDownAngle = Math.min(Math.PI / 4, Math.atan2(height - startY, horizontalDistance));
+  const minDownAngle = Math.min(10 * (Math.PI / 180), maxDownAngle);
+  const downwardAngle = minDownAngle + Math.random() * (maxDownAngle - minDownAngle);
+  const travelX = (fromLeft ? 1 : -1) * horizontalDistance;
+  const travelY = Math.tan(downwardAngle) * horizontalDistance;
+  const travelAngle = fromLeft ? downwardAngle : Math.PI - downwardAngle;
+  const angle = (travelAngle - (fromLeft ? 0 : Math.PI)) * (180 / Math.PI);
+  const starLength = Math.max(80, Math.min(150, width * 0.13));
+
+  star.className = fromLeft ? "shooting-star is-reversed" : "shooting-star";
+  star.setAttribute("aria-hidden", "true");
+  star.style.left = `${fromLeft ? -starLength : width}px`;
+  star.style.top = `${startY}px`;
+  star.style.setProperty("--star-travel-x", `${travelX}px`);
+  star.style.setProperty("--star-travel-y", `${travelY}px`);
+  star.style.setProperty("--star-angle", `${angle}deg`);
+  star.style.setProperty("--star-duration", `${2.2 + Math.random() * 1.1}s`);
+  document.body.append(star);
+  star.addEventListener("animationend", () => star.remove(), { once: true });
+}
+
+function scheduleShootingStar(isFirst = false) {
+  if (reduceMotion) return;
+  const delay = isFirst ? 2000 + Math.random() * 3000 : 8000 + Math.random() * 10000;
+
+  window.setTimeout(() => {
+    if (!document.hidden) launchShootingStar();
+    scheduleShootingStar();
+  }, delay);
+}
+
+scheduleShootingStar(true);
