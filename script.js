@@ -6,6 +6,8 @@ const logoMenu = document.querySelector(".logo-menu");
 const logoMenuBackdrop = document.querySelector(".logo-menu-backdrop");
 const logoMenuClose = document.querySelector(".logo-menu-close");
 const designOptions = [...document.querySelectorAll(".design-option")];
+const designSectionToggle = document.querySelector(".design-section-toggle");
+const austriaDesignOptions = document.querySelector("#austria-design-options");
 const adventureToggle = document.querySelector(".adventure-toggle");
 const adventureSubmenu = document.querySelector("#adventure-submenu");
 const accountToggle = document.querySelector(".account-toggle");
@@ -39,6 +41,14 @@ const knotViewerStep = document.querySelector(".knot-viewer-step");
 const knotViewerDescription = document.querySelector(".knot-viewer-description");
 const knotViewerCount = document.querySelector(".knot-viewer-count");
 const knotViewerSteps = document.querySelector(".knot-viewer-steps");
+const authGate = document.querySelector("#auth-gate");
+const authGateRequestForm = document.querySelector("#auth-gate-request-form");
+const authGateEmail = document.querySelector("#auth-gate-email");
+const authGateVerifyForm = document.querySelector("#auth-gate-verify-form");
+const authGateCode = document.querySelector("#auth-gate-code");
+const authGateStatus = document.querySelector("#auth-gate-status");
+const authGateChangeEmail = document.querySelector(".auth-gate-change-email");
+const authGateModeButtons = [...document.querySelectorAll(".auth-gate-mode")];
 let currentLanguage = "de";
 let currentKnotStep = 0;
 let currentKnotSteps = [];
@@ -49,6 +59,15 @@ let pendingAccountEmail = "";
 let accountSession = null;
 let supabaseClient = null;
 let accountInitMessageKey = "account_config_missing";
+let authGatePendingEmail = "";
+let knotViewerUsedKeyboard = false;
+
+document.addEventListener("pointerdown", () => {
+  knotViewerUsedKeyboard = false;
+}, true);
+document.addEventListener("keydown", () => {
+  knotViewerUsedKeyboard = true;
+}, true);
 
 const translations = {
   de: {
@@ -56,6 +75,8 @@ const translations = {
     pageDescription: "Raus ins Abenteuer. Die Welt wartet draußen.",
     navLabel: "Hauptnavigation",
     logo_menu_title: "Design",
+    account_gate_title: "Anmelden oder registrieren",
+    account_gate_text: "Melde dich an oder registriere dich, bevor du die Website nutzen kannst.",
     design_standard: "Standard (Tirol)",
     design_wien: "Wien",
     design_kaernten: "Kärnten",
@@ -164,6 +185,8 @@ const translations = {
     pageDescription: "Off on an adventure. The world is waiting outdoors.",
     navLabel: "Main navigation",
     logo_menu_title: "Design",
+    account_gate_title: "Sign in or register",
+    account_gate_text: "Sign in or register before you can use the website.",
     design_standard: "Standard (Tirol)",
     design_wien: "Vienna",
     design_kaernten: "Carinthia",
@@ -272,6 +295,8 @@ const translations = {
     pageDescription: "Sal a la aventura. El mundo te espera ahí fuera.",
     navLabel: "Navegación principal",
     logo_menu_title: "Diseño",
+    account_gate_title: "Iniciar sesión o registrarse",
+    account_gate_text: "Inicia sesión o regístrate antes de poder usar el sitio.",
     design_standard: "Estándar (Tirol)",
     design_wien: "Viena",
     design_kaernten: "Carintia",
@@ -380,6 +405,8 @@ const translations = {
     pageDescription: "En route pour l’aventure. Le monde vous attend dehors.",
     navLabel: "Navigation principale",
     logo_menu_title: "Design",
+    account_gate_title: "Se connecter ou s’inscrire",
+    account_gate_text: "Connecte-toi ou inscris-toi avant de pouvoir utiliser le site.",
     design_standard: "Standard (Tyrol)",
     design_wien: "Vienne",
     design_kaernten: "Carinthie",
@@ -488,6 +515,8 @@ const translations = {
     pageDescription: "Parte à aventura. O mundo espera por ti lá fora.",
     navLabel: "Navegação principal",
     logo_menu_title: "Design",
+    account_gate_title: "Entrar ou registar",
+    account_gate_text: "Entra ou regista-te antes de poderes usar o site.",
     design_standard: "Padrão (Tirol)",
     design_wien: "Viena",
     design_kaernten: "Caríntia",
@@ -596,6 +625,8 @@ const translations = {
     pageDescription: "Навстречу приключениям. Мир ждет тебя на природе.",
     navLabel: "Главная навигация",
     logo_menu_title: "Дизайн",
+    account_gate_title: "Войти или зарегистрироваться",
+    account_gate_text: "Войдите или зарегистрируйтесь, прежде чем использовать сайт.",
     design_standard: "Стандартный (Тироль)",
     design_wien: "Вена",
     design_kaernten: "Каринтия",
@@ -727,12 +758,14 @@ function initializeAccountAuth() {
   if (!config || typeof config.url !== "string" || !config.url || !isPublicSupabaseKey(config.anonKey)) {
     accountInitMessageKey = "account_config_missing";
     setAccountAuthControlsEnabled(false);
+    setAuthGateStatus(accountInitMessageKey, "error");
     return;
   }
 
   if (!window.supabase || typeof window.supabase.createClient !== "function") {
     accountInitMessageKey = "account_service_error";
     setAccountAuthControlsEnabled(false);
+    setAuthGateStatus(accountInitMessageKey, "error");
     return;
   }
 
@@ -742,6 +775,7 @@ function initializeAccountAuth() {
   } catch (error) {
     accountInitMessageKey = "account_config_missing";
     setAccountAuthControlsEnabled(false);
+    setAuthGateStatus(accountInitMessageKey, "error");
     return;
   }
 
@@ -749,6 +783,7 @@ function initializeAccountAuth() {
   if (projectUrl.protocol !== "https:" && !isLocalHttp) {
     accountInitMessageKey = "account_config_missing";
     setAccountAuthControlsEnabled(false);
+    setAuthGateStatus(accountInitMessageKey, "error");
     return;
   }
 
@@ -757,6 +792,7 @@ function initializeAccountAuth() {
   } catch (error) {
     accountInitMessageKey = "account_service_error";
     setAccountAuthControlsEnabled(false);
+    setAuthGateStatus(accountInitMessageKey, "error");
     return;
   }
 
@@ -823,6 +859,17 @@ function resetAccountFlow() {
   setAccountMode("login");
 }
 
+function setAuthGateOpen(isOpen) {
+  authGate.setAttribute("aria-hidden", String(!isOpen));
+  document.body.classList.toggle("auth-gate-open", isOpen);
+  document.querySelectorAll(".masthead, main, .side-menu, .logo-menu").forEach((element) => {
+    element.inert = isOpen;
+  });
+  if (isOpen) {
+    window.requestAnimationFrame(() => authGateEmail.focus());
+  }
+}
+
 function renderAccountSession(session) {
   const wasSignedIn = Boolean(accountSession);
   accountSession = session && session.user ? session : null;
@@ -832,8 +879,10 @@ function renderAccountSession(session) {
   if (accountSession) {
     accountUserEmail.textContent = accountSession.user.email || "";
     clearAccountStatus();
+    setAuthGateOpen(false);
   } else if (wasSignedIn) {
     resetAccountFlow();
+    setAuthGateOpen(true);
   }
 }
 
@@ -1089,7 +1138,11 @@ knotViewer.addEventListener("animationend", (event) => {
   knotViewer.close();
 });
 knotViewer.addEventListener("close", () => {
-  if (knotViewerReturnTarget) knotViewerReturnTarget.focus();
+  if (knotViewerUsedKeyboard && knotViewerReturnTarget) {
+    knotViewerReturnTarget.focus();
+  } else if (knotViewerReturnTarget) {
+    knotViewerReturnTarget.blur();
+  }
 });
 
 knotViewer.addEventListener("click", (event) => {
@@ -1116,6 +1169,51 @@ knotMoreToggle.addEventListener("click", () => {
   knotMoreToggle.querySelector("[data-i18n]").textContent =
     translations[currentLanguage][isOpening ? "knot_show_less" : "knot_show_more"];
 });
+
+const knotGraphic = document.querySelector(".knot-graphic");
+const knotGraphicCore = document.querySelector(".knot-graphic-core");
+let knotOuterRotation = 0;
+let knotOvalResetTimeout = null;
+let knotOvalActionLocked = false;
+
+function rotateOuterKnotOvals() {
+  if (!knotGraphic || knotOvalActionLocked) return;
+  knotOvalActionLocked = true;
+  window.setTimeout(() => {
+    knotOvalActionLocked = false;
+  }, 250);
+  knotGraphic.classList.remove("is-user-rotated");
+  void knotGraphic.offsetWidth;
+  knotGraphic.classList.add("is-user-rotated");
+  window.setTimeout(() => knotGraphic.classList.remove("is-user-rotated"), 4850);
+}
+
+document.addEventListener("click", (event) => {
+  if (event.target.closest(".knot-graphic-core")) rotateOuterKnotOvals();
+});
+document.addEventListener("keydown", (event) => {
+  if (!event.target.closest(".knot-graphic-core")) return;
+  if (event.key !== "Enter" && event.key !== " ") return;
+  event.preventDefault();
+  rotateOuterKnotOvals();
+});
+
+const cookPotTrigger = document.querySelector(".cook-pot-trigger");
+const cookSliderPanel = document.querySelector(".cook-slider-panel");
+const cookHeat = document.querySelector("#cook-heat");
+
+if (cookPotTrigger) cookPotTrigger.addEventListener("click", () => {
+  const isOpening = cookPotTrigger.getAttribute("aria-expanded") !== "true";
+  cookPotTrigger.setAttribute("aria-expanded", String(isOpening));
+  cookSliderPanel.hidden = !isOpening;
+  if (isOpening) cookHeat.focus();
+});
+
+if (cookHeat) {
+  cookHeat.addEventListener("input", () => {
+    document.querySelector(".cook-graphic").style.setProperty("--cook-heat", String(Number(cookHeat.value) / 100));
+  });
+}
 
 function closeFireTypeViewer() {
   if (!fireTypeViewer.open || fireTypeViewer.classList.contains("is-closing")) return;
@@ -1147,6 +1245,89 @@ fireTypeViewer.addEventListener("animationend", (event) => {
 });
 fireTypeViewer.addEventListener("close", () => fireTypeCard.focus());
 
+const secretFire = document.querySelector(".fire-graphic-secret");
+let secretFireClicks = [];
+let secretFireTimeout = null;
+
+function triggerSecretFire() {
+  if (secretFire.classList.contains("is-secret-giant")) return;
+  secretFire.classList.add("is-secret-giant");
+  window.clearTimeout(secretFireTimeout);
+  secretFireTimeout = window.setTimeout(() => {
+    secretFire.classList.remove("is-secret-giant");
+  }, 5000);
+}
+
+function registerSecretFireClick() {
+  const now = Date.now();
+  secretFireClicks = secretFireClicks.filter((time) => now - time <= 3000);
+  secretFireClicks.push(now);
+  if (secretFireClicks.length >= 5) {
+    secretFireClicks = [];
+    triggerSecretFire();
+  }
+}
+
+secretFire.addEventListener("click", registerSecretFireClick);
+secretFire.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    registerSecretFireClick();
+  }
+});
+
+const moon = document.querySelector(".moon");
+let moonLongPressTimeout = null;
+let moonExplosionAnimation = null;
+
+function startMoonLongPress(event) {
+  if (moon.classList.contains("is-exploding")) return;
+  window.clearTimeout(moonLongPressTimeout);
+  moonLongPressTimeout = window.setTimeout(() => {
+    const moonTransform = getComputedStyle(moon).transform;
+    const moonOpacity = getComputedStyle(moon).opacity;
+    moon.style.animation = "none";
+    moon.style.transform = moonTransform === "none" ? "" : moonTransform;
+    moon.style.opacity = moonOpacity;
+    moon.classList.add("is-exploding");
+    moonExplosionAnimation?.cancel();
+    moonExplosionAnimation = moon.animate([
+      { transform: moon.style.transform, opacity: moonOpacity, filter: "brightness(1)" },
+      { transform: `${moon.style.transform} scale(1.28)`, opacity: moonOpacity, filter: "brightness(2.8)", offset: .35 },
+      { transform: `${moon.style.transform} scale(.08)`, opacity: 0, filter: "brightness(4)" }
+    ], { duration: 900, easing: "cubic-bezier(.1,.8,.2,1)", fill: "forwards" });
+    window.setTimeout(() => {
+      moonExplosionAnimation?.cancel();
+      moonExplosionAnimation = null;
+      moon.classList.remove("is-exploding");
+      moon.style.removeProperty("animation");
+      moon.style.removeProperty("transform");
+      moon.style.removeProperty("opacity");
+    }, 1000);
+  }, 3000);
+  if (event.pointerId !== undefined) moon.setPointerCapture?.(event.pointerId);
+}
+
+function cancelMoonLongPress(event) {
+  window.clearTimeout(moonLongPressTimeout);
+  if (event?.pointerId !== undefined && moon.hasPointerCapture?.(event.pointerId)) {
+    moon.releasePointerCapture(event.pointerId);
+  }
+}
+
+moon.addEventListener("pointerdown", startMoonLongPress);
+moon.addEventListener("pointerup", cancelMoonLongPress);
+moon.addEventListener("pointercancel", cancelMoonLongPress);
+moon.addEventListener("pointerleave", cancelMoonLongPress);
+moon.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" && event.key !== " ") return;
+  event.preventDefault();
+  if (!moonLongPressTimeout) startMoonLongPress(event);
+});
+moon.addEventListener("keyup", (event) => {
+  if (event.key === "Enter" || event.key === " ") cancelMoonLongPress(event);
+});
+
 menuToggle.addEventListener("click", () => {
   const isOpening = menuToggle.getAttribute("aria-expanded") !== "true";
   setMenuOpen(isOpening);
@@ -1159,6 +1340,13 @@ logoMenuToggle.addEventListener("click", () => {
 
 designOptions.forEach((option) => {
   option.addEventListener("click", () => setDesign(option.dataset.designOption));
+});
+
+designSectionToggle.addEventListener("click", () => {
+  const isOpening = designSectionToggle.getAttribute("aria-expanded") !== "true";
+  designSectionToggle.setAttribute("aria-expanded", String(isOpening));
+  austriaDesignOptions.setAttribute("aria-hidden", String(!isOpening));
+  austriaDesignOptions.inert = !isOpening;
 });
 
 menuBackdrop.addEventListener("click", () => setMenuOpen(false, true));
@@ -1176,9 +1364,29 @@ adventureToggle.addEventListener("click", () => {
   }
 });
 
-menu.querySelectorAll('a[href^="#"]').forEach((link) => {
-  link.addEventListener("click", () => setMenuOpen(false, true));
+const sideMenuSectionLinks = [...menu.querySelectorAll('a[href^="#"]')];
+
+function setSelectedSideMenuLink(hash) {
+  sideMenuSectionLinks.forEach((link) => {
+    const isSelected = link.getAttribute("href") === hash;
+    link.classList.toggle("is-selected", isSelected);
+    if (isSelected) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+}
+
+sideMenuSectionLinks.forEach((link) => {
+  link.addEventListener("click", () => {
+    setSelectedSideMenuLink(link.getAttribute("href"));
+    setMenuOpen(false, true);
+  });
 });
+
+setSelectedSideMenuLink(window.location.hash || "#start");
+window.addEventListener("hashchange", () => setSelectedSideMenuLink(window.location.hash || "#start"));
 
 languageToggle.addEventListener("click", () => {
   languageOptions.hidden = !languageOptions.hidden;
@@ -1308,6 +1516,84 @@ accountChangeEmail.addEventListener("click", () => {
   }
 });
 
+function setAuthGateStatus(key, state, values = {}) {
+  authGateStatus.hidden = false;
+  authGateStatus.dataset.state = state;
+  const email = typeof values.email === "string" ? values.email : "";
+  authGateStatus.textContent = translations[currentLanguage][key]?.replace("{email}", email) || key;
+}
+
+function resetAuthGateFlow() {
+  authGatePendingEmail = "";
+  authGateEmail.disabled = false;
+  authGateCode.value = "";
+  authGateRequestForm.hidden = false;
+  authGateVerifyForm.hidden = true;
+  authGateStatus.hidden = true;
+  authGateStatus.textContent = "";
+  setAccountMode(accountMode);
+  authGateEmail.focus();
+}
+
+authGateModeButtons.forEach((button) => {
+  button.addEventListener("click", () => setAccountMode(button.dataset.accountMode));
+});
+
+authGateRequestForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  authGateEmail.value = authGateEmail.value.trim();
+  if (!authGateRequestForm.reportValidity()) return;
+  if (!supabaseClient) {
+    setAuthGateStatus(accountInitMessageKey || "account_config_missing", "error");
+    return;
+  }
+
+  const submitButton = authGateRequestForm.querySelector('button[type="submit"]');
+  submitButton.disabled = true;
+  authGateStatus.hidden = true;
+  try {
+    const { error } = await supabaseClient.auth.signInWithOtp({
+      email: authGateEmail.value,
+      options: { shouldCreateUser: accountMode === "register" }
+    });
+    if (error) throw error;
+    authGatePendingEmail = authGateEmail.value;
+    authGateRequestForm.hidden = true;
+    authGateEmail.disabled = true;
+    authGateVerifyForm.hidden = false;
+    authGateCode.value = "";
+    setAuthGateStatus("account_code_sent", "success", { email: authGatePendingEmail });
+    authGateCode.focus();
+  } catch (error) {
+    setAuthGateStatus(error?.message || translations[currentLanguage].account_service_error, "error");
+  } finally {
+    submitButton.disabled = false;
+  }
+});
+
+authGateVerifyForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!supabaseClient || !authGatePendingEmail || !authGateVerifyForm.reportValidity()) return;
+  const submitButton = authGateVerifyForm.querySelector('button[type="submit"]');
+  submitButton.disabled = true;
+  try {
+    const { data, error } = await supabaseClient.auth.verifyOtp({
+      email: authGatePendingEmail,
+      token: authGateCode.value.trim(),
+      type: "email"
+    });
+    if (error) throw error;
+    if (!data.session) throw new Error(translations[currentLanguage].account_service_error);
+    renderAccountSession(data.session);
+  } catch (error) {
+    setAuthGateStatus(error?.message || translations[currentLanguage].account_service_error, "error");
+  } finally {
+    submitButton.disabled = false;
+  }
+});
+
+authGateChangeEmail.addEventListener("click", resetAuthGateFlow);
+
 accountSignOut.addEventListener("click", async () => {
   if (!supabaseClient) return;
   accountSignOut.disabled = true;
@@ -1420,4 +1706,5 @@ function scheduleShootingStar(isFirst = false) {
 }
 
 scheduleShootingStar(true);
+setAuthGateOpen(true);
 initializeAccountAuth();
