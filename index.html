@@ -98,7 +98,7 @@
     <button class="feedback-toggle" type="button" aria-expanded="false" aria-controls="feedback-panel" data-i18n="feedback_button">Feedback schreiben</button>
     <div class="feedback-panel" id="feedback-panel" hidden>
       <p class="feedback-contact">
-        Für Fragen und Feedback melden Sie sich bitte bei:
+        <span data-i18n="feedback_contact_text">Für Fragen und Feedback melden Sie sich bitte bei:</span>
         <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=pfadi.feedback.support@gmail.com" target="_blank" rel="noopener noreferrer">pfadi.feedback.support@gmail.com</a>
       </p>
     </div>
@@ -150,27 +150,27 @@
           </ol>
         </div>
         <div class="knot-guide crossed-knot-guide">
-          <h3><button class="knot-guide-trigger" type="button" aria-haspopup="dialog" aria-controls="knot-viewer"><span>Gekreuzter Weberknoten</span></button></h3>
+          <h3><button class="knot-guide-trigger" type="button" aria-haspopup="dialog" aria-controls="knot-viewer"><span data-i18n="crossed_knot_title">Gekreuzter Weberknoten</span></button></h3>
           <ol class="knot-steps">
             <li class="knot-step">
               <figure>
                 <button class="knot-step-trigger" type="button" aria-haspopup="dialog" aria-controls="knot-viewer">
-                  <img src="gekreuzter-weberknoten-schritt-1.jpg" alt="Seilenden werden durch die Schlaufe des gekreuzten Weberknotens geführt">
+                  <img src="gekreuzter-weberknoten-schritt-1.jpg" alt="Seilenden werden durch die Schlaufe des gekreuzten Weberknotens geführt" data-i18n-alt="crossed_knot_step_one_alt">
                 </button>
                 <figcaption>
-                  <strong>Schritt 1</strong>
-                  <p>Führe die beiden Seilenden wie auf dem Bild gezeigt über Kreuz durch die Schlaufe.</p>
+                  <strong data-i18n="crossed_knot_step_one">Schritt 1</strong>
+                  <p data-i18n="crossed_knot_step_one_text">Führe die beiden Seilenden wie auf dem Bild gezeigt über Kreuz durch die Schlaufe.</p>
                 </figcaption>
               </figure>
             </li>
             <li class="knot-step">
               <figure>
                 <button class="knot-step-trigger" type="button" aria-haspopup="dialog" aria-controls="knot-viewer">
-                  <img src="gekreuzter-weberknoten-schritt-2.jpg" alt="Gekreuzter Weberknoten mit beiden freien Seilenden">
+                  <img src="gekreuzter-weberknoten-schritt-2.jpg" alt="Gekreuzter Weberknoten mit beiden freien Seilenden" data-i18n-alt="crossed_knot_step_two_alt">
                 </button>
                 <figcaption>
-                  <strong>Schritt 2</strong>
-                  <p>Ziehe die freien Seilenden in entgegengesetzte Richtungen, bis der Knoten fest sitzt.</p>
+                  <strong data-i18n="crossed_knot_step_two">Schritt 2</strong>
+                  <p data-i18n="crossed_knot_step_two_text">Ziehe die freien Seilenden in entgegengesetzte Richtungen, bis der Knoten fest sitzt.</p>
                 </figcaption>
               </figure>
             </li>
@@ -209,20 +209,20 @@
         <h2 id="fire-heading"><span class="heading-line" data-i18n="fire_title">Finde neue</span><br><span data-i18n="fire_types">Feuerarten.</span></h2>
         <p class="fire-description" data-i18n="fire_description">Entdecke, wie vielseitig Feuerstellen sein können: Einige spenden Wärme, andere eignen sich zum Kochen oder werden zum gemütlichen Treffpunkt am Abend. Lerne ihre Unterschiede kennen und erfahre, worauf es beim sicheren Umgang ankommt. Feuer machen wir nur dort, wo es erlaubt ist, und immer gemeinsam mit erfahrenen Pfadfinderinnen und Pfadfindern.</p>
         <button class="fire-type-card" type="button" aria-haspopup="dialog" aria-controls="fire-type-viewer">
-          <img src="blockfeuer.jpg" alt="Blockfeuer aus quadratisch übereinandergeschichteten Holzstücken">
+          <img src="blockfeuer.jpg" alt="Blockfeuer aus quadratisch übereinandergeschichteten Holzstücken" data-i18n-alt="block_fire_alt">
           <span class="fire-type-copy">
-            <span class="fire-type-title">Blockfeuer</span>
-            <span class="fire-type-description">Ein Blockfeuer besteht aus Holzstücken, die quadratisch übereinandergeschichtet werden. In die Mitte kommen Zünder und kleinere Holzstücke. Darum werden größere Holzstücke abwechselnd quer übereinandergelegt, sodass eine Art Turm entsteht. Dadurch kann das Feuer gleichmäßig brennen.</span>
+            <span class="fire-type-title" data-i18n="block_fire_title">Blockfeuer</span>
+            <span class="fire-type-description" data-i18n="block_fire_description">Ein Blockfeuer besteht aus Holzstücken, die quadratisch übereinandergeschichtet werden. In die Mitte kommen Zünder und kleinere Holzstücke. Darum werden größere Holzstücke abwechselnd quer übereinandergelegt, sodass eine Art Turm entsteht. Dadurch kann das Feuer gleichmäßig brennen.</span>
           </span>
         </button>
       </div>
     </section>
     <dialog class="fire-type-viewer" id="fire-type-viewer" aria-labelledby="fire-type-viewer-title">
-      <button class="fire-type-viewer-close" type="button" aria-label="Ansicht schließen"><span aria-hidden="true">×</span></button>
+      <button class="fire-type-viewer-close" type="button" data-i18n-aria="fire_type_viewer_close" aria-label="Ansicht schließen"><span aria-hidden="true">×</span></button>
       <div class="fire-type-viewer-content">
-        <h2 id="fire-type-viewer-title">Blockfeuer</h2>
-        <img class="fire-type-viewer-image" src="blockfeuer.jpg" alt="Blockfeuer aus quadratisch übereinandergeschichteten Holzstücken">
-        <p>Ein Blockfeuer besteht aus Holzstücken, die quadratisch übereinandergeschichtet werden. In die Mitte kommen Zünder und kleinere Holzstücke. Darum werden größere Holzstücke abwechselnd quer übereinandergelegt, sodass eine Art Turm entsteht. Dadurch kann das Feuer gleichmäßig brennen.</p>
+        <h2 id="fire-type-viewer-title" data-i18n="block_fire_title">Blockfeuer</h2>
+        <img class="fire-type-viewer-image" src="blockfeuer.jpg" alt="Blockfeuer aus quadratisch übereinandergeschichteten Holzstücken" data-i18n-alt="block_fire_alt">
+        <p data-i18n="block_fire_description">Ein Blockfeuer besteht aus Holzstücken, die quadratisch übereinandergeschichtet werden. In die Mitte kommen Zünder und kleinere Holzstücke. Darum werden größere Holzstücke abwechselnd quer übereinandergelegt, sodass eine Art Turm entsteht. Dadurch kann das Feuer gleichmäßig brennen.</p>
       </div>
     </dialog>
     <section class="cook-section" id="recipes" aria-labelledby="cook-heading">
