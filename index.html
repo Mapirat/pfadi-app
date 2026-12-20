@@ -98,6 +98,8 @@
     <button class="feedback-toggle" type="button" aria-expanded="false" aria-controls="feedback-form" data-i18n="feedback_button">Feedback schreiben</button>
     <form class="feedback-form" id="feedback-form" action="https://formspree.io/f/xyejngay" method="POST" hidden>
       <input id="feedback-subject" type="hidden" name="_subject" value="Feedback zur Pfadfinder-Website">
+      <label for="feedback-email" data-i18n="feedback_email_label">E-Mail-Adresse (optional, für eine Antwort)</label>
+      <input id="feedback-email" type="email" name="email" autocomplete="email" placeholder="name@beispiel.de" data-i18n-placeholder="feedback_email_placeholder">
       <label for="feedback-message" data-i18n="feedback_label">Dein Feedback</label>
       <textarea id="feedback-message" name="feedback" rows="5" maxlength="3000" required data-i18n-placeholder="feedback_placeholder" placeholder="Was möchtest du uns mitteilen?"></textarea>
       <button class="feedback-submit" type="submit" data-i18n="feedback_submit">Feedback senden</button>
