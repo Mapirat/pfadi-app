@@ -1,6 +1,11 @@
 const menuToggle = document.querySelector(".menu-toggle");
+const logoMenuToggle = document.querySelector(".logo-menu-toggle");
 const menu = document.querySelector(".side-menu");
 const menuBackdrop = document.querySelector(".menu-backdrop");
+const logoMenu = document.querySelector(".logo-menu");
+const logoMenuBackdrop = document.querySelector(".logo-menu-backdrop");
+const logoMenuClose = document.querySelector(".logo-menu-close");
+const designOptions = [...document.querySelectorAll(".design-option")];
 const adventureToggle = document.querySelector(".adventure-toggle");
 const adventureSubmenu = document.querySelector("#adventure-submenu");
 const accountToggle = document.querySelector(".account-toggle");
@@ -50,6 +55,15 @@ const translations = {
     pageTitle: "Die Welt wartet draußen",
     pageDescription: "Raus ins Abenteuer. Die Welt wartet draußen.",
     navLabel: "Hauptnavigation",
+    logo_menu_title: "Design",
+    design_standard: "Standard (Tirol)",
+    design_wien: "Wien",
+    design_kaernten: "Kärnten",
+    design_vorarlberg: "Vorarlberg",
+    design_niederoesterreich: "Niederösterreich",
+    design_oberoesterreich: "Oberösterreich",
+    design_salzburg: "Salzburg",
+    design_burgenland: "Burgenland 🌾",
     menuOpen: "Menü öffnen",
     menuClose: "Menü schließen",
     chooseLanguage: "Sprache auswählen",
@@ -120,6 +134,15 @@ const translations = {
     pageTitle: "The World Is Waiting Outdoors",
     pageDescription: "Off on an adventure. The world is waiting outdoors.",
     navLabel: "Main navigation",
+    logo_menu_title: "Design",
+    design_standard: "Standard (Tirol)",
+    design_wien: "Vienna",
+    design_kaernten: "Carinthia",
+    design_vorarlberg: "Vorarlberg",
+    design_niederoesterreich: "Lower Austria",
+    design_oberoesterreich: "Upper Austria",
+    design_salzburg: "Salzburg",
+    design_burgenland: "Burgenland 🌾",
     menuOpen: "Open menu",
     menuClose: "Close menu",
     chooseLanguage: "Choose a language",
@@ -190,6 +213,15 @@ const translations = {
     pageTitle: "El mundo te espera ahí fuera",
     pageDescription: "Sal a la aventura. El mundo te espera ahí fuera.",
     navLabel: "Navegación principal",
+    logo_menu_title: "Diseño",
+    design_standard: "Estándar (Tirol)",
+    design_wien: "Viena",
+    design_kaernten: "Carintia",
+    design_vorarlberg: "Vorarlberg",
+    design_niederoesterreich: "Baja Austria",
+    design_oberoesterreich: "Alta Austria",
+    design_salzburg: "Salzburgo",
+    design_burgenland: "Burgenland 🌾",
     menuOpen: "Abrir menú",
     menuClose: "Cerrar menú",
     chooseLanguage: "Elegir idioma",
@@ -260,6 +292,15 @@ const translations = {
     pageTitle: "Le monde vous attend dehors",
     pageDescription: "En route pour l’aventure. Le monde vous attend dehors.",
     navLabel: "Navigation principale",
+    logo_menu_title: "Design",
+    design_standard: "Standard (Tyrol)",
+    design_wien: "Vienne",
+    design_kaernten: "Carinthie",
+    design_vorarlberg: "Vorarlberg",
+    design_niederoesterreich: "Basse-Autriche",
+    design_oberoesterreich: "Haute-Autriche",
+    design_salzburg: "Salzbourg",
+    design_burgenland: "Burgenland 🌾",
     menuOpen: "Ouvrir le menu",
     menuClose: "Fermer le menu",
     chooseLanguage: "Choisir la langue",
@@ -330,6 +371,15 @@ const translations = {
     pageTitle: "O mundo espera por ti lá fora",
     pageDescription: "Parte à aventura. O mundo espera por ti lá fora.",
     navLabel: "Navegação principal",
+    logo_menu_title: "Design",
+    design_standard: "Padrão (Tirol)",
+    design_wien: "Viena",
+    design_kaernten: "Caríntia",
+    design_vorarlberg: "Vorarlberg",
+    design_niederoesterreich: "Baixa Áustria",
+    design_oberoesterreich: "Alta Áustria",
+    design_salzburg: "Salzburgo",
+    design_burgenland: "Burgenland 🌾",
     menuOpen: "Abrir menu",
     menuClose: "Fechar menu",
     chooseLanguage: "Escolher idioma",
@@ -400,6 +450,15 @@ const translations = {
     pageTitle: "Мир ждет тебя на природе",
     pageDescription: "Навстречу приключениям. Мир ждет тебя на природе.",
     navLabel: "Главная навигация",
+    logo_menu_title: "Дизайн",
+    design_standard: "Стандартный (Тироль)",
+    design_wien: "Вена",
+    design_kaernten: "Каринтия",
+    design_vorarlberg: "Форарльберг",
+    design_niederoesterreich: "Нижняя Австрия",
+    design_oberoesterreich: "Верхняя Австрия",
+    design_salzburg: "Зальцбург",
+    design_burgenland: "Бургенланд 🌾",
     menuOpen: "Открыть меню",
     menuClose: "Закрыть меню",
     chooseLanguage: "Выбрать язык",
@@ -631,6 +690,9 @@ function setCollapsibleOpen(panel, isOpen) {
 }
 
 function setMenuOpen(isOpen, restoreFocus = false) {
+  if (isOpen && logoMenuToggle.getAttribute("aria-expanded") === "true") {
+    setLogoMenuOpen(false);
+  }
   document.body.classList.toggle("menu-open", isOpen);
   menuToggle.setAttribute("aria-expanded", String(isOpen));
   menuToggle.setAttribute("aria-label", isOpen ? translations[currentLanguage].menuClose : translations[currentLanguage].menuOpen);
@@ -654,6 +716,32 @@ function setMenuOpen(isOpen, restoreFocus = false) {
   }
 }
 
+function setLogoMenuOpen(isOpen, restoreFocus = false) {
+  if (isOpen && menuToggle.getAttribute("aria-expanded") === "true") {
+    setMenuOpen(false);
+  }
+  document.body.classList.toggle("logo-menu-open", isOpen);
+  logoMenuToggle.setAttribute("aria-expanded", String(isOpen));
+  logoMenuToggle.setAttribute("aria-label", isOpen ? translations[currentLanguage].menuClose : translations[currentLanguage].menuOpen);
+  logoMenu.setAttribute("aria-hidden", String(!isOpen));
+  logoMenu.inert = !isOpen;
+
+  if (isOpen) {
+    languageOptions.hidden = true;
+    languageToggle.setAttribute("aria-expanded", "false");
+    logoMenuClose.focus();
+  } else if (restoreFocus) {
+    logoMenuToggle.focus();
+  }
+}
+
+function setDesign(design) {
+  document.documentElement.dataset.design = design;
+  designOptions.forEach((option) => {
+    option.setAttribute("aria-pressed", String(option.dataset.designOption === design));
+  });
+}
+
 function setLanguage(language) {
   currentLanguage = language;
   const copy = translations[language];
@@ -663,8 +751,8 @@ function setLanguage(language) {
   document.querySelector("#page-description").content = copy.pageDescription;
   menu.setAttribute("aria-label", copy.navLabel);
   menuToggle.setAttribute("aria-label", menuToggle.getAttribute("aria-expanded") === "true" ? copy.menuClose : copy.menuOpen);
+  logoMenuToggle.setAttribute("aria-label", logoMenuToggle.getAttribute("aria-expanded") === "true" ? copy.menuClose : copy.menuOpen);
   languageToggle.setAttribute("aria-label", copy.chooseLanguage);
-  document.querySelector(".logo").alt = copy.logoAlt;
 
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     element.textContent = copy[element.dataset.i18n];
@@ -819,10 +907,22 @@ fireTypeViewer.addEventListener("animationend", (event) => {
 fireTypeViewer.addEventListener("close", () => fireTypeCard.focus());
 
 menuToggle.addEventListener("click", () => {
-  setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
+  const isOpening = menuToggle.getAttribute("aria-expanded") !== "true";
+  setMenuOpen(isOpening);
+});
+
+logoMenuToggle.addEventListener("click", () => {
+  const isOpening = logoMenuToggle.getAttribute("aria-expanded") !== "true";
+  setLogoMenuOpen(isOpening);
+});
+
+designOptions.forEach((option) => {
+  option.addEventListener("click", () => setDesign(option.dataset.designOption));
 });
 
 menuBackdrop.addEventListener("click", () => setMenuOpen(false, true));
+logoMenuClose.addEventListener("click", () => setLogoMenuOpen(false, true));
+logoMenuBackdrop.addEventListener("click", () => setLogoMenuOpen(false, true));
 
 adventureToggle.addEventListener("click", () => {
   const isOpening = adventureToggle.getAttribute("aria-expanded") !== "true";
@@ -1014,6 +1114,8 @@ document.addEventListener("keydown", (event) => {
   } else if (adventureToggle.getAttribute("aria-expanded") === "true") {
     setAdventureSubmenuOpen(false);
     adventureToggle.focus();
+  } else if (logoMenuToggle.getAttribute("aria-expanded") === "true") {
+    setLogoMenuOpen(false, true);
   } else if (menuToggle.getAttribute("aria-expanded") === "true") {
     setMenuOpen(false, true);
   }
