@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-design="standard">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -52,7 +52,9 @@
         </button>
       </div>
     </div>
-    <a class="logo-link" href="#start"><img class="logo" src="pfadililie-transparent.png" alt="Pfadfinderlilie"></a>
+    <button class="logo-link logo-menu-toggle" type="button" aria-expanded="false" aria-controls="logo-menu" aria-label="Menü öffnen">
+      <img class="logo" src="pfadililie-transparent.png" alt="" aria-hidden="true">
+    </button>
   </header>
   <button class="menu-backdrop" type="button" aria-label="Menü schließen" tabindex="-1"></button>
   <nav class="side-menu" id="site-menu" aria-label="Hauptnavigation" aria-hidden="true" inert>
@@ -103,6 +105,109 @@
       </p>
     </div>
   </nav>
+  <button class="logo-menu-backdrop" type="button" data-i18n-aria="menuClose" aria-label="Menü schließen" tabindex="-1"></button>
+  <aside class="logo-menu" id="logo-menu" aria-labelledby="logo-menu-title" aria-hidden="true" inert>
+    <button class="logo-menu-close" type="button" data-i18n-aria="menuClose" aria-label="Menü schließen"><span aria-hidden="true">×</span></button>
+    <h2 id="logo-menu-title" data-i18n="logo_menu_title">Design</h2>
+    <section class="design-section">
+      <button class="design-section-toggle" type="button" aria-expanded="true" aria-controls="austria-design-options">
+        <span data-i18n="design_austria">Österreich</span>
+        <span class="design-section-chevron" aria-hidden="true">⌄</span>
+      </button>
+      <div class="design-options" id="austria-design-options" role="group" data-i18n-aria="design_austria" aria-label="Österreich" aria-hidden="false">
+      <button class="design-option" type="button" data-design-option="standard" aria-pressed="true">
+        <span class="design-option-swatches" aria-hidden="true">
+          <span class="design-swatch standard-swatch-black"></span>
+          <span class="design-swatch standard-swatch-red"></span>
+          <span class="design-swatch standard-swatch-red-light"></span>
+          <span class="design-swatch standard-swatch-white"></span>
+        </span>
+        <span class="design-option-label" data-i18n="design_standard">Standard (Tirol)</span>
+        <span class="design-option-check" aria-hidden="true">✓</span>
+      </button>
+      <button class="design-option" type="button" data-design-option="wien" aria-pressed="false">
+        <span class="design-option-swatches" aria-hidden="true">
+          <span class="design-swatch vienna-swatch-ruby"></span>
+          <span class="design-swatch vienna-swatch-anthracite"></span>
+          <span class="design-swatch vienna-swatch-yellow"></span>
+          <span class="design-swatch vienna-swatch-blue"></span>
+        </span>
+        <span class="design-option-label" data-i18n="design_wien">Wien</span>
+        <span class="design-option-check" aria-hidden="true">✓</span>
+      </button>
+      <button class="design-option" type="button" data-design-option="kaernten" aria-pressed="false">
+        <span class="design-option-swatches" aria-hidden="true">
+          <span class="design-swatch carinthia-swatch-green"></span>
+          <span class="design-swatch carinthia-swatch-turquoise"></span>
+          <span class="design-swatch carinthia-swatch-lightblue"></span>
+          <span class="design-swatch carinthia-swatch-white"></span>
+        </span>
+        <span class="design-option-label" data-i18n="design_kaernten">Kärnten</span>
+        <span class="design-option-check" aria-hidden="true">✓</span>
+      </button>
+      <button class="design-option" type="button" data-design-option="vorarlberg" aria-pressed="false">
+        <span class="design-option-swatches" aria-hidden="true">
+          <span class="design-swatch vorarlberg-swatch-yellow"></span>
+          <span class="design-swatch vorarlberg-swatch-red"></span>
+          <span class="design-swatch vorarlberg-swatch-turquoise"></span>
+          <span class="design-swatch vorarlberg-swatch-violet"></span>
+        </span>
+        <span class="design-option-label" data-i18n="design_vorarlberg">Vorarlberg</span>
+        <span class="design-option-check" aria-hidden="true">✓</span>
+      </button>
+      <button class="design-option" type="button" data-design-option="niederoesterreich" aria-pressed="false">
+        <span class="design-option-swatches" aria-hidden="true">
+          <span class="design-swatch lower-austria-swatch-blue"></span>
+          <span class="design-swatch lower-austria-swatch-yellow"></span>
+          <span class="design-swatch lower-austria-swatch-olive"></span>
+          <span class="design-swatch lower-austria-swatch-brown"></span>
+        </span>
+        <span class="design-option-label" data-i18n="design_niederoesterreich">Niederösterreich</span>
+        <span class="design-option-check" aria-hidden="true">✓</span>
+      </button>
+      <button class="design-option" type="button" data-design-option="oberoesterreich" aria-pressed="false">
+        <span class="design-option-swatches" aria-hidden="true">
+          <span class="design-swatch upper-austria-swatch-turquoise"></span>
+          <span class="design-swatch upper-austria-swatch-orange"></span>
+          <span class="design-swatch upper-austria-swatch-green"></span>
+          <span class="design-swatch upper-austria-swatch-silver"></span>
+        </span>
+        <span class="design-option-label" data-i18n="design_oberoesterreich">Oberösterreich</span>
+        <span class="design-option-check" aria-hidden="true">✓</span>
+      </button>
+      <button class="design-option" type="button" data-design-option="salzburg" aria-pressed="false">
+        <span class="design-option-swatches" aria-hidden="true">
+          <span class="design-swatch salzburg-swatch-violet"></span>
+          <span class="design-swatch salzburg-swatch-gold"></span>
+          <span class="design-swatch salzburg-swatch-red"></span>
+          <span class="design-swatch salzburg-swatch-green"></span>
+        </span>
+        <span class="design-option-label" data-i18n="design_salzburg">Salzburg</span>
+        <span class="design-option-check" aria-hidden="true">✓</span>
+      </button>
+      <button class="design-option" type="button" data-design-option="burgenland" aria-pressed="false">
+        <span class="design-option-swatches" aria-hidden="true">
+          <span class="design-swatch burgenland-swatch-gold"></span>
+          <span class="design-swatch burgenland-swatch-red"></span>
+          <span class="design-swatch burgenland-swatch-blue"></span>
+          <span class="design-swatch burgenland-swatch-sand"></span>
+        </span>
+        <span class="design-option-label" data-i18n="design_burgenland">Burgenland</span>
+        <span class="design-option-check" aria-hidden="true">✓</span>
+      </button>
+      <button class="design-option" type="button" data-design-option="steiermark" aria-pressed="false">
+        <span class="design-option-swatches" aria-hidden="true">
+          <span class="design-swatch styria-swatch-green"></span>
+          <span class="design-swatch styria-swatch-red"></span>
+          <span class="design-swatch styria-swatch-gold"></span>
+          <span class="design-swatch styria-swatch-violet"></span>
+        </span>
+        <span class="design-option-label" data-i18n="design_steiermark">Steiermark</span>
+        <span class="design-option-check" aria-hidden="true">✓</span>
+      </button>
+      </div>
+    </section>
+  </aside>
   <main>
     <section class="hero" id="start" aria-labelledby="headline">
       <div class="landscape" aria-hidden="true">
