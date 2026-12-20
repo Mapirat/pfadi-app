@@ -21,11 +21,7 @@ const languageOptions = document.querySelector(".language-options");
 const languageCurrentName = document.querySelector(".language-current-name");
 const languageCurrentFlag = document.querySelector(".language-current-flag");
 const feedbackToggle = document.querySelector(".feedback-toggle");
-const feedbackForm = document.querySelector(".feedback-form");
-const feedbackMessage = document.querySelector("#feedback-message");
-const feedbackSubject = document.querySelector("#feedback-subject");
-const feedbackSubmit = document.querySelector(".feedback-submit");
-const feedbackStatus = document.querySelector(".feedback-status");
+const feedbackPanel = document.querySelector(".feedback-panel");
 const knotViewer = document.querySelector("#knot-viewer");
 const knotGuideTrigger = document.querySelector(".knot-guide-trigger");
 const knotViewerClose = document.querySelector(".knot-viewer-close");
@@ -54,7 +50,7 @@ const translations = {
     menuOpen: "Menü öffnen",
     menuClose: "Menü schließen",
     chooseLanguage: "Sprache auswählen",
-    feedback_button: "Feedback schreiben",
+    feedback_button: "Feedback oder Fragen",
     account_button: "Konto",
     account_preview_message: "Melde dich an oder registriere dich mit deiner E-Mail-Adresse und einem achtstelligen Bestätigungscode.",
     account_mode_aria: "Anmeldeart",
@@ -72,13 +68,6 @@ const translations = {
     account_service_error: "Der Anmeldedienst ist gerade nicht erreichbar.",
     account_logged_in: "Angemeldet als",
     account_sign_out: "Abmelden",
-    feedback_label: "Dein Feedback",
-    feedback_placeholder: "Was möchtest du uns mitteilen?",
-    feedback_submit: "Feedback senden",
-    feedback_subject: "Feedback zur Pfadfinder-Website",
-    feedback_sending: "Feedback wird gesendet …",
-    feedback_success: "Danke! Dein Feedback wurde gesendet.",
-    feedback_error: "Das Feedback konnte nicht gesendet werden. Bitte versuche es erneut.",
     logoAlt: "Pfadfinderlilie",
     adventure: "Raus ins Abenteuer",
     nav_start: "Die Welt wartet draußen.",
@@ -137,13 +126,6 @@ const translations = {
     account_service_error: "The sign-in service is currently unavailable.",
     account_logged_in: "Signed in as",
     account_sign_out: "Sign out",
-    feedback_label: "Your feedback",
-    feedback_placeholder: "What would you like to tell us?",
-    feedback_submit: "Send feedback",
-    feedback_subject: "Feedback on the scouting website",
-    feedback_sending: "Sending feedback…",
-    feedback_success: "Thanks! Your feedback has been sent.",
-    feedback_error: "Feedback could not be sent. Please try again.",
     logoAlt: "Scouting lily",
     adventure: "Off on an adventure",
     nav_start: "The world is waiting outdoors.",
@@ -202,13 +184,6 @@ const translations = {
     account_service_error: "El servicio de inicio de sesión no está disponible en este momento.",
     account_logged_in: "Sesión iniciada como",
     account_sign_out: "Cerrar sesión",
-    feedback_label: "Tu comentario",
-    feedback_placeholder: "¿Qué te gustaría contarnos?",
-    feedback_submit: "Enviar comentario",
-    feedback_subject: "Comentario sobre el sitio scout",
-    feedback_sending: "Enviando comentario…",
-    feedback_success: "¡Gracias! Tu comentario se ha enviado.",
-    feedback_error: "No se pudo enviar el comentario. Inténtalo de nuevo.",
     logoAlt: "Flor de lis scout",
     adventure: "Sal a la aventura",
     nav_start: "El mundo te espera ahí fuera.",
@@ -267,13 +242,6 @@ const translations = {
     account_service_error: "Le service de connexion est momentanément indisponible.",
     account_logged_in: "Connecté en tant que",
     account_sign_out: "Se déconnecter",
-    feedback_label: "Votre avis",
-    feedback_placeholder: "Que souhaitez-vous nous dire ?",
-    feedback_submit: "Envoyer",
-    feedback_subject: "Avis sur le site scout",
-    feedback_sending: "Envoi de votre avis…",
-    feedback_success: "Merci ! Votre avis a été envoyé.",
-    feedback_error: "L’envoi a échoué. Veuillez réessayer.",
     logoAlt: "Fleur de lys scoute",
     adventure: "En route pour l’aventure",
     nav_start: "Le monde vous attend dehors.",
@@ -332,13 +300,6 @@ const translations = {
     account_service_error: "O serviço de início de sessão está indisponível neste momento.",
     account_logged_in: "Sessão iniciada como",
     account_sign_out: "Terminar sessão",
-    feedback_label: "O teu feedback",
-    feedback_placeholder: "O que gostarias de nos dizer?",
-    feedback_submit: "Enviar feedback",
-    feedback_subject: "Feedback sobre o site dos escuteiros",
-    feedback_sending: "A enviar feedback…",
-    feedback_success: "Obrigado! O teu feedback foi enviado.",
-    feedback_error: "Não foi possível enviar o feedback. Tenta novamente.",
     logoAlt: "Flor de lis dos escuteiros",
     adventure: "Parte à aventura",
     nav_start: "O mundo espera por ti lá fora.",
@@ -397,13 +358,6 @@ const translations = {
     account_service_error: "Сервис входа сейчас недоступен.",
     account_logged_in: "Вы вошли как",
     account_sign_out: "Выйти",
-    feedback_label: "Ваш отзыв",
-    feedback_placeholder: "Что вы хотели бы нам сообщить?",
-    feedback_submit: "Отправить отзыв",
-    feedback_subject: "Отзыв о сайте скаутов",
-    feedback_sending: "Отправка отзыва…",
-    feedback_success: "Спасибо! Ваш отзыв отправлен.",
-    feedback_error: "Не удалось отправить отзыв. Попробуйте ещё раз.",
     logoAlt: "Скаутская лилия",
     adventure: "Навстречу приключениям",
     nav_start: "Мир ждет тебя на природе.",
@@ -593,8 +547,6 @@ function setMenuOpen(isOpen, restoreFocus = false) {
     setAdventureSubmenuOpen(false);
     accountPreview.hidden = true;
     accountToggle.setAttribute("aria-expanded", "false");
-    feedbackForm.hidden = true;
-    feedbackToggle.setAttribute("aria-expanded", "false");
   }
 
   if (isOpen) {
@@ -628,10 +580,6 @@ function setLanguage(language) {
   document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
     element.setAttribute("aria-label", copy[element.dataset.i18nAria]);
   });
-  feedbackSubject.value = copy.feedback_subject;
-  if (!feedbackStatus.hidden && feedbackStatus.dataset.state) {
-    feedbackStatus.textContent = copy[`feedback_${feedbackStatus.dataset.state}`];
-  }
   if (!accountStatus.hidden && accountStatus.dataset.translationKey) {
     accountStatus.textContent = copy[accountStatus.dataset.translationKey]
       .replace("{email}", accountStatus.dataset.email || "");
@@ -737,8 +685,6 @@ adventureToggle.addEventListener("click", () => {
   if (isOpening) {
     accountPreview.hidden = true;
     accountToggle.setAttribute("aria-expanded", "false");
-    feedbackForm.hidden = true;
-    feedbackToggle.setAttribute("aria-expanded", "false");
   }
 });
 
@@ -761,16 +707,12 @@ languageOptions.querySelectorAll(".language-option").forEach((option) => {
 });
 
 feedbackToggle.addEventListener("click", () => {
-  feedbackForm.hidden = !feedbackForm.hidden;
-  feedbackToggle.setAttribute("aria-expanded", String(!feedbackForm.hidden));
-  if (!feedbackForm.hidden) {
+  feedbackPanel.hidden = !feedbackPanel.hidden;
+  feedbackToggle.setAttribute("aria-expanded", String(!feedbackPanel.hidden));
+  if (!feedbackPanel.hidden) {
     accountPreview.hidden = true;
     accountToggle.setAttribute("aria-expanded", "false");
     setAdventureSubmenuOpen(false);
-    feedbackStatus.hidden = true;
-    feedbackStatus.textContent = "";
-    feedbackStatus.removeAttribute("data-state");
-    feedbackMessage.focus();
   }
 });
 
@@ -778,8 +720,6 @@ accountToggle.addEventListener("click", () => {
   accountPreview.hidden = !accountPreview.hidden;
   accountToggle.setAttribute("aria-expanded", String(!accountPreview.hidden));
   if (!accountPreview.hidden) {
-    feedbackForm.hidden = true;
-    feedbackToggle.setAttribute("aria-expanded", "false");
     setAdventureSubmenuOpen(false);
     if (!supabaseClient) {
       setAccountStatus(accountInitMessageKey, "error");
@@ -893,45 +833,6 @@ accountSignOut.addEventListener("click", async () => {
   }
 });
 
-feedbackForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  feedbackMessage.value = feedbackMessage.value.trim();
-  if (!feedbackForm.reportValidity()) return;
-
-  feedbackSubmit.disabled = true;
-  feedbackStatus.hidden = false;
-  feedbackStatus.dataset.state = "sending";
-  feedbackStatus.className = "feedback-status is-pending";
-  feedbackStatus.textContent = translations[currentLanguage].feedback_sending;
-
-  let response;
-  try {
-    response = await fetch(feedbackForm.action, {
-      method: "POST",
-      body: new FormData(feedbackForm),
-      headers: { Accept: "application/json" }
-    });
-  } catch (error) {
-    feedbackStatus.dataset.state = "error";
-    feedbackStatus.className = "feedback-status is-error";
-    feedbackStatus.textContent = translations[currentLanguage].feedback_error;
-    feedbackSubmit.disabled = false;
-    return;
-  }
-
-  if (response.ok) {
-    feedbackMessage.value = "";
-    feedbackStatus.dataset.state = "success";
-    feedbackStatus.className = "feedback-status is-success";
-    feedbackStatus.textContent = translations[currentLanguage].feedback_success;
-  } else {
-    feedbackStatus.dataset.state = "error";
-    feedbackStatus.className = "feedback-status is-error";
-    feedbackStatus.textContent = translations[currentLanguage].feedback_error;
-  }
-  feedbackSubmit.disabled = false;
-});
-
 document.addEventListener("keydown", (event) => {
   if (knotViewer.open) {
     if (event.key === "Escape") {
@@ -951,10 +852,6 @@ document.addEventListener("keydown", (event) => {
     languageOptions.hidden = true;
     languageToggle.setAttribute("aria-expanded", "false");
     languageToggle.focus();
-  } else if (!feedbackForm.hidden) {
-    feedbackForm.hidden = true;
-    feedbackToggle.setAttribute("aria-expanded", "false");
-    feedbackToggle.focus();
   } else if (!accountPreview.hidden) {
     accountPreview.hidden = true;
     accountToggle.setAttribute("aria-expanded", "false");
