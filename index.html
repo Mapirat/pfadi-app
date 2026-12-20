@@ -62,7 +62,7 @@
     </button>
     <div class="account-preview" id="account-preview" hidden>
       <div class="account-auth" id="account-auth">
-        <p data-i18n="account_preview_message">Melde dich an oder registriere dich mit deiner E-Mail-Adresse und einem sechsstelligen Bestätigungscode.</p>
+        <p data-i18n="account_preview_message">Melde dich an oder registriere dich mit deiner E-Mail-Adresse und einem achtstelligen Bestätigungscode.</p>
         <div class="account-mode-switch" role="group" aria-label="Anmeldeart" data-i18n-aria="account_mode_aria">
           <button class="account-mode-button is-selected" type="button" data-account-mode="login" aria-pressed="true" data-i18n="account_mode_login">Anmelden</button>
           <button class="account-mode-button" type="button" data-account-mode="register" aria-pressed="false" data-i18n="account_mode_register">Registrieren</button>
@@ -73,8 +73,8 @@
           <button class="account-submit" type="submit" data-i18n="account_send_code">Code senden</button>
         </form>
         <form class="account-auth-form" id="account-verify-form" hidden>
-          <label for="account-code" data-i18n="account_code_label">6-stelliger Bestätigungscode</label>
-          <input id="account-code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="123456" data-i18n-placeholder="account_code_placeholder" required>
+          <label for="account-code" data-i18n="account_code_label">8-stelliger Bestätigungscode</label>
+          <input id="account-code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" minlength="8" maxlength="8" placeholder="12345678" data-i18n-placeholder="account_code_placeholder" required>
           <button class="account-submit" type="submit" data-i18n="account_verify_code">Code bestätigen</button>
           <button class="account-change-email" type="button" data-i18n="account_change_email">E-Mail-Adresse ändern</button>
         </form>
