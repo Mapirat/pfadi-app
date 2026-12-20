@@ -3,6 +3,19 @@ const menu = document.querySelector(".side-menu");
 const menuBackdrop = document.querySelector(".menu-backdrop");
 const adventureToggle = document.querySelector(".adventure-toggle");
 const adventureSubmenu = document.querySelector("#adventure-submenu");
+const accountToggle = document.querySelector(".account-toggle");
+const accountPreview = document.querySelector("#account-preview");
+const accountAuth = document.querySelector("#account-auth");
+const accountModeButtons = [...document.querySelectorAll(".account-mode-button")];
+const accountRequestForm = document.querySelector("#account-request-form");
+const accountEmail = document.querySelector("#account-email");
+const accountVerifyForm = document.querySelector("#account-verify-form");
+const accountCode = document.querySelector("#account-code");
+const accountChangeEmail = document.querySelector(".account-change-email");
+const accountStatus = document.querySelector("#account-status");
+const accountSignedIn = document.querySelector("#account-signed-in");
+const accountUserEmail = document.querySelector("#account-user-email");
+const accountSignOut = document.querySelector("#account-sign-out");
 const languageToggle = document.querySelector(".language-toggle");
 const languageOptions = document.querySelector(".language-options");
 const languageCurrentName = document.querySelector(".language-current-name");
@@ -27,6 +40,11 @@ const knotViewerStepTabs = [...document.querySelectorAll(".knot-viewer-step-tab"
 const knotSteps = [...document.querySelectorAll(".knot-step")];
 let currentLanguage = "de";
 let currentKnotStep = 0;
+let accountMode = "login";
+let pendingAccountEmail = "";
+let accountSession = null;
+let supabaseClient = null;
+let accountInitMessageKey = "account_config_missing";
 
 const translations = {
   de: {
@@ -37,6 +55,23 @@ const translations = {
     menuClose: "Menü schließen",
     chooseLanguage: "Sprache auswählen",
     feedback_button: "Feedback schreiben",
+    account_button: "Konto",
+    account_preview_message: "Melde dich an oder registriere dich mit deiner E-Mail-Adresse und einem sechsstelligen Bestätigungscode.",
+    account_mode_aria: "Anmeldeart",
+    account_mode_login: "Anmelden",
+    account_mode_register: "Registrieren",
+    account_email_label: "E-Mail-Adresse",
+    account_email_placeholder: "name@beispiel.de",
+    account_send_code: "Code senden",
+    account_code_label: "6-stelliger Bestätigungscode",
+    account_code_placeholder: "123456",
+    account_verify_code: "Code bestätigen",
+    account_change_email: "E-Mail-Adresse ändern",
+    account_code_sent: "Falls die Adresse zu einem Konto gehört, wurde ein Code an {email} gesendet.",
+    account_config_missing: "Für den Codeversand fehlen die Supabase-Projektdaten in supabase-config.js.",
+    account_service_error: "Der Anmeldedienst ist gerade nicht erreichbar.",
+    account_logged_in: "Angemeldet als",
+    account_sign_out: "Abmelden",
     feedback_label: "Dein Feedback",
     feedback_placeholder: "Was möchtest du uns mitteilen?",
     feedback_submit: "Feedback senden",
@@ -85,6 +120,23 @@ const translations = {
     menuClose: "Close menu",
     chooseLanguage: "Choose a language",
     feedback_button: "Write feedback",
+    account_button: "Account",
+    account_preview_message: "Sign in or register with your email address and a six-digit verification code.",
+    account_mode_aria: "Sign-in method",
+    account_mode_login: "Sign in",
+    account_mode_register: "Register",
+    account_email_label: "Email address",
+    account_email_placeholder: "name@example.com",
+    account_send_code: "Send code",
+    account_code_label: "6-digit verification code",
+    account_code_placeholder: "123456",
+    account_verify_code: "Verify code",
+    account_change_email: "Change email address",
+    account_code_sent: "If an account matches this address, a code has been sent to {email}.",
+    account_config_missing: "Supabase project details are missing from supabase-config.js.",
+    account_service_error: "The sign-in service is currently unavailable.",
+    account_logged_in: "Signed in as",
+    account_sign_out: "Sign out",
     feedback_label: "Your feedback",
     feedback_placeholder: "What would you like to tell us?",
     feedback_submit: "Send feedback",
@@ -133,6 +185,23 @@ const translations = {
     menuClose: "Cerrar menú",
     chooseLanguage: "Elegir idioma",
     feedback_button: "Enviar comentarios",
+    account_button: "Cuenta",
+    account_preview_message: "Inicia sesión o regístrate con tu correo electrónico y un código de verificación de seis dígitos.",
+    account_mode_aria: "Método de acceso",
+    account_mode_login: "Iniciar sesión",
+    account_mode_register: "Registrarse",
+    account_email_label: "Correo electrónico",
+    account_email_placeholder: "nombre@ejemplo.com",
+    account_send_code: "Enviar código",
+    account_code_label: "Código de verificación de 6 dígitos",
+    account_code_placeholder: "123456",
+    account_verify_code: "Verificar código",
+    account_change_email: "Cambiar correo electrónico",
+    account_code_sent: "Si existe una cuenta con esta dirección, se ha enviado un código a {email}.",
+    account_config_missing: "Faltan los datos del proyecto Supabase en supabase-config.js.",
+    account_service_error: "El servicio de inicio de sesión no está disponible en este momento.",
+    account_logged_in: "Sesión iniciada como",
+    account_sign_out: "Cerrar sesión",
     feedback_label: "Tu comentario",
     feedback_placeholder: "¿Qué te gustaría contarnos?",
     feedback_submit: "Enviar comentario",
@@ -181,6 +250,23 @@ const translations = {
     menuClose: "Fermer le menu",
     chooseLanguage: "Choisir la langue",
     feedback_button: "Donner votre avis",
+    account_button: "Compte",
+    account_preview_message: "Connectez-vous ou inscrivez-vous avec votre adresse e-mail et un code de vérification à six chiffres.",
+    account_mode_aria: "Méthode de connexion",
+    account_mode_login: "Se connecter",
+    account_mode_register: "S’inscrire",
+    account_email_label: "Adresse e-mail",
+    account_email_placeholder: "nom@exemple.fr",
+    account_send_code: "Envoyer le code",
+    account_code_label: "Code de vérification à 6 chiffres",
+    account_code_placeholder: "123456",
+    account_verify_code: "Vérifier le code",
+    account_change_email: "Changer d’adresse e-mail",
+    account_code_sent: "Si un compte correspond à cette adresse, un code a été envoyé à {email}.",
+    account_config_missing: "Les informations du projet Supabase manquent dans supabase-config.js.",
+    account_service_error: "Le service de connexion est momentanément indisponible.",
+    account_logged_in: "Connecté en tant que",
+    account_sign_out: "Se déconnecter",
     feedback_label: "Votre avis",
     feedback_placeholder: "Que souhaitez-vous nous dire ?",
     feedback_submit: "Envoyer",
@@ -229,6 +315,23 @@ const translations = {
     menuClose: "Fechar menu",
     chooseLanguage: "Escolher idioma",
     feedback_button: "Enviar feedback",
+    account_button: "Conta",
+    account_preview_message: "Inicia sessão ou regista-te com o teu endereço de e-mail e um código de confirmação de seis dígitos.",
+    account_mode_aria: "Método de início de sessão",
+    account_mode_login: "Iniciar sessão",
+    account_mode_register: "Registar",
+    account_email_label: "Endereço de e-mail",
+    account_email_placeholder: "nome@exemplo.pt",
+    account_send_code: "Enviar código",
+    account_code_label: "Código de confirmação de 6 dígitos",
+    account_code_placeholder: "123456",
+    account_verify_code: "Confirmar código",
+    account_change_email: "Alterar endereço de e-mail",
+    account_code_sent: "Se existir uma conta para este endereço, foi enviado um código para {email}.",
+    account_config_missing: "Faltam os dados do projeto Supabase em supabase-config.js.",
+    account_service_error: "O serviço de início de sessão está indisponível neste momento.",
+    account_logged_in: "Sessão iniciada como",
+    account_sign_out: "Terminar sessão",
     feedback_label: "O teu feedback",
     feedback_placeholder: "O que gostarias de nos dizer?",
     feedback_submit: "Enviar feedback",
@@ -277,6 +380,23 @@ const translations = {
     menuClose: "Закрыть меню",
     chooseLanguage: "Выбрать язык",
     feedback_button: "Оставить отзыв",
+    account_button: "Аккаунт",
+    account_preview_message: "Войдите или зарегистрируйтесь с помощью электронной почты и шестизначного кода подтверждения.",
+    account_mode_aria: "Способ входа",
+    account_mode_login: "Войти",
+    account_mode_register: "Зарегистрироваться",
+    account_email_label: "Адрес эл. почты",
+    account_email_placeholder: "name@example.com",
+    account_send_code: "Отправить код",
+    account_code_label: "Шестизначный код подтверждения",
+    account_code_placeholder: "123456",
+    account_verify_code: "Подтвердить код",
+    account_change_email: "Изменить адрес эл. почты",
+    account_code_sent: "Если для этого адреса есть аккаунт, код отправлен на {email}.",
+    account_config_missing: "В supabase-config.js не указаны данные проекта Supabase.",
+    account_service_error: "Сервис входа сейчас недоступен.",
+    account_logged_in: "Вы вошли как",
+    account_sign_out: "Выйти",
     feedback_label: "Ваш отзыв",
     feedback_placeholder: "Что вы хотели бы нам сообщить?",
     feedback_submit: "Отправить отзыв",
@@ -319,6 +439,142 @@ const translations = {
   }
 };
 
+function isPublicSupabaseKey(key) {
+  if (typeof key !== "string") return false;
+  if (/^sb_publishable_[A-Za-z0-9_-]+$/.test(key)) return true;
+
+  const segments = key.split(".");
+  if (segments.length !== 3) return false;
+
+  try {
+    const encodedPayload = segments[1].replace(/-/g, "+").replace(/_/g, "/");
+    const paddedPayload = encodedPayload + "=".repeat((4 - encodedPayload.length % 4) % 4);
+    return JSON.parse(window.atob(paddedPayload)).role === "anon";
+  } catch (error) {
+    return false;
+  }
+}
+
+function setAccountAuthControlsEnabled(isEnabled) {
+  accountRequestForm.querySelector('button[type="submit"]').disabled = !isEnabled;
+  accountVerifyForm.querySelector('button[type="submit"]').disabled = !isEnabled;
+}
+
+function initializeAccountAuth() {
+  const config = window.SUPABASE_CONFIG;
+  if (!config || typeof config.url !== "string" || !config.url || !isPublicSupabaseKey(config.anonKey)) {
+    accountInitMessageKey = "account_config_missing";
+    setAccountAuthControlsEnabled(false);
+    return;
+  }
+
+  if (!window.supabase || typeof window.supabase.createClient !== "function") {
+    accountInitMessageKey = "account_service_error";
+    setAccountAuthControlsEnabled(false);
+    return;
+  }
+
+  let projectUrl;
+  try {
+    projectUrl = new URL(config.url);
+  } catch (error) {
+    accountInitMessageKey = "account_config_missing";
+    setAccountAuthControlsEnabled(false);
+    return;
+  }
+
+  const isLocalHttp = projectUrl.protocol === "http:" && ["localhost", "127.0.0.1"].includes(projectUrl.hostname);
+  if (projectUrl.protocol !== "https:" && !isLocalHttp) {
+    accountInitMessageKey = "account_config_missing";
+    setAccountAuthControlsEnabled(false);
+    return;
+  }
+
+  try {
+    supabaseClient = window.supabase.createClient(config.url, config.anonKey);
+  } catch (error) {
+    accountInitMessageKey = "account_service_error";
+    setAccountAuthControlsEnabled(false);
+    return;
+  }
+
+  accountInitMessageKey = "";
+  setAccountAuthControlsEnabled(true);
+  supabaseClient.auth.onAuthStateChange((event, session) => renderAccountSession(session));
+  supabaseClient.auth.getSession().then(({ data, error }) => {
+    if (error) {
+      showAccountAuthError(error);
+      return;
+    }
+    renderAccountSession(data.session);
+  }).catch(showAccountAuthError);
+}
+
+function setAccountStatus(key, state, values = {}) {
+  const email = typeof values.email === "string" ? values.email : "";
+  accountStatus.hidden = false;
+  accountStatus.dataset.state = state;
+  accountStatus.dataset.translationKey = key;
+  accountStatus.dataset.email = email;
+  accountStatus.textContent = translations[currentLanguage][key].replace("{email}", email);
+}
+
+function showAccountAuthError(error) {
+  const message = error && typeof error.message === "string" && error.message.trim()
+    ? error.message
+    : translations[currentLanguage].account_service_error;
+  accountStatus.hidden = false;
+  accountStatus.dataset.state = "error";
+  delete accountStatus.dataset.translationKey;
+  delete accountStatus.dataset.email;
+  accountStatus.textContent = message;
+}
+
+function clearAccountStatus() {
+  accountStatus.hidden = true;
+  accountStatus.textContent = "";
+  delete accountStatus.dataset.state;
+  delete accountStatus.dataset.translationKey;
+  delete accountStatus.dataset.email;
+}
+
+function setAccountMode(mode) {
+  accountMode = mode;
+  accountModeButtons.forEach((button) => {
+    const isSelected = button.dataset.accountMode === mode;
+    button.classList.toggle("is-selected", isSelected);
+    button.setAttribute("aria-pressed", String(isSelected));
+  });
+}
+
+function resetAccountFlow() {
+  pendingAccountEmail = "";
+  accountEmail.disabled = false;
+  accountCode.value = "";
+  accountCode.disabled = false;
+  accountRequestForm.hidden = false;
+  accountVerifyForm.hidden = true;
+  accountModeButtons.forEach((button) => {
+    button.disabled = false;
+  });
+  clearAccountStatus();
+  setAccountMode("login");
+}
+
+function renderAccountSession(session) {
+  const wasSignedIn = Boolean(accountSession);
+  accountSession = session && session.user ? session : null;
+  accountAuth.hidden = Boolean(accountSession);
+  accountSignedIn.hidden = !accountSession;
+
+  if (accountSession) {
+    accountUserEmail.textContent = accountSession.user.email || "";
+    clearAccountStatus();
+  } else if (wasSignedIn) {
+    resetAccountFlow();
+  }
+}
+
 function setAdventureSubmenuOpen(isOpen) {
   adventureToggle.setAttribute("aria-expanded", String(isOpen));
   adventureSubmenu.hidden = !isOpen;
@@ -335,6 +591,8 @@ function setMenuOpen(isOpen, restoreFocus = false) {
 
   if (!isOpen) {
     setAdventureSubmenuOpen(false);
+    accountPreview.hidden = true;
+    accountToggle.setAttribute("aria-expanded", "false");
     feedbackForm.hidden = true;
     feedbackToggle.setAttribute("aria-expanded", "false");
   }
@@ -373,6 +631,10 @@ function setLanguage(language) {
   feedbackSubject.value = copy.feedback_subject;
   if (!feedbackStatus.hidden && feedbackStatus.dataset.state) {
     feedbackStatus.textContent = copy[`feedback_${feedbackStatus.dataset.state}`];
+  }
+  if (!accountStatus.hidden && accountStatus.dataset.translationKey) {
+    accountStatus.textContent = copy[accountStatus.dataset.translationKey]
+      .replace("{email}", accountStatus.dataset.email || "");
   }
 
   const selectedOption = languageOptions.querySelector(`[data-language="${language}"]`);
@@ -470,7 +732,14 @@ menuToggle.addEventListener("click", () => {
 menuBackdrop.addEventListener("click", () => setMenuOpen(false, true));
 
 adventureToggle.addEventListener("click", () => {
-  setAdventureSubmenuOpen(adventureToggle.getAttribute("aria-expanded") !== "true");
+  const isOpening = adventureToggle.getAttribute("aria-expanded") !== "true";
+  setAdventureSubmenuOpen(isOpening);
+  if (isOpening) {
+    accountPreview.hidden = true;
+    accountToggle.setAttribute("aria-expanded", "false");
+    feedbackForm.hidden = true;
+    feedbackToggle.setAttribute("aria-expanded", "false");
+  }
 });
 
 menu.querySelectorAll('a[href^="#"]').forEach((link) => {
@@ -495,6 +764,9 @@ feedbackToggle.addEventListener("click", () => {
   feedbackForm.hidden = !feedbackForm.hidden;
   feedbackToggle.setAttribute("aria-expanded", String(!feedbackForm.hidden));
   if (!feedbackForm.hidden) {
+    accountPreview.hidden = true;
+    accountToggle.setAttribute("aria-expanded", "false");
+    setAdventureSubmenuOpen(false);
     feedbackStatus.hidden = true;
     feedbackStatus.textContent = "";
     feedbackStatus.removeAttribute("data-state");
@@ -502,10 +774,129 @@ feedbackToggle.addEventListener("click", () => {
   }
 });
 
+accountToggle.addEventListener("click", () => {
+  accountPreview.hidden = !accountPreview.hidden;
+  accountToggle.setAttribute("aria-expanded", String(!accountPreview.hidden));
+  if (!accountPreview.hidden) {
+    feedbackForm.hidden = true;
+    feedbackToggle.setAttribute("aria-expanded", "false");
+    setAdventureSubmenuOpen(false);
+    if (!supabaseClient) {
+      setAccountStatus(accountInitMessageKey, "error");
+    } else if (!accountSession) {
+      accountEmail.focus();
+    }
+  }
+});
+
+accountModeButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    setAccountMode(button.dataset.accountMode);
+    if (supabaseClient) clearAccountStatus();
+    else setAccountStatus(accountInitMessageKey, "error");
+  });
+});
+
+accountRequestForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!supabaseClient) {
+    setAccountStatus(accountInitMessageKey, "error");
+    return;
+  }
+
+  accountEmail.value = accountEmail.value.trim();
+  if (!accountRequestForm.reportValidity()) return;
+
+  const email = accountEmail.value;
+  const submitButton = accountRequestForm.querySelector('button[type="submit"]');
+  submitButton.disabled = true;
+  clearAccountStatus();
+  try {
+    const { error } = await supabaseClient.auth.signInWithOtp({
+      email,
+      options: { shouldCreateUser: accountMode === "register" }
+    });
+    if (error) {
+      showAccountAuthError(error);
+      return;
+    }
+
+    pendingAccountEmail = email;
+    accountRequestForm.hidden = true;
+    accountEmail.disabled = true;
+    accountModeButtons.forEach((button) => {
+      button.disabled = true;
+    });
+    accountCode.value = "";
+    accountVerifyForm.hidden = false;
+    setAccountStatus("account_code_sent", "success", { email });
+    accountCode.focus();
+  } catch (error) {
+    showAccountAuthError(error);
+  } finally {
+    submitButton.disabled = false;
+  }
+});
+
+accountVerifyForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!supabaseClient || !pendingAccountEmail || !accountVerifyForm.reportValidity()) return;
+
+  const submitButton = accountVerifyForm.querySelector('button[type="submit"]');
+  submitButton.disabled = true;
+  clearAccountStatus();
+  try {
+    const { data, error } = await supabaseClient.auth.verifyOtp({
+      email: pendingAccountEmail,
+      token: accountCode.value.trim(),
+      type: "email"
+    });
+    if (error) {
+      showAccountAuthError(error);
+      return;
+    }
+    if (!data.session) {
+      showAccountAuthError({ message: translations[currentLanguage].account_service_error });
+      return;
+    }
+    renderAccountSession(data.session);
+  } catch (error) {
+    showAccountAuthError(error);
+  } finally {
+    submitButton.disabled = false;
+  }
+});
+
+accountChangeEmail.addEventListener("click", () => {
+  resetAccountFlow();
+  if (!supabaseClient) {
+    setAccountStatus(accountInitMessageKey, "error");
+  } else {
+    accountEmail.focus();
+  }
+});
+
+accountSignOut.addEventListener("click", async () => {
+  if (!supabaseClient) return;
+  accountSignOut.disabled = true;
+  try {
+    const { error } = await supabaseClient.auth.signOut();
+    if (error) {
+      showAccountAuthError(error);
+      return;
+    }
+    resetAccountFlow();
+  } catch (error) {
+    showAccountAuthError(error);
+  } finally {
+    accountSignOut.disabled = false;
+  }
+});
+
 feedbackForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   feedbackMessage.value = feedbackMessage.value.trim();
-  if (!feedbackMessage.reportValidity()) return;
+  if (!feedbackForm.reportValidity()) return;
 
   feedbackSubmit.disabled = true;
   feedbackStatus.hidden = false;
@@ -564,6 +955,10 @@ document.addEventListener("keydown", (event) => {
     feedbackForm.hidden = true;
     feedbackToggle.setAttribute("aria-expanded", "false");
     feedbackToggle.focus();
+  } else if (!accountPreview.hidden) {
+    accountPreview.hidden = true;
+    accountToggle.setAttribute("aria-expanded", "false");
+    accountToggle.focus();
   } else if (adventureToggle.getAttribute("aria-expanded") === "true") {
     setAdventureSubmenuOpen(false);
     adventureToggle.focus();
@@ -630,3 +1025,4 @@ function scheduleShootingStar(isFirst = false) {
 }
 
 scheduleShootingStar(true);
+initializeAccountAuth();
