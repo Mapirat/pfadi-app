@@ -1005,10 +1005,10 @@ h1 span { color: var(--red-light); }
   position: absolute;
   bottom: 20px;
   left: 50%;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  width: min(248px, calc(100% - 32px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1.5vw, 18px);
   padding: 6px;
   border: 1px solid rgba(245, 242, 238, .2);
   border-radius: 999px;
@@ -1017,24 +1017,19 @@ h1 span { color: var(--red-light); }
   animation: knot-steps-bar-enter .32s .06s ease both;
 }
 .knot-viewer-steps::before {
-  position: absolute;
-  z-index: 0;
-  top: 6px;
-  bottom: 6px;
-  left: 7px;
-  width: calc(50% - 11px);
-  border-radius: 999px;
-  background: var(--red);
+  display: none;
   content: "";
-  transition: transform .32s cubic-bezier(.2, .75, .25, 1);
 }
-.knot-viewer-steps[data-active-step="1"]::before { transform: translateX(calc(100% + 8px)); }
 .knot-viewer-step-tab {
   position: relative;
   z-index: 1;
-  width: 100%;
+  width: auto;
   min-width: 0;
-  padding: 10px 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 6px 4px;
   border: 1px solid transparent;
   border-radius: 999px;
   color: var(--white);
@@ -1044,12 +1039,53 @@ h1 span { color: var(--red-light); }
   cursor: pointer;
   transition: border-color .22s ease, color .22s ease;
 }
-.knot-viewer-step-tab[aria-current="step"] {
-  border-color: var(--red-light);
-  color: #fff;
+.knot-viewer-step-prefix {
+  white-space: nowrap;
 }
+.knot-viewer-step-number {
+  width: 34px;
+  height: 34px;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 34px;
+  border: 1px solid rgba(245, 242, 238, .45);
+  border-radius: 50%;
+  background: rgba(17, 17, 17, .72);
+  color: var(--white);
+  line-height: 1;
+  transition: background .22s ease, border-color .22s ease;
+}
+.knot-viewer-step-tab[aria-current="step"] {
+  gap: 6px;
+  padding: 9px 20px;
+  min-height: 48px;
+  border-color: var(--red-light);
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+  animation: knot-step-active-bubble .28s cubic-bezier(.2, .75, .25, 1);
+}
+.knot-viewer-step-tab[aria-current="step"] .knot-viewer-step-number {
+  width: auto;
+  height: auto;
+  display: inline;
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  line-height: inherit;
+}
+.knot-viewer-step-tab:not([aria-current="step"]) .knot-viewer-step-prefix { display: none; }
+.knot-viewer-step-tab:not([aria-current="step"]) { padding: 6px 0; }
 .knot-viewer-step-tab:not([aria-current="step"]):hover {
-  border-color: rgba(245, 242, 238, .4);
+  border-color: transparent;
+}
+.knot-viewer-step-tab:not([aria-current="step"]):hover .knot-viewer-step-number {
+  border-color: var(--red-light);
+}
+@keyframes knot-step-active-bubble {
+  from { transform: scale(.9); opacity: .72; }
+  to { transform: scale(1); opacity: 1; }
 }
 @keyframes knot-viewer-enter {
   from { opacity: 0; transform: scale(.98); }
@@ -1428,10 +1464,12 @@ h1 span { color: var(--red-light); }
   .knot-viewer-nav { width: 42px; height: 42px; font-size: 34px; }
   .knot-viewer-prev { left: 8px; }
   .knot-viewer-next { right: 8px; }
-  .knot-viewer-steps { bottom: 12px; gap: 6px; padding: 4px; }
-  .knot-viewer-steps::before { top: 4px; bottom: 4px; left: 5px; width: calc(50% - 8px); }
-  .knot-viewer-steps[data-active-step="1"]::before { transform: translateX(calc(100% + 6px)); }
-  .knot-viewer-step-tab { padding: 9px 14px; font-size: 14px; }
+  .knot-viewer-steps { bottom: 12px; gap: 8px; padding: 4px; }
+  .knot-viewer-steps::before { top: 4px; bottom: 4px; }
+  .knot-viewer-step-tab { padding: 5px 0; font-size: 14px; gap: 5px; }
+  .knot-viewer-step-tab[aria-current="step"] { padding: 5px 8px; }
+  .knot-viewer-step-number { width: 30px; height: 30px; flex-basis: 30px; }
+  .knot-viewer-step-tab[aria-current="step"] .knot-viewer-step-number { width: auto; height: auto; flex-basis: auto; }
   .fire-section {
     min-height: 100vh;
     min-height: 100svh;
@@ -1476,6 +1514,7 @@ h1 span { color: var(--red-light); }
   html { scroll-behavior: auto; }
   .logo-menu, .design-option, .design-options, .design-section-chevron,
   .additional-knot-guides, .knot-more-chevron { transition: none; }
+  .knot-viewer-step-tab[aria-current="step"] { animation: none; }
   .js-ready .scroll-reveal { opacity: 1; transform: none; transition: none; }
   .knot-viewer[open],
   .knot-viewer.is-closing,

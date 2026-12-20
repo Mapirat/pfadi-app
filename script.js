@@ -133,6 +133,19 @@ const translations = {
     mastwurf_knot_step_two: "Schritt 2",
     mastwurf_knot_step_two_text: "Stecke einen Stock durch die beiden Laschen und ziehe danach beide Seilenden auseinander. Die Laschen spannen den Mastwurf um den Stock.",
     mastwurf_knot_step_two_alt: "Mastwurf mit zwei Schlaufen und Zugrichtung",
+    palstek_knot_title: "Palstek / Rettungsschlinge",
+    palstek_knot_step_one: "Schritt 1",
+    palstek_knot_step_one_text: "Lege eine große Schlaufe in das Seil und halte den stehenden Teil fest.",
+    palstek_knot_step_one_alt: "Palstek erste Schlaufe",
+    palstek_knot_step_two: "Schritt 2",
+    palstek_knot_step_two_text: "Führe das lose Ende durch die Schlaufe und lege es anschließend um das stehende Seil.",
+    palstek_knot_step_two_alt: "Palstek zweite Schritt mit der Schlaufe",
+    palstek_knot_step_three: "Schritt 3",
+    palstek_knot_step_three_text: "Führe das lose Ende wieder in die Schlaufe zurück und ziehe den Knoten vorläufig zu.",
+    palstek_knot_step_three_alt: "Palstek fast fertig",
+    palstek_knot_step_four: "Schritt 4",
+    palstek_knot_step_four_text: "Ziehe stehendes Ende und loses Ende fest. Die Schlaufe bleibt belastbar offen und kann für eine Rettungsschlinge verwendet werden.",
+    palstek_knot_step_four_alt: "Fertig gebundener Palstek",
     fire_eyebrow: "Feuer entdecken",
     fire_title: "Finde neue",
     fire_types: "Feuerarten.",
@@ -228,6 +241,19 @@ const translations = {
     mastwurf_knot_step_two: "Step 2",
     mastwurf_knot_step_two_text: "Push a stick through both loops, then pull both rope ends apart. The loops tighten the clove hitch around the stick.",
     mastwurf_knot_step_two_alt: "Clove hitch with two loops and pulling direction",
+    palstek_knot_title: "Bowline / rescue loop",
+    palstek_knot_step_one: "Step 1",
+    palstek_knot_step_one_text: "Make a large loop in the rope and hold the standing part in place.",
+    palstek_knot_step_one_alt: "Bowline, first loop",
+    palstek_knot_step_two: "Step 2",
+    palstek_knot_step_two_text: "Pass the loose end through the loop, then place it around the standing part.",
+    palstek_knot_step_two_alt: "Bowline, second step with the loop",
+    palstek_knot_step_three: "Step 3",
+    palstek_knot_step_three_text: "Pass the loose end back into the loop and tighten the knot loosely.",
+    palstek_knot_step_three_alt: "Bowline nearly finished",
+    palstek_knot_step_four: "Step 4",
+    palstek_knot_step_four_text: "Tighten both the standing and loose ends. The loop remains open under load and can be used as a rescue loop.",
+    palstek_knot_step_four_alt: "Finished bowline",
     fire_eyebrow: "Discover fire",
     fire_title: "Explore new",
     fire_types: "fire lays.",
@@ -323,6 +349,19 @@ const translations = {
     mastwurf_knot_step_two: "Paso 2",
     mastwurf_knot_step_two_text: "Introduce un palo por las dos vueltas y tira después de ambos extremos de la cuerda. Las vueltas tensan el nudo alrededor del palo.",
     mastwurf_knot_step_two_alt: "Ballestrinque con dos vueltas y dirección de arrastre",
+    palstek_knot_title: "Bucle de palstek / rescate",
+    palstek_knot_step_one: "Paso 1",
+    palstek_knot_step_one_text: "Forma una vuelta grande en la cuerda y sujeta la parte fija.",
+    palstek_knot_step_one_alt: "Primera vuelta del palstek",
+    palstek_knot_step_two: "Paso 2",
+    palstek_knot_step_two_text: "Pasa el extremo libre por la vuelta y colócalo alrededor de la parte fija.",
+    palstek_knot_step_two_alt: "Segundo paso del palstek con la vuelta",
+    palstek_knot_step_three: "Paso 3",
+    palstek_knot_step_three_text: "Pasa el extremo libre de nuevo por la vuelta y aprieta el nudo provisionalmente.",
+    palstek_knot_step_three_alt: "Palstek casi terminado",
+    palstek_knot_step_four: "Paso 4",
+    palstek_knot_step_four_text: "Aprieta el extremo fijo y el extremo libre. La vuelta permanece abierta bajo carga y puede usarse como bucle de rescate.",
+    palstek_knot_step_four_alt: "Palstek terminado",
     fire_eyebrow: "Descubre el fuego",
     fire_title: "Descubre nuevas",
     fire_types: "formas de hacer fuego.",
@@ -418,6 +457,19 @@ const translations = {
     mastwurf_knot_step_two: "Étape 2",
     mastwurf_knot_step_two_text: "Passe un bâton à travers les deux boucles, puis tire les deux extrémités de la corde. Les boucles serrent le nœud autour du bâton.",
     mastwurf_knot_step_two_alt: "Nœud de cabestan avec deux boucles et direction de traction",
+    palstek_knot_title: "Nœud de bouline / boucle de sauvetage",
+    palstek_knot_step_one: "Étape 1",
+    palstek_knot_step_one_text: "Forme une grande boucle dans la corde et maintiens le brin porteur.",
+    palstek_knot_step_one_alt: "Première boucle du nœud de bouline",
+    palstek_knot_step_two: "Étape 2",
+    palstek_knot_step_two_text: "Passe le bout libre dans la boucle puis autour du brin porteur.",
+    palstek_knot_step_two_alt: "Deuxième étape du nœud de bouline",
+    palstek_knot_step_three: "Étape 3",
+    palstek_knot_step_three_text: "Repasse le bout libre dans la boucle et serre provisoirement le nœud.",
+    palstek_knot_step_three_alt: "Nœud de bouline presque terminé",
+    palstek_knot_step_four: "Étape 4",
+    palstek_knot_step_four_text: "Serre le brin porteur et le bout libre. La boucle reste ouverte sous charge et peut servir de boucle de sauvetage.",
+    palstek_knot_step_four_alt: "Nœud de bouline terminé",
     fire_eyebrow: "Découvrir le feu",
     fire_title: "Découvre de nouveaux",
     fire_types: "types de feu.",
@@ -513,6 +565,19 @@ const translations = {
     mastwurf_knot_step_two: "Passo 2",
     mastwurf_knot_step_two_text: "Passa um pau pelas duas voltas e depois puxa as duas pontas da corda. As voltas apertam o nó à volta do pau.",
     mastwurf_knot_step_two_alt: "Nó de amarração com duas voltas e direção de tração",
+    palstek_knot_title: "Nó de escota / alça de resgate",
+    palstek_knot_step_one: "Passo 1",
+    palstek_knot_step_one_text: "Forma uma grande alça na corda e segura a parte fixa.",
+    palstek_knot_step_one_alt: "Primeira alça do nó de escota",
+    palstek_knot_step_two: "Passo 2",
+    palstek_knot_step_two_text: "Passa a ponta solta pela alça e depois à volta da parte fixa.",
+    palstek_knot_step_two_alt: "Segundo passo do nó de escota com a alça",
+    palstek_knot_step_three: "Passo 3",
+    palstek_knot_step_three_text: "Passa a ponta solta de novo pela alça e aperta o nó provisoriamente.",
+    palstek_knot_step_three_alt: "Nó de escota quase terminado",
+    palstek_knot_step_four: "Passo 4",
+    palstek_knot_step_four_text: "Aperta a parte fixa e a ponta solta. A alça permanece aberta sob carga e pode ser usada como alça de resgate.",
+    palstek_knot_step_four_alt: "Nó de escota terminado",
     fire_eyebrow: "Descobrir o fogo",
     fire_title: "Descobre novos",
     fire_types: "tipos de fogo.",
@@ -608,6 +673,19 @@ const translations = {
     mastwurf_knot_step_two: "Шаг 2",
     mastwurf_knot_step_two_text: "Проденьте палку через обе петли, затем потяните оба конца верёвки. Петли затягивают узел вокруг палки.",
     mastwurf_knot_step_two_alt: "Узел для мачты с двумя петлями и направлением тяги",
+    palstek_knot_title: "Выбленочный узел / спасательная петля",
+    palstek_knot_step_one: "Шаг 1",
+    palstek_knot_step_one_text: "Сделайте большую петлю на верёвке и удерживайте натяжную часть.",
+    palstek_knot_step_one_alt: "Первая петля выбленочного узла",
+    palstek_knot_step_two: "Шаг 2",
+    palstek_knot_step_two_text: "Проведите свободный конец через петлю, затем вокруг натяжной части.",
+    palstek_knot_step_two_alt: "Второй шаг выбленочного узла",
+    palstek_knot_step_three: "Шаг 3",
+    palstek_knot_step_three_text: "Снова проведите свободный конец в петлю и предварительно затяните узел.",
+    palstek_knot_step_three_alt: "Выбленочный узел почти готов",
+    palstek_knot_step_four: "Шаг 4",
+    palstek_knot_step_four_text: "Затяните натяжную и свободную части. Петля остаётся открытой под нагрузкой и может служить спасательной.",
+    palstek_knot_step_four_alt: "Готовый выбленочный узел",
     fire_eyebrow: "Знакомство с огнем",
     fire_title: "Открой новые",
     fire_types: "виды костров.",
@@ -896,6 +974,7 @@ function renderKnotStep() {
   knotViewerNext.hidden = currentKnotStep === currentKnotSteps.length - 1;
   knotViewerSteps.hidden = currentKnotSteps.length < 2;
   knotViewerSteps.dataset.activeStep = String(currentKnotStep);
+  knotViewerSteps.style.width = `min(${Math.max(132, currentKnotSteps.length * 48 + 92)}px, calc(100% - 32px))`;
   knotViewerSteps.replaceChildren();
 
   currentKnotSteps.forEach((guideStep, index) => {
@@ -903,13 +982,41 @@ function renderKnotStep() {
     tab.className = "knot-viewer-step-tab";
     tab.type = "button";
     tab.dataset.stepIndex = String(index);
-    tab.setAttribute("aria-label", guideStep.querySelector("strong").textContent);
+    const stepText = guideStep.querySelector("strong").textContent.trim();
+    const numberMatch = stepText.match(/\d+/);
+    const number = numberMatch ? numberMatch[0] : String(index + 1);
+    const prefix = stepText.replace(number, "").trim();
+    tab.setAttribute("aria-label", stepText);
     if (index === currentKnotStep) tab.setAttribute("aria-current", "step");
-    tab.textContent = guideStep.querySelector("strong").textContent;
+    const prefixElement = document.createElement("span");
+    prefixElement.className = "knot-viewer-step-prefix";
+    prefixElement.textContent = prefix;
+    const numberElement = document.createElement("span");
+    numberElement.className = "knot-viewer-step-number";
+    numberElement.textContent = number;
+    tab.append(prefixElement, numberElement);
     tab.addEventListener("click", () => changeKnotStep(index));
     knotViewerSteps.append(tab);
   });
+  requestAnimationFrame(updateKnotStepBubble);
 }
+
+function updateKnotStepBubble() {
+  if (!knotViewerSteps || knotViewerSteps.hidden) return;
+  const tabs = [...knotViewerSteps.querySelectorAll(".knot-viewer-step-tab")];
+  if (!tabs.length) return;
+  const styles = getComputedStyle(knotViewerSteps);
+  const gap = parseFloat(styles.columnGap) || 0;
+  const paddingLeft = parseFloat(styles.paddingLeft) || 0;
+  const paddingRight = parseFloat(styles.paddingRight) || 0;
+  const availableWidth = knotViewerSteps.clientWidth - paddingLeft - paddingRight;
+  const bubbleWidth = (availableWidth - gap * (tabs.length - 1)) / tabs.length;
+  const bubbleLeft = paddingLeft + currentKnotStep * (bubbleWidth + gap);
+  knotViewerSteps.style.setProperty("--bubble-width", `${bubbleWidth}px`);
+  knotViewerSteps.style.setProperty("--bubble-left", `${bubbleLeft}px`);
+}
+
+window.addEventListener("resize", updateKnotStepBubble);
 
 function animateKnotStep(direction) {
   const content = knotViewer.querySelector(".knot-viewer-content");
@@ -942,8 +1049,24 @@ function closeKnotViewer() {
 function changeKnotStep(stepIndex) {
   if (stepIndex === currentKnotStep) return;
   const direction = stepIndex - currentKnotStep;
+  const previousActiveTab = knotViewerSteps.querySelector('[aria-current="step"]');
+  const previousRect = previousActiveTab?.getBoundingClientRect();
   currentKnotStep = stepIndex;
   renderKnotStep();
+  requestAnimationFrame(() => {
+    const activeTab = knotViewerSteps.querySelector('[aria-current="step"]');
+    if (!activeTab || !previousRect) return;
+    const activeRect = activeTab.getBoundingClientRect();
+    const travel = previousRect.left - activeRect.left;
+    activeTab.style.setProperty("--bubble-travel", `${travel}px`);
+    activeTab.animate(
+      [
+        { transform: `translateX(${travel}px) scale(.92)` },
+        { transform: "translateX(0) scale(1)" }
+      ],
+      { duration: 280, easing: "cubic-bezier(.2,.75,.25,1)" }
+    );
+  });
   animateKnotStep(direction);
 }
 
