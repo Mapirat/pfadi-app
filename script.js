@@ -117,6 +117,13 @@ const translations = {
     crossed_knot_step_two: "Schritt 2",
     crossed_knot_step_two_text: "Ziehe die freien Seilenden in entgegengesetzte Richtungen, bis der Knoten fest sitzt.",
     crossed_knot_step_two_alt: "Gekreuzter Weberknoten mit beiden freien Seilenden",
+    timber_knot_title: "Zimmermannsknoten",
+    timber_knot_step_one: "Schritt 1",
+    timber_knot_step_one_text: "Lege das Seil um den Stock und führe das lose Ende um das stehende Seil herum zurück.",
+    timber_knot_step_one_alt: "Rotes Seil wird um einen braunen Stock gelegt",
+    timber_knot_step_two: "Schritt 2",
+    timber_knot_step_two_text: "Zieh das stehende Ende in Zugrichtung fest. Die Wicklungen klemmen am Stock und ziehen sich unter Last zu.",
+    timber_knot_step_two_alt: "Zimmermannsknoten mit Zugrichtung am Seil",
     fire_eyebrow: "Feuer entdecken",
     fire_title: "Finde neue",
     fire_types: "Feuerarten.",
@@ -196,6 +203,13 @@ const translations = {
     crossed_knot_step_two: "Step 2",
     crossed_knot_step_two_text: "Pull the loose rope ends in opposite directions until the knot is tight.",
     crossed_knot_step_two_alt: "Crossed reef knot with both loose ends",
+    timber_knot_title: "Timber hitch",
+    timber_knot_step_one: "Step 1",
+    timber_knot_step_one_text: "Place the rope around the pole and bring the loose end back around the standing rope.",
+    timber_knot_step_one_alt: "Red rope placed around a brown pole",
+    timber_knot_step_two: "Step 2",
+    timber_knot_step_two_text: "Pull the standing end in the pulling direction. The turns grip the pole and tighten under load.",
+    timber_knot_step_two_alt: "Timber hitch with pulling direction on the rope",
     fire_eyebrow: "Discover fire",
     fire_title: "Explore new",
     fire_types: "fire lays.",
@@ -275,6 +289,13 @@ const translations = {
     crossed_knot_step_two: "Paso 2",
     crossed_knot_step_two_text: "Tira de los extremos libres en direcciones opuestas hasta que el nudo quede apretado.",
     crossed_knot_step_two_alt: "Nudo llano cruzado con los dos extremos libres",
+    timber_knot_title: "Nudo de leñador",
+    timber_knot_step_one: "Paso 1",
+    timber_knot_step_one_text: "Coloca la cuerda alrededor del palo y lleva el extremo suelto de vuelta alrededor de la parte fija.",
+    timber_knot_step_one_alt: "Cuerda roja colocada alrededor de un palo marrón",
+    timber_knot_step_two: "Paso 2",
+    timber_knot_step_two_text: "Tira de la parte fija en la dirección de arrastre. Las vueltas aprietan el palo y se tensan bajo carga.",
+    timber_knot_step_two_alt: "Nudo de leñador con dirección de arrastre",
     fire_eyebrow: "Descubre el fuego",
     fire_title: "Descubre nuevas",
     fire_types: "formas de hacer fuego.",
@@ -354,6 +375,13 @@ const translations = {
     crossed_knot_step_two: "Étape 2",
     crossed_knot_step_two_text: "Tire sur les extrémités libres dans des directions opposées jusqu’à ce que le nœud soit serré.",
     crossed_knot_step_two_alt: "Nœud plat croisé avec ses deux extrémités libres",
+    timber_knot_title: "Nœud de bois",
+    timber_knot_step_one: "Étape 1",
+    timber_knot_step_one_text: "Place la corde autour du bâton et ramène le bout libre autour du brin porteur.",
+    timber_knot_step_one_alt: "Corde rouge placée autour d’un bâton marron",
+    timber_knot_step_two: "Étape 2",
+    timber_knot_step_two_text: "Tire le brin porteur dans la direction de traction. Les tours serrent le bâton et se resserrent sous charge.",
+    timber_knot_step_two_alt: "Nœud de bois avec direction de traction",
     fire_eyebrow: "Découvrir le feu",
     fire_title: "Découvre de nouveaux",
     fire_types: "types de feu.",
@@ -433,6 +461,13 @@ const translations = {
     crossed_knot_step_two: "Passo 2",
     crossed_knot_step_two_text: "Puxa as pontas soltas em direções opostas até o nó ficar bem apertado.",
     crossed_knot_step_two_alt: "Nó direito cruzado com as duas pontas soltas",
+    timber_knot_title: "Nó de lenhador",
+    timber_knot_step_one: "Passo 1",
+    timber_knot_step_one_text: "Coloca a corda à volta do pau e passa a ponta solta à volta do cabo fixo.",
+    timber_knot_step_one_alt: "Corda vermelha à volta de um pau castanho",
+    timber_knot_step_two: "Passo 2",
+    timber_knot_step_two_text: "Puxa o cabo fixo na direção da força. As voltas seguram o pau e apertam sob carga.",
+    timber_knot_step_two_alt: "Nó de lenhador com direção de tração",
     fire_eyebrow: "Descobrir o fogo",
     fire_title: "Descobre novos",
     fire_types: "tipos de fogo.",
@@ -512,6 +547,13 @@ const translations = {
     crossed_knot_step_two: "Шаг 2",
     crossed_knot_step_two_text: "Потяните свободные концы в противоположные стороны, пока узел не затянется.",
     crossed_knot_step_two_alt: "Перекрёстный прямой узел с двумя свободными концами",
+    timber_knot_title: "Лесничий узел",
+    timber_knot_step_one: "Шаг 1",
+    timber_knot_step_one_text: "Положите верёвку вокруг жерди и проведите свободный конец вокруг натяжной части.",
+    timber_knot_step_one_alt: "Красная верёвка вокруг коричневой жерди",
+    timber_knot_step_two: "Шаг 2",
+    timber_knot_step_two_text: "Потяните натяжную часть в направлении тяги. Витки захватывают жердь и затягиваются под нагрузкой.",
+    timber_knot_step_two_alt: "Лесничий узел с направлением тяги",
     fire_eyebrow: "Знакомство с огнем",
     fire_title: "Открой новые",
     fire_types: "виды костров.",
@@ -868,12 +910,17 @@ knotViewer.addEventListener("close", () => {
   if (knotViewerReturnTarget) knotViewerReturnTarget.focus();
 });
 
-knotViewerPrevious.addEventListener("click", () => {
-  changeKnotStep(Math.max(0, currentKnotStep - 1));
-});
+knotViewer.addEventListener("click", (event) => {
+  const previousButton = event.target.closest(".knot-viewer-prev");
+  if (previousButton) {
+    changeKnotStep(Math.max(0, currentKnotStep - 1));
+    return;
+  }
 
-knotViewerNext.addEventListener("click", () => {
-  changeKnotStep(Math.min(currentKnotSteps.length - 1, currentKnotStep + 1));
+  const nextButton = event.target.closest(".knot-viewer-next");
+  if (nextButton) {
+    changeKnotStep(Math.min(currentKnotSteps.length - 1, currentKnotStep + 1));
+  }
 });
 
 function closeFireTypeViewer() {
