@@ -204,33 +204,20 @@ main { min-height: 100vh; }
 .account-mode-button:disabled { opacity: .6; cursor: not-allowed; }
 .account-auth-form { display: grid; gap: 10px; }
 .account-auth-form[hidden], .account-signed-in[hidden] { display: none; }
-.feedback-form {
-  display: grid;
-  gap: 10px;
+.feedback-panel {
   margin-top: 18px;
-}
-.feedback-form[hidden] { display: none; }
-.feedback-form label, .account-preview label { color: var(--muted); font-size: 13px; font-weight: 700; }
-.feedback-form input[type="email"], .feedback-form textarea {
-  width: 100%;
-  border: 1px solid rgba(245, 242, 238, .24);
-  border-radius: 5px;
-  padding: 10px 12px;
-  color: var(--white);
-  background: rgba(245, 242, 238, .06);
-  font: inherit;
-  font-size: 14px;
-}
-.feedback-form input[type="email"] { min-height: 44px; }
-.feedback-form textarea {
-  min-height: 120px;
-  resize: vertical;
   padding: 12px;
+  border: 1px solid rgba(245, 242, 238, .16);
+  border-radius: 6px;
+  color: var(--muted);
+  background: rgba(245, 242, 238, .04);
+  font-size: 14px;
   line-height: 1.5;
 }
-.feedback-form input[type="email"]:focus, .feedback-form textarea:focus { border-color: var(--red-light); outline: none; }
-.feedback-form input[type="email"]:read-only { opacity: .8; }
-.feedback-form input[type="email"]::placeholder, .feedback-form textarea::placeholder { color: #88817e; }
+.feedback-panel[hidden] { display: none; }
+.feedback-contact { margin: 0; }
+.feedback-contact a { color: var(--red-light); text-decoration: underline; text-underline-offset: 2px; }
+.feedback-contact a:focus-visible { outline: 2px solid var(--red-light); outline-offset: 3px; }
 .account-preview input {
   width: 100%;
   min-height: 44px;
@@ -288,11 +275,6 @@ main { min-height: 100vh; }
   font-weight: 800;
 }
 .account-submit:disabled { opacity: .55; cursor: not-allowed; }
-.feedback-status { margin: 0; font-size: 13px; line-height: 1.5; }
-.feedback-status[hidden] { display: none; }
-.feedback-status.is-pending { color: var(--muted); }
-.feedback-status.is-success { color: #8dd9a7; }
-.feedback-status.is-error { color: #ff7b83; }
 .language-switch { position: relative; }
 .language-toggle {
   display: flex;

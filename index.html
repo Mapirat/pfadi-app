@@ -95,16 +95,14 @@
       <a href="#fire" data-i18n="nav_fire">Finde neue Feuerarten.</a>
       <a href="#recipes" data-i18n="nav_recipes">Lerne zu kochen.</a>
     </div>
-    <button class="feedback-toggle" type="button" aria-expanded="false" aria-controls="feedback-form" data-i18n="feedback_button">Feedback schreiben</button>
-    <form class="feedback-form" id="feedback-form" hidden>
-      <input id="feedback-subject" type="hidden" name="_subject" value="Feedback zur Pfadfinder-Website">
-      <label for="feedback-email" data-i18n="feedback_email_label">Angemeldete E-Mail-Adresse (Antwortadresse)</label>
-      <input id="feedback-email" type="email" autocomplete="email" placeholder="name@beispiel.de" data-i18n-placeholder="feedback_email_placeholder" readonly required>
-      <label for="feedback-message" data-i18n="feedback_label">Dein Feedback</label>
-      <textarea id="feedback-message" name="feedback" rows="5" maxlength="3000" required data-i18n-placeholder="feedback_placeholder" placeholder="Was möchtest du uns mitteilen?"></textarea>
-      <button class="feedback-submit" type="submit" data-i18n="feedback_submit">Feedback senden</button>
-      <p class="feedback-status" role="status" aria-live="polite" hidden></p>
-    </form>
+    <button class="feedback-toggle" type="button" aria-expanded="false" aria-controls="feedback-panel" data-i18n="feedback_button">Feedback schreiben</button>
+    <div class="feedback-panel" id="feedback-panel" hidden>
+      <p class="feedback-contact">
+        <span data-i18n="feedback_contact_before">Feedback bitte an</span>
+        <a href="mailto:pfadi.feedback.support@gmail.com">pfadi.feedback.support@gmail.com</a>
+        <span data-i18n="feedback_contact_after">schreiben.</span>
+      </p>
+    </div>
   </nav>
   <main>
     <section class="hero" id="start" aria-labelledby="headline">
